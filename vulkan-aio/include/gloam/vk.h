@@ -3,7 +3,7 @@
  *
  *   gloam --api vk --fetch --out-path vulkan-aio --quiet c --alias --loader
  *
- * Extensions: all (483 included)
+ * Extensions: all (486 included)
  *
  * Copyright (c) 2026 Steven Noonan
  * SPDX-License-Identifier: MIT
@@ -20,8 +20,8 @@
  *
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
- *   KhronosGroup/Vulkan-Docs (d4e43a0)
- *     xml/vk.xml (blob 8ebbf8a)
+ *   KhronosGroup/Vulkan-Docs (ec77e84)
+ *     xml/vk.xml (blob dafb660)
  *   KhronosGroup/Vulkan-Headers (b0c3dd6)
  *     include/vk_video/vulkan_video_codec_av1std.h (blob c25080a)
  *     include/vk_video/vulkan_video_codec_av1std_decode.h (blob 11f9e7b)
@@ -213,6 +213,7 @@ extern "C" {
 #define VK_EXT_conditional_rendering 1
 #define VK_EXT_conservative_rasterization 1
 #define VK_EXT_cooperative_matrix_maintenance1 1
+#define VK_EXT_cooperative_vector 1
 #define VK_EXT_custom_border_color 1
 #define VK_EXT_custom_resolve 1
 #define VK_EXT_debug_marker 1
@@ -248,6 +249,7 @@ extern "C" {
 #if defined(VK_USE_PLATFORM_METAL_EXT)
 #define VK_EXT_external_memory_metal 1
 #endif
+#define VK_EXT_external_semaphore_drm_syncobj 1
 #define VK_EXT_filter_cubic 1
 #define VK_EXT_fragment_density_map 1
 #define VK_EXT_fragment_density_map2 1
@@ -325,6 +327,7 @@ extern "C" {
 #define VK_EXT_shader_atomic_float 1
 #define VK_EXT_shader_atomic_float2 1
 #define VK_EXT_shader_demote_to_helper_invocation 1
+#define VK_EXT_shader_early_and_late_fragment_tests 1
 #define VK_EXT_shader_float8 1
 #define VK_EXT_shader_image_atomic_int64 1
 #define VK_EXT_shader_long_vector 1
@@ -471,9 +474,6 @@ extern "C" {
 #define VK_KHR_pipeline_library 1
 #define VK_KHR_pipeline_library_group_handles 1
 #define VK_KHR_portability_enumeration 1
-#if defined(VK_ENABLE_BETA_EXTENSIONS)
-#define VK_KHR_portability_subset 1
-#endif
 #define VK_KHR_present_id 1
 #define VK_KHR_present_id2 1
 #define VK_KHR_present_mode_fifo_latest_ready 1
@@ -648,6 +648,7 @@ extern "C" {
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
 #define VK_NV_win32_keyed_mutex 1
 #endif
+#define VK_NV_ycbcr_image_mipmaps 1
 #if defined(VK_USE_PLATFORM_OHOS)
 #define VK_OHOS_external_memory 1
 #define VK_OHOS_surface 1
@@ -1099,10 +1100,8 @@ extern "C" {
 #define VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME "VK_EXT_descriptor_indexing"
 #define VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_SPEC_VERSION 1
 #define VK_EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME "VK_EXT_shader_viewport_index_layer"
-#if defined(VK_ENABLE_BETA_EXTENSIONS)
 #define VK_KHR_PORTABILITY_SUBSET_SPEC_VERSION 1
 #define VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME "VK_KHR_portability_subset"
-#endif
 #define VK_NV_SHADING_RATE_IMAGE_SPEC_VERSION 3
 #define VK_NV_SHADING_RATE_IMAGE_EXTENSION_NAME "VK_NV_shading_rate_image"
 #define VK_NV_RAY_TRACING_SPEC_VERSION 3
@@ -2167,8 +2166,8 @@ extern "C" {
 #define VK_EXT_EXTENSION_676_EXTENSION_NAME "VK_EXT_extension_676"
 #define VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_SPEC_VERSION 1
 #define VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME "VK_ARM_data_graph_neural_accelerator_statistics"
-#define VK_EXT_EXTENSION_678_SPEC_VERSION 0
-#define VK_EXT_EXTENSION_678_EXTENSION_NAME "VK_EXT_extension_678"
+#define VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION 1
+#define VK_EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_EXTENSION_NAME "VK_EXT_external_semaphore_drm_syncobj"
 #define VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION 1
 #define VK_EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME "VK_EXT_primitive_restart_index"
 #define VK_EXT_VERTEX_ADDRESS_BINDING_UNRESTRICTED_SPEC_VERSION 1
@@ -2209,8 +2208,8 @@ extern "C" {
 #define VK_HUAWEI_EXTENSION_698_EXTENSION_NAME "VK_HUAWEI_extension_698"
 #define VK_QCOM_EXTENSION_699_SPEC_VERSION 0
 #define VK_QCOM_EXTENSION_699_EXTENSION_NAME "VK_QCOM_extension_699"
-#define VK_EXT_EXTENSION_700_SPEC_VERSION 0
-#define VK_EXT_EXTENSION_700_EXTENSION_NAME "VK_EXT_extension_700"
+#define VK_EXT_COOPERATIVE_VECTOR_SPEC_VERSION 1
+#define VK_EXT_COOPERATIVE_VECTOR_EXTENSION_NAME "VK_EXT_cooperative_vector"
 #define VK_EXT_EXTENSION_701_SPEC_VERSION 0
 #define VK_EXT_EXTENSION_701_EXTENSION_NAME "VK_EXT_extension_701"
 #define VK_KHR_EXTENSION_702_SPEC_VERSION 0
@@ -2221,8 +2220,8 @@ extern "C" {
 #define VK_EXT_EXTENSION_704_EXTENSION_NAME "VK_EXT_extension_704"
 #define VK_EXT_EXTENSION_705_SPEC_VERSION 0
 #define VK_EXT_EXTENSION_705_EXTENSION_NAME "VK_EXT_extension_705"
-#define VK_EXT_EXTENSION_706_SPEC_VERSION 0
-#define VK_EXT_EXTENSION_706_EXTENSION_NAME "VK_EXT_extension_706"
+#define VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION 1
+#define VK_EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME "VK_EXT_shader_early_and_late_fragment_tests"
 #define VK_EXT_EXTENSION_707_SPEC_VERSION 0
 #define VK_EXT_EXTENSION_707_EXTENSION_NAME "VK_EXT_extension_707"
 #define VK_NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION 1
@@ -2239,8 +2238,8 @@ extern "C" {
 #define VK_KHR_EXTENSION_713_EXTENSION_NAME "VK_KHR_extension_713"
 #define VK_KHR_EXTENSION_714_SPEC_VERSION 0
 #define VK_KHR_EXTENSION_714_EXTENSION_NAME "VK_KHR_extension_714"
-#define VK_KHR_EXTENSION_715_SPEC_VERSION 0
-#define VK_KHR_EXTENSION_715_EXTENSION_NAME "VK_KHR_extension_715"
+#define VK_NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION 1
+#define VK_NV_YCBCR_IMAGE_MIPMAPS_EXTENSION_NAME "VK_NV_ycbcr_image_mipmaps"
 #define VK_KHR_EXTENSION_716_SPEC_VERSION 0
 #define VK_KHR_EXTENSION_716_EXTENSION_NAME "VK_KHR_extension_716"
 #define VK_ARM_EXTENSION_717_SPEC_VERSION 0
@@ -2281,6 +2280,12 @@ extern "C" {
 #define VK_NV_EXTENSION_734_EXTENSION_NAME "VK_NV_extension_734"
 #define VK_RENKU_SURFACE_SPEC_VERSION 0
 #define VK_RENKU_SURFACE_EXTENSION_NAME "VK_RENKU_surface"
+#define VK_KHR_EXTENSION_736_SPEC_VERSION 0
+#define VK_KHR_EXTENSION_736_EXTENSION_NAME "VK_KHR_extension_736"
+#define VK_INTEL_EXTENSION_737_SPEC_VERSION 0
+#define VK_INTEL_EXTENSION_737_EXTENSION_NAME "VK_INTEL_extension_737"
+#define VK_ANDROID_EXTENSION_738_SPEC_VERSION 0
+#define VK_ANDROID_EXTENSION_738_EXTENSION_NAME "VK_ANDROID_extension_738"
 
 /* ---- Vulkan enum groups -------------------------------------------------- */
 
@@ -3579,8 +3584,6 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT = 1000158006,
     VK_STRUCTURE_TYPE_VALIDATION_CACHE_CREATE_INFO_EXT = 1000160000,
     VK_STRUCTURE_TYPE_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT = 1000160001,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR = 1000163000,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR = 1000163001,
     VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV = 1000164000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV = 1000164001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV = 1000164002,
@@ -4057,9 +4060,6 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV = 1000490000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV = 1000490001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV = 1000491000,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV = 1000491001,
-    VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV = 1000491002,
-    VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV = 1000491004,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV = 1000492000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV = 1000492001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT = 1000351000,
@@ -4348,6 +4348,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM = 1000676000,
     VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM = 1000676001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM = 1000676002,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT = 1000677000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT = 1000678000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT = 1000679000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR = 1000680000,
@@ -4355,11 +4356,18 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT = 1000687000,
     VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT = 1000687001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV = 1000689000,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT = 1000699000,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT = 1000491001,
+    VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT = 1000491002,
+    VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT = 1000491004,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT = 1000705000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV = 1000707000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL = 1000708000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE = 1000709000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE = 1000709001,
     VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE = 1000709002,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV = 1000714000,
+    VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV = 1000714001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE = 1000718000,
     VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE = 1000718001,
     VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE = 1000718002,
@@ -4616,6 +4624,9 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_EXT = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR,
     VK_STRUCTURE_TYPE_RENDERING_END_INFO_EXT = VK_STRUCTURE_TYPE_RENDERING_END_INFO_KHR,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT,
+    VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV = VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT,
+    VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV = VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES_KHR = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_KHR,
     VK_STRUCTURE_TYPE_MAX_ENUM = 0x7FFFFFFF
 } VkStructureType;
@@ -6234,6 +6245,7 @@ typedef enum VkExternalSemaphoreHandleTypeFlagBits {
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SYNC_FD_BIT = 0x0000000000000010,
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_ZIRCON_EVENT_BIT_FUCHSIA = 0x0000000000000080,
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_SCI_SYNC_OBJ_BIT_NV = 0x0000000000000020,
+    VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_DRM_SYNCOBJ_BIT_EXT = 0x0000000000000100,
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT_KHR = VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT,
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_BIT_KHR = VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_BIT,
     VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_KMT_BIT_KHR = VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_WIN32_KMT_BIT,
@@ -7273,7 +7285,6 @@ typedef enum VkPipelineStageFlagBits2 : uint64_t {
     VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT = 0x0000000040000000,
     VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI = 0x0000020000000000,
     VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV = 0x0000000020000000,
-    VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = 0x0000100000000000,
     VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM = 0x0000040000000000,
     VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR = 0x0000400000000000,
     VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = 0x0000200000000000,
@@ -7282,6 +7293,7 @@ typedef enum VkPipelineStageFlagBits2 : uint64_t {
     VK_PIPELINE_STAGE_2_RESERVED_31_BIT_AMD = 0x0000000080000000,
     VK_PIPELINE_STAGE_2_RESERVED_43_BIT_ARM = 0x0000080000000000,
     VK_PIPELINE_STAGE_2_RESERVED_48_BIT_HUAWEI = 0x0001000000000000,
+    VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT = 0x0000100000000000,
     VK_PIPELINE_STAGE_2_NONE_KHR = VK_PIPELINE_STAGE_2_NONE,
     VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR = VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT,
     VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR = VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT,
@@ -7315,7 +7327,8 @@ typedef enum VkPipelineStageFlagBits2 : uint64_t {
     VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV = VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR,
     VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV = VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT,
     VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV = VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT,
-    VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI = VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI
+    VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI = VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI,
+    VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT
 } VkPipelineStageFlagBits2;
 #else
 typedef uint64_t VkPipelineStageFlagBits2;
@@ -7362,7 +7375,6 @@ static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE
 static const VkPipelineStageFlagBits2       VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT = 0x0000000040000000ULL;
 static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI = 0x0000020000000000ULL;
 static const VkPipelineStageFlagBits2          VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV = 0x0000000020000000ULL;
-static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = 0x0000100000000000ULL;
 static const VkPipelineStageFlagBits2           VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM = 0x0000040000000000ULL;
 static const VkPipelineStageFlagBits2        VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR = 0x0000400000000000ULL;
 static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = 0x0000200000000000ULL;
@@ -7371,6 +7383,7 @@ static const VkPipelineStageFlagBits2          VK_PIPELINE_STAGE_2_RESERVED_47_B
 static const VkPipelineStageFlagBits2          VK_PIPELINE_STAGE_2_RESERVED_31_BIT_AMD = 0x0000000080000000ULL;
 static const VkPipelineStageFlagBits2          VK_PIPELINE_STAGE_2_RESERVED_43_BIT_ARM = 0x0000080000000000ULL;
 static const VkPipelineStageFlagBits2       VK_PIPELINE_STAGE_2_RESERVED_48_BIT_HUAWEI = 0x0001000000000000ULL;
+static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT = 0x0000100000000000ULL;
 static const VkPipelineStageFlagBits2                     VK_PIPELINE_STAGE_2_NONE_KHR = 0ULL;
 static const VkPipelineStageFlagBits2          VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR = 0x0000000000000001ULL;
 static const VkPipelineStageFlagBits2        VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR = 0x0000000000000002ULL;
@@ -7405,6 +7418,7 @@ static const VkPipelineStageFlagBits2    VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_
 static const VkPipelineStageFlagBits2           VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV = 0x0000000000080000ULL;
 static const VkPipelineStageFlagBits2           VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV = 0x0000000000100000ULL;
 static const VkPipelineStageFlagBits2   VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI = 0x0000008000000000ULL;
+static const VkPipelineStageFlagBits2 VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = 0x0000100000000000ULL;
 #endif
 typedef enum VkSubmitFlagBits {
     VK_SUBMIT_PROTECTED_BIT = 0x0000000000000001,
@@ -8459,8 +8473,6 @@ typedef enum VkComponentTypeKHR {
     VK_COMPONENT_TYPE_UINT32_KHR = 9,
     VK_COMPONENT_TYPE_UINT64_KHR = 10,
     VK_COMPONENT_TYPE_BFLOAT16_KHR = 1000141000,
-    VK_COMPONENT_TYPE_SINT8_PACKED_NV = 1000491000,
-    VK_COMPONENT_TYPE_UINT8_PACKED_NV = 1000491001,
     VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT = 1000491002,
     VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT = 1000491003,
     VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT = 1000672000,
@@ -8468,6 +8480,8 @@ typedef enum VkComponentTypeKHR {
     VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT = 1000672002,
     VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT = 1000672003,
     VK_COMPONENT_TYPE_MXINT8_EXT = 1000672004,
+    VK_COMPONENT_TYPE_SINT8_PACKED_EXT = 1000491000,
+    VK_COMPONENT_TYPE_UINT8_PACKED_EXT = 1000491001,
     VK_COMPONENT_TYPE_FLOAT16_NV = VK_COMPONENT_TYPE_FLOAT16_KHR,
     VK_COMPONENT_TYPE_FLOAT32_NV = VK_COMPONENT_TYPE_FLOAT32_KHR,
     VK_COMPONENT_TYPE_FLOAT64_NV = VK_COMPONENT_TYPE_FLOAT64_KHR,
@@ -8481,6 +8495,8 @@ typedef enum VkComponentTypeKHR {
     VK_COMPONENT_TYPE_UINT64_NV = VK_COMPONENT_TYPE_UINT64_KHR,
     VK_COMPONENT_TYPE_FLOAT_E4M3_NV = VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT,
     VK_COMPONENT_TYPE_FLOAT_E5M2_NV = VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT,
+    VK_COMPONENT_TYPE_SINT8_PACKED_NV = VK_COMPONENT_TYPE_SINT8_PACKED_EXT,
+    VK_COMPONENT_TYPE_UINT8_PACKED_NV = VK_COMPONENT_TYPE_UINT8_PACKED_EXT,
     VK_COMPONENT_TYPE_KHR_MAX_ENUM = 0x7FFFFFFF
 } VkComponentTypeKHR;
 
@@ -8571,13 +8587,17 @@ typedef enum VkTileShadingRenderPassFlagBitsQCOM {
     VK_TILE_SHADING_RENDER_PASS_FLAG_BITS_QCOM_MAX_ENUM = 0x7FFFFFFF
 } VkTileShadingRenderPassFlagBitsQCOM;
 
-typedef enum VkCooperativeVectorMatrixLayoutNV {
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV = 0,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV = 1,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV = 2,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV = 3,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_NV_MAX_ENUM = 0x7FFFFFFF
-} VkCooperativeVectorMatrixLayoutNV;
+typedef enum VkCooperativeVectorMatrixLayoutEXT {
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT = 0,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT = 1,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT = 2,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT = 3,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV = VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_EXT,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV = VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_EXT,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV = VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_EXT,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV = VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_EXT,
+    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_EXT_MAX_ENUM = 0x7FFFFFFF
+} VkCooperativeVectorMatrixLayoutEXT;
 
 typedef enum VkAddressCopyFlagBitsKHR {
     VK_ADDRESS_COPY_DEVICE_LOCAL_BIT_KHR = 0x0000000000000001,
@@ -8957,7 +8977,7 @@ typedef enum VkImageTilingControlEXT {
  * same platform guard are coalesced into a single #ifdef/#endif block.
  */
 /* Version of this file */
-#define VK_HEADER_VERSION 369
+#define VK_HEADER_VERSION 370
 
 #define VK_DEFINE_HANDLE(object) typedef struct object##_T* object;
 
@@ -9120,6 +9140,8 @@ typedef VkBufferUsageFlagBits2 VkBufferUsageFlagBits2KHR;
 typedef VkScopeKHR VkScopeNV;
 
 typedef VkComponentTypeKHR VkComponentTypeNV;
+
+typedef VkCooperativeVectorMatrixLayoutEXT VkCooperativeVectorMatrixLayoutNV;
 
 typedef struct VkSurfaceFormatKHR {
     VkFormat                         format;
@@ -10434,14 +10456,6 @@ typedef struct VkPartitionedAccelerationStructureWritePartitionTranslationDataNV
     uint32_t                                       partitionIndex;
     float                                          partitionTranslation[3];
 } VkPartitionedAccelerationStructureWritePartitionTranslationDataNV;
-
-#if defined(VK_ENABLE_BETA_EXTENSIONS)
-typedef struct VkPhysicalDevicePortabilitySubsetPropertiesKHR {
-    VkStructureType sType;
-    void*        pNext;
-    uint32_t  minVertexInputBindingStrideAlignment;
-} VkPhysicalDevicePortabilitySubsetPropertiesKHR;
-#endif
 
 typedef struct VkMutableDescriptorTypeListEXT {
     uint32_t                          descriptorTypeCount;
@@ -13682,6 +13696,20 @@ typedef struct VkPhysicalDeviceYcbcrImageArraysFeaturesEXT {
     VkBool32                           ycbcrImageArrays;
 } VkPhysicalDeviceYcbcrImageArraysFeaturesEXT;
 
+typedef struct VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV {
+    VkStructureType sType;
+    void*        pNext;
+    VkBool32                           ycbcrImageMipmaps;
+} VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV;
+
+typedef struct VkYcbcrImageMipmapsImageFormatPropertiesNV {
+    VkStructureType sType;
+    void*                            pNext;
+    VkBool32                         multiLevelViews;
+    VkBool32                         multiLevelYcbcrConversion;
+    VkBool32                         preciseLevelDimensions;
+} VkYcbcrImageMipmapsImageFormatPropertiesNV;
+
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
 typedef struct VkSurfaceCapabilitiesFullScreenExclusiveEXT {
     VkStructureType sType;
@@ -14160,28 +14188,6 @@ typedef struct VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR {
     VkBool32                           workgroupMemoryExplicitLayout8BitAccess;
     VkBool32                           workgroupMemoryExplicitLayout16BitAccess;
 } VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR;
-
-#if defined(VK_ENABLE_BETA_EXTENSIONS)
-typedef struct VkPhysicalDevicePortabilitySubsetFeaturesKHR {
-    VkStructureType sType;
-    void*        pNext;
-    VkBool32                           constantAlphaColorBlendFactors;
-    VkBool32                           events;
-    VkBool32                           imageViewFormatReinterpretation;
-    VkBool32                           imageViewFormatSwizzle;
-    VkBool32                           imageView2DOn3DImage;
-    VkBool32                           multisampleArrayImage;
-    VkBool32                           mutableComparisonSamplers;
-    VkBool32                           pointPolygons;
-    VkBool32                           samplerMipLodBias;
-    VkBool32                           separateStencilMaskRef;
-    VkBool32                           shaderSampleRateInterpolationFunctions;
-    VkBool32                           tessellationIsolines;
-    VkBool32                           tessellationPointMode;
-    VkBool32                           triangleFans;
-    VkBool32                           vertexAttributeAccessBeyondStride;
-} VkPhysicalDevicePortabilitySubsetFeaturesKHR;
-#endif
 
 typedef struct VkPhysicalDevice4444FormatsFeaturesEXT {
     VkStructureType sType;
@@ -14908,6 +14914,12 @@ typedef struct VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD {
     VkBool32                           shaderEarlyAndLateFragmentTests;
 } VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD;
 
+typedef struct VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT {
+    VkStructureType sType;
+    void*        pNext;
+    VkBool32                           shaderEarlyAndLateFragmentTests;
+} VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT;
+
 typedef struct VkExternalMemoryAcquireUnmodifiedEXT {
     VkStructureType sType;
     const void*    pNext;
@@ -15436,11 +15448,19 @@ typedef struct VkPhysicalDeviceDepthClampZeroOneFeaturesKHR {
 typedef struct VkPhysicalDeviceCooperativeVectorFeaturesNV {
     VkStructureType sType;
     void*               pNext;
-    VkBool32                            cooperativeVector;
-    VkBool32                            cooperativeVectorTraining;
+    VkBool32     cooperativeVector;
+    VkBool32 cooperativeVectorTraining;
 } VkPhysicalDeviceCooperativeVectorFeaturesNV;
 
-typedef struct VkCooperativeVectorPropertiesNV {
+typedef struct VkPhysicalDeviceCooperativeVectorFeaturesEXT {
+    VkStructureType sType;
+    void*               pNext;
+    VkBool32                            cooperativeVector;
+    VkBool32                            cooperativeVectorTraining;
+    VkBool32                            cooperativeVectorRobustBufferAccess;
+} VkPhysicalDeviceCooperativeVectorFeaturesEXT;
+
+typedef struct VkCooperativeVectorPropertiesEXT {
     VkStructureType sType;
     void*               pNext;
     VkComponentTypeKHR                  inputType;
@@ -15449,7 +15469,7 @@ typedef struct VkCooperativeVectorPropertiesNV {
     VkComponentTypeKHR                  biasInterpretation;
     VkComponentTypeKHR                  resultType;
     VkBool32                            transpose;
-} VkCooperativeVectorPropertiesNV;
+} VkCooperativeVectorPropertiesEXT;
 
 typedef struct VkPhysicalDeviceTileShadingFeaturesQCOM {
     VkStructureType sType;
@@ -15735,6 +15755,12 @@ typedef struct VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM {
     void* pNext;
     VkBool32                    cooperativeMatrixArmLayouts;
 } VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM;
+
+typedef struct VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT {
+    VkStructureType sType;
+    void*      pNext;
+    VkBool32                                         externalSemaphoreDrmSyncobj;
+} VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT;
 
 typedef struct VkDisplayModeParametersKHR {
     VkExtent2D                       visibleRegion;
@@ -16963,14 +16989,14 @@ typedef struct VkPhysicalDeviceCooperativeMatrixPropertiesKHR {
     VkShaderStageFlags              cooperativeMatrixSupportedStages;
 } VkPhysicalDeviceCooperativeMatrixPropertiesKHR;
 
-typedef struct VkPhysicalDeviceCooperativeVectorPropertiesNV {
+typedef struct VkPhysicalDeviceCooperativeVectorPropertiesEXT {
     VkStructureType sType;
     void*                               pNext;
     VkShaderStageFlags              cooperativeVectorSupportedStages;
     VkBool32                          cooperativeVectorTrainingFloat16Accumulation;
     VkBool32                          cooperativeVectorTrainingFloat32Accumulation;
     uint32_t                            maxCooperativeVectorComponents;
-} VkPhysicalDeviceCooperativeVectorPropertiesNV;
+} VkPhysicalDeviceCooperativeVectorPropertiesEXT;
 
 typedef struct VkPhysicalDeviceTensorPropertiesARM {
     VkStructureType sType;
@@ -19491,7 +19517,7 @@ typedef struct VkImportFenceFdInfoKHR {
 typedef struct VkFenceGetFdInfoKHR {
     VkStructureType sType;
     const void*                            pNext;
-    VkFence                                fence;
+    VkFence              fence;
     VkExternalFenceHandleTypeFlagBits   handleType;
 } VkFenceGetFdInfoKHR;
 
@@ -19545,7 +19571,7 @@ typedef struct VkImportSemaphoreFdInfoKHR {
 typedef struct VkSemaphoreGetFdInfoKHR {
     VkStructureType sType;
     const void*                      pNext;
-    VkSemaphore                      semaphore;
+    VkSemaphore              semaphore;
     VkExternalSemaphoreHandleTypeFlagBits handleType;
 } VkSemaphoreGetFdInfoKHR;
 
@@ -20313,6 +20339,8 @@ typedef VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR VkPhysicalDevicePr
 
 typedef VkPhysicalDeviceDepthClampZeroOneFeaturesKHR VkPhysicalDeviceDepthClampZeroOneFeaturesEXT;
 
+typedef VkCooperativeVectorPropertiesEXT VkCooperativeVectorPropertiesNV;
+
 typedef struct VkQueueFamilyDataGraphPropertiesARM {
     VkStructureType sType;
     void* pNext;
@@ -20559,7 +20587,7 @@ typedef struct VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX {
 } VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX;
 #endif
 
-typedef struct VkConvertCooperativeVectorMatrixInfoNV {
+typedef struct VkConvertCooperativeVectorMatrixInfoEXT {
     VkStructureType sType;
     const void*                         pNext;
     size_t                                              srcSize;
@@ -20570,11 +20598,11 @@ typedef struct VkConvertCooperativeVectorMatrixInfoNV {
     VkComponentTypeKHR                                  dstComponentType;
     uint32_t                                            numRows;
     uint32_t                                            numColumns;
-    VkCooperativeVectorMatrixLayoutNV                   srcLayout;
+    VkCooperativeVectorMatrixLayoutEXT                  srcLayout;
     size_t                                              srcStride;
-    VkCooperativeVectorMatrixLayoutNV                   dstLayout;
+    VkCooperativeVectorMatrixLayoutEXT                  dstLayout;
     size_t                                              dstStride;
-} VkConvertCooperativeVectorMatrixInfoNV;
+} VkConvertCooperativeVectorMatrixInfoEXT;
 
 typedef struct VkCopyMemoryToAccelerationStructureInfoKHR {
     VkStructureType sType;
@@ -21058,6 +21086,8 @@ typedef struct VkShaderCreateInfoEXT {
 } VkShaderCreateInfoEXT;
 
 typedef VkPhysicalDeviceSubgroupSizeControlProperties VkPhysicalDeviceSubgroupSizeControlPropertiesEXT;
+
+typedef VkPhysicalDeviceCooperativeVectorPropertiesEXT VkPhysicalDeviceCooperativeVectorPropertiesNV;
 
 typedef VkPhysicalDeviceSparseImageFormatInfo2 VkPhysicalDeviceSparseImageFormatInfo2KHR;
 
@@ -21851,6 +21881,8 @@ typedef union VkAccelerationStructureGeometryDataKHR {
     VkAccelerationStructureGeometryAabbsDataKHR         aabbs;
     VkAccelerationStructureGeometryInstancesDataKHR instances;
 } VkAccelerationStructureGeometryDataKHR;
+
+typedef VkConvertCooperativeVectorMatrixInfoEXT VkConvertCooperativeVectorMatrixInfoNV;
 
 typedef struct VkTexelBufferDescriptorInfoEXT {
     VkStructureType sType;
@@ -23346,9 +23378,9 @@ typedef VkResult (VKAPI_PTR *PFN_vkReleaseCapturedPipelineDataKHR)(VkDevice devi
 typedef VkResult (VKAPI_PTR *PFN_vkGetDynamicRenderingTilePropertiesQCOM)(VkDevice device, const VkRenderingInfo* pRenderingInfo, VkTilePropertiesQCOM* pProperties);
 typedef VkResult (VKAPI_PTR *PFN_vkGetFramebufferTilePropertiesQCOM)(VkDevice device, VkFramebuffer framebuffer, uint32_t* pPropertiesCount, VkTilePropertiesQCOM* pProperties);
 typedef VkResult (VKAPI_PTR *PFN_vkReleaseSwapchainImagesKHR)(VkDevice device, const VkReleaseSwapchainImagesInfoKHR* pReleaseInfo);
-typedef void (VKAPI_PTR *PFN_vkCmdConvertCooperativeVectorMatrixNV)(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos);
-typedef VkResult (VKAPI_PTR *PFN_vkConvertCooperativeVectorMatrixNV)(VkDevice device, const VkConvertCooperativeVectorMatrixInfoNV* pInfo);
-typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV)(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesNV* pProperties);
+typedef void (VKAPI_PTR *PFN_vkCmdConvertCooperativeVectorMatrixNV)(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+typedef VkResult (VKAPI_PTR *PFN_vkConvertCooperativeVectorMatrixNV)(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
+typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV)(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties);
 typedef void (VKAPI_PTR *PFN_vkGetLatencyTimingsNV)(VkDevice device, VkSwapchainKHR swapchain, VkGetLatencyMarkerInfoNV* pLatencyMarkerInfo);
 typedef VkResult (VKAPI_PTR *PFN_vkLatencySleepNV)(VkDevice device, VkSwapchainKHR swapchain, const VkLatencySleepInfoNV* pSleepInfo);
 typedef void (VKAPI_PTR *PFN_vkQueueNotifyOutOfBandNV)(VkQueue queue, const VkOutOfBandQueueTypeInfoNV* pQueueTypeInfo);
@@ -23434,6 +23466,9 @@ typedef void (VKAPI_PTR *PFN_vkGetDeviceInternalHandleNV)(VkDevice device, VkInt
 typedef void (VKAPI_PTR *PFN_vkGetPhysicalDeviceInternalHandleNV)(VkPhysicalDevice physicalDevice, VkInternalHandleNV* pHandle);
 typedef void (VKAPI_PTR *PFN_vkGetQueueInternalHandleNV)(VkQueue queue, VkInternalHandleNV* pHandle);
 typedef void (VKAPI_PTR *PFN_vkCmdSetPrimitiveRestartIndexEXT)(VkCommandBuffer commandBuffer, uint32_t primitiveRestartIndex);
+typedef void (VKAPI_PTR *PFN_vkCmdConvertCooperativeVectorMatrixEXT)(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+typedef VkResult (VKAPI_PTR *PFN_vkConvertCooperativeVectorMatrixEXT)(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
+typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT)(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties);
 
 
 /* ---- Context struct ------------------------------------------------------
@@ -23459,7 +23494,7 @@ typedef struct GloamVulkanContext {
     };
 
     union {
-        unsigned char extArray[483];
+        unsigned char extArray[486];
         struct {
         /*    0 */ unsigned char AMDX_dense_geometry_format;
         /*    1 */ unsigned char AMDX_multi_level_acceleration_structure;
@@ -23520,435 +23555,438 @@ typedef struct GloamVulkanContext {
         /*   56 */ unsigned char EXT_conditional_rendering;
         /*   57 */ unsigned char EXT_conservative_rasterization;
         /*   58 */ unsigned char EXT_cooperative_matrix_maintenance1;
-        /*   59 */ unsigned char EXT_custom_border_color;
-        /*   60 */ unsigned char EXT_custom_resolve;
-        /*   61 */ unsigned char EXT_debug_marker;
-        /*   62 */ unsigned char EXT_debug_report;
-        /*   63 */ unsigned char EXT_debug_utils;
-        /*   64 */ unsigned char EXT_depth_bias_control;
-        /*   65 */ unsigned char EXT_depth_clamp_control;
-        /*   66 */ unsigned char EXT_depth_clamp_zero_one;
-        /*   67 */ unsigned char EXT_depth_clip_control;
-        /*   68 */ unsigned char EXT_depth_clip_enable;
-        /*   69 */ unsigned char EXT_depth_range_unrestricted;
-        /*   70 */ unsigned char EXT_descriptor_buffer;
-        /*   71 */ unsigned char EXT_descriptor_heap;
-        /*   72 */ unsigned char EXT_descriptor_indexing;
-        /*   73 */ unsigned char EXT_device_address_binding_report;
-        /*   74 */ unsigned char EXT_device_fault;
-        /*   75 */ unsigned char EXT_device_generated_commands;
-        /*   76 */ unsigned char EXT_device_memory_report;
-        /*   77 */ unsigned char EXT_direct_mode_display;
-        /*   78 */ unsigned char EXT_directfb_surface;
-        /*   79 */ unsigned char EXT_discard_rectangles;
-        /*   80 */ unsigned char EXT_display_control;
-        /*   81 */ unsigned char EXT_display_surface_counter;
-        /*   82 */ unsigned char EXT_dynamic_rendering_unused_attachments;
-        /*   83 */ unsigned char EXT_extended_dynamic_state;
-        /*   84 */ unsigned char EXT_extended_dynamic_state2;
-        /*   85 */ unsigned char EXT_extended_dynamic_state3;
-        /*   86 */ unsigned char EXT_external_memory_acquire_unmodified;
-        /*   87 */ unsigned char EXT_external_memory_dma_buf;
-        /*   88 */ unsigned char EXT_external_memory_host;
-        /*   89 */ unsigned char EXT_external_memory_metal;
-        /*   90 */ unsigned char EXT_filter_cubic;
-        /*   91 */ unsigned char EXT_fragment_density_map;
-        /*   92 */ unsigned char EXT_fragment_density_map2;
-        /*   93 */ unsigned char EXT_fragment_density_map_offset;
-        /*   94 */ unsigned char EXT_fragment_shader_interlock;
-        /*   95 */ unsigned char EXT_frame_boundary;
-        /*   96 */ unsigned char EXT_full_screen_exclusive;
-        /*   97 */ unsigned char EXT_global_priority;
-        /*   98 */ unsigned char EXT_global_priority_query;
-        /*   99 */ unsigned char EXT_graphics_pipeline_library;
-        /*  100 */ unsigned char EXT_hdr_metadata;
-        /*  101 */ unsigned char EXT_headless_surface;
-        /*  102 */ unsigned char EXT_host_image_copy;
-        /*  103 */ unsigned char EXT_host_query_reset;
-        /*  104 */ unsigned char EXT_image_2d_view_of_3d;
-        /*  105 */ unsigned char EXT_image_compression_control;
-        /*  106 */ unsigned char EXT_image_compression_control_swapchain;
-        /*  107 */ unsigned char EXT_image_drm_format_modifier;
-        /*  108 */ unsigned char EXT_image_robustness;
-        /*  109 */ unsigned char EXT_image_sliced_view_of_3d;
-        /*  110 */ unsigned char EXT_image_tiling_control;
-        /*  111 */ unsigned char EXT_image_view_min_lod;
-        /*  112 */ unsigned char EXT_index_type_uint8;
-        /*  113 */ unsigned char EXT_inline_uniform_block;
-        /*  114 */ unsigned char EXT_layer_settings;
-        /*  115 */ unsigned char EXT_legacy_dithering;
-        /*  116 */ unsigned char EXT_legacy_vertex_attributes;
-        /*  117 */ unsigned char EXT_line_rasterization;
-        /*  118 */ unsigned char EXT_load_store_op_none;
-        /*  119 */ unsigned char EXT_map_memory_placed;
-        /*  120 */ unsigned char EXT_memory_budget;
-        /*  121 */ unsigned char EXT_memory_decompression;
-        /*  122 */ unsigned char EXT_memory_priority;
-        /*  123 */ unsigned char EXT_mesh_shader;
-        /*  124 */ unsigned char EXT_metal_objects;
-        /*  125 */ unsigned char EXT_metal_surface;
-        /*  126 */ unsigned char EXT_multi_draw;
-        /*  127 */ unsigned char EXT_multisampled_render_to_single_sampled;
-        /*  128 */ unsigned char EXT_multisampled_render_to_swapchain;
-        /*  129 */ unsigned char EXT_mutable_descriptor_type;
-        /*  130 */ unsigned char EXT_nested_command_buffer;
-        /*  131 */ unsigned char EXT_non_seamless_cube_map;
-        /*  132 */ unsigned char EXT_opacity_micromap;
-        /*  133 */ unsigned char EXT_pageable_device_local_memory;
-        /*  134 */ unsigned char EXT_pci_bus_info;
-        /*  135 */ unsigned char EXT_physical_device_drm;
-        /*  136 */ unsigned char EXT_pipeline_creation_cache_control;
-        /*  137 */ unsigned char EXT_pipeline_creation_feedback;
-        /*  138 */ unsigned char EXT_pipeline_library_group_handles;
-        /*  139 */ unsigned char EXT_pipeline_properties;
-        /*  140 */ unsigned char EXT_pipeline_protected_access;
-        /*  141 */ unsigned char EXT_pipeline_robustness;
-        /*  142 */ unsigned char EXT_post_depth_coverage;
-        /*  143 */ unsigned char EXT_present_mode_fifo_latest_ready;
-        /*  144 */ unsigned char EXT_present_timing;
-        /*  145 */ unsigned char EXT_primitive_restart_index;
-        /*  146 */ unsigned char EXT_primitive_topology_list_restart;
-        /*  147 */ unsigned char EXT_primitives_generated_query;
-        /*  148 */ unsigned char EXT_private_data;
-        /*  149 */ unsigned char EXT_provoking_vertex;
-        /*  150 */ unsigned char EXT_queue_family_foreign;
-        /*  151 */ unsigned char EXT_rasterization_order_attachment_access;
-        /*  152 */ unsigned char EXT_ray_tracing_invocation_reorder;
-        /*  153 */ unsigned char EXT_rgba10x6_formats;
-        /*  154 */ unsigned char EXT_robustness2;
-        /*  155 */ unsigned char EXT_sample_locations;
-        /*  156 */ unsigned char EXT_sampler_filter_minmax;
-        /*  157 */ unsigned char EXT_scalar_block_layout;
-        /*  158 */ unsigned char EXT_separate_stencil_usage;
-        /*  159 */ unsigned char EXT_shader_64bit_indexing;
-        /*  160 */ unsigned char EXT_shader_atomic_float;
-        /*  161 */ unsigned char EXT_shader_atomic_float2;
-        /*  162 */ unsigned char EXT_shader_demote_to_helper_invocation;
-        /*  163 */ unsigned char EXT_shader_float8;
-        /*  164 */ unsigned char EXT_shader_image_atomic_int64;
-        /*  165 */ unsigned char EXT_shader_long_vector;
-        /*  166 */ unsigned char EXT_shader_module_identifier;
-        /*  167 */ unsigned char EXT_shader_object;
-        /*  168 */ unsigned char EXT_shader_ocp_microscaling_types;
-        /*  169 */ unsigned char EXT_shader_replicated_composites;
-        /*  170 */ unsigned char EXT_shader_split_barrier;
-        /*  171 */ unsigned char EXT_shader_stencil_export;
-        /*  172 */ unsigned char EXT_shader_subgroup_ballot;
-        /*  173 */ unsigned char EXT_shader_subgroup_partitioned;
-        /*  174 */ unsigned char EXT_shader_subgroup_vote;
-        /*  175 */ unsigned char EXT_shader_tile_image;
-        /*  176 */ unsigned char EXT_shader_uniform_buffer_unsized_array;
-        /*  177 */ unsigned char EXT_shader_viewport_index_layer;
-        /*  178 */ unsigned char EXT_subgroup_size_control;
-        /*  179 */ unsigned char EXT_subpass_merge_feedback;
-        /*  180 */ unsigned char EXT_surface_maintenance1;
-        /*  181 */ unsigned char EXT_swapchain_colorspace;
-        /*  182 */ unsigned char EXT_swapchain_maintenance1;
-        /*  183 */ unsigned char EXT_texel_buffer_alignment;
-        /*  184 */ unsigned char EXT_texture_compression_astc_3d;
-        /*  185 */ unsigned char EXT_texture_compression_astc_hdr;
-        /*  186 */ unsigned char EXT_tooling_info;
-        /*  187 */ unsigned char EXT_transform_feedback;
-        /*  188 */ unsigned char EXT_validation_cache;
-        /*  189 */ unsigned char EXT_validation_features;
-        /*  190 */ unsigned char EXT_validation_flags;
-        /*  191 */ unsigned char EXT_vertex_address_binding_unrestricted;
-        /*  192 */ unsigned char EXT_vertex_attribute_divisor;
-        /*  193 */ unsigned char EXT_vertex_attribute_robustness;
-        /*  194 */ unsigned char EXT_vertex_input_dynamic_state;
-        /*  195 */ unsigned char EXT_ycbcr_2plane_444_formats;
-        /*  196 */ unsigned char EXT_ycbcr_image_arrays;
-        /*  197 */ unsigned char EXT_zero_initialize_device_memory;
-        /*  198 */ unsigned char FUCHSIA_buffer_collection;
-        /*  199 */ unsigned char FUCHSIA_external_memory;
-        /*  200 */ unsigned char FUCHSIA_external_semaphore;
-        /*  201 */ unsigned char FUCHSIA_imagepipe_surface;
-        /*  202 */ unsigned char GGP_frame_token;
-        /*  203 */ unsigned char GGP_stream_descriptor_surface;
-        /*  204 */ unsigned char GOOGLE_decorate_string;
-        /*  205 */ unsigned char GOOGLE_display_timing;
-        /*  206 */ unsigned char GOOGLE_hdr_smpte_st_209450_metadata;
-        /*  207 */ unsigned char GOOGLE_hlsl_functionality1;
-        /*  208 */ unsigned char GOOGLE_surfaceless_query;
-        /*  209 */ unsigned char GOOGLE_user_type;
-        /*  210 */ unsigned char HUAWEI_cluster_culling_shader;
-        /*  211 */ unsigned char HUAWEI_hdr_vivid;
-        /*  212 */ unsigned char HUAWEI_invocation_mask;
-        /*  213 */ unsigned char HUAWEI_subpass_shading;
-        /*  214 */ unsigned char IMG_filter_cubic;
-        /*  215 */ unsigned char IMG_filter_linear_2d;
-        /*  216 */ unsigned char IMG_format_pvrtc;
-        /*  217 */ unsigned char IMG_relaxed_line_rasterization;
-        /*  218 */ unsigned char INTEL_device_info;
-        /*  219 */ unsigned char INTEL_performance_query;
-        /*  220 */ unsigned char INTEL_shader_integer_functions2;
-        /*  221 */ unsigned char KHR_16bit_storage;
-        /*  222 */ unsigned char KHR_8bit_storage;
-        /*  223 */ unsigned char KHR_acceleration_structure;
-        /*  224 */ unsigned char KHR_android_surface;
-        /*  225 */ unsigned char KHR_bind_memory2;
-        /*  226 */ unsigned char KHR_buffer_device_address;
-        /*  227 */ unsigned char KHR_calibrated_timestamps;
-        /*  228 */ unsigned char KHR_compute_shader_derivatives;
-        /*  229 */ unsigned char KHR_cooperative_matrix;
-        /*  230 */ unsigned char KHR_copy_commands2;
-        /*  231 */ unsigned char KHR_copy_memory_indirect;
-        /*  232 */ unsigned char KHR_create_renderpass2;
-        /*  233 */ unsigned char KHR_dedicated_allocation;
-        /*  234 */ unsigned char KHR_deferred_host_operations;
-        /*  235 */ unsigned char KHR_depth_clamp_zero_one;
-        /*  236 */ unsigned char KHR_depth_stencil_resolve;
-        /*  237 */ unsigned char KHR_descriptor_update_template;
-        /*  238 */ unsigned char KHR_device_address_commands;
-        /*  239 */ unsigned char KHR_device_fault;
-        /*  240 */ unsigned char KHR_device_group;
-        /*  241 */ unsigned char KHR_device_group_creation;
-        /*  242 */ unsigned char KHR_display;
-        /*  243 */ unsigned char KHR_display_swapchain;
-        /*  244 */ unsigned char KHR_draw_indirect_count;
-        /*  245 */ unsigned char KHR_driver_properties;
-        /*  246 */ unsigned char KHR_dynamic_rendering;
-        /*  247 */ unsigned char KHR_dynamic_rendering_local_read;
-        /*  248 */ unsigned char KHR_extended_flags;
-        /*  249 */ unsigned char KHR_external_fence;
-        /*  250 */ unsigned char KHR_external_fence_capabilities;
-        /*  251 */ unsigned char KHR_external_fence_fd;
-        /*  252 */ unsigned char KHR_external_fence_win32;
-        /*  253 */ unsigned char KHR_external_memory;
-        /*  254 */ unsigned char KHR_external_memory_capabilities;
-        /*  255 */ unsigned char KHR_external_memory_fd;
-        /*  256 */ unsigned char KHR_external_memory_win32;
-        /*  257 */ unsigned char KHR_external_semaphore;
-        /*  258 */ unsigned char KHR_external_semaphore_capabilities;
-        /*  259 */ unsigned char KHR_external_semaphore_fd;
-        /*  260 */ unsigned char KHR_external_semaphore_win32;
-        /*  261 */ unsigned char KHR_format_feature_flags2;
-        /*  262 */ unsigned char KHR_fragment_shader_barycentric;
-        /*  263 */ unsigned char KHR_fragment_shading_rate;
-        /*  264 */ unsigned char KHR_get_display_properties2;
-        /*  265 */ unsigned char KHR_get_memory_requirements2;
-        /*  266 */ unsigned char KHR_get_physical_device_properties2;
-        /*  267 */ unsigned char KHR_get_surface_capabilities2;
-        /*  268 */ unsigned char KHR_global_priority;
-        /*  269 */ unsigned char KHR_image_format_list;
-        /*  270 */ unsigned char KHR_imageless_framebuffer;
-        /*  271 */ unsigned char KHR_incremental_present;
-        /*  272 */ unsigned char KHR_index_type_uint8;
-        /*  273 */ unsigned char KHR_internally_synchronized_queues;
-        /*  274 */ unsigned char KHR_line_rasterization;
-        /*  275 */ unsigned char KHR_load_store_op_none;
-        /*  276 */ unsigned char KHR_maintenance1;
-        /*  277 */ unsigned char KHR_maintenance10;
-        /*  278 */ unsigned char KHR_maintenance11;
-        /*  279 */ unsigned char KHR_maintenance12;
-        /*  280 */ unsigned char KHR_maintenance2;
-        /*  281 */ unsigned char KHR_maintenance3;
-        /*  282 */ unsigned char KHR_maintenance4;
-        /*  283 */ unsigned char KHR_maintenance5;
-        /*  284 */ unsigned char KHR_maintenance6;
-        /*  285 */ unsigned char KHR_maintenance7;
-        /*  286 */ unsigned char KHR_maintenance8;
-        /*  287 */ unsigned char KHR_maintenance9;
-        /*  288 */ unsigned char KHR_map_memory2;
-        /*  289 */ unsigned char KHR_multiview;
-        /*  290 */ unsigned char KHR_opacity_micromap;
-        /*  291 */ unsigned char KHR_performance_query;
-        /*  292 */ unsigned char KHR_pipeline_binary;
-        /*  293 */ unsigned char KHR_pipeline_executable_properties;
-        /*  294 */ unsigned char KHR_pipeline_library;
-        /*  295 */ unsigned char KHR_pipeline_library_group_handles;
-        /*  296 */ unsigned char KHR_portability_enumeration;
-        /*  297 */ unsigned char KHR_portability_subset;
-        /*  298 */ unsigned char KHR_present_id;
-        /*  299 */ unsigned char KHR_present_id2;
-        /*  300 */ unsigned char KHR_present_mode_fifo_latest_ready;
-        /*  301 */ unsigned char KHR_present_wait;
-        /*  302 */ unsigned char KHR_present_wait2;
-        /*  303 */ unsigned char KHR_push_descriptor;
-        /*  304 */ unsigned char KHR_ray_query;
-        /*  305 */ unsigned char KHR_ray_tracing_maintenance1;
-        /*  306 */ unsigned char KHR_ray_tracing_pipeline;
-        /*  307 */ unsigned char KHR_ray_tracing_position_fetch;
-        /*  308 */ unsigned char KHR_relaxed_block_layout;
-        /*  309 */ unsigned char KHR_robustness2;
-        /*  310 */ unsigned char KHR_sampler_mirror_clamp_to_edge;
-        /*  311 */ unsigned char KHR_sampler_ycbcr_conversion;
-        /*  312 */ unsigned char KHR_separate_depth_stencil_layouts;
-        /*  313 */ unsigned char KHR_shader_abort;
-        /*  314 */ unsigned char KHR_shader_atomic_int64;
-        /*  315 */ unsigned char KHR_shader_bfloat16;
-        /*  316 */ unsigned char KHR_shader_clock;
-        /*  317 */ unsigned char KHR_shader_constant_data;
-        /*  318 */ unsigned char KHR_shader_draw_parameters;
-        /*  319 */ unsigned char KHR_shader_expect_assume;
-        /*  320 */ unsigned char KHR_shader_float16_int8;
-        /*  321 */ unsigned char KHR_shader_float_controls;
-        /*  322 */ unsigned char KHR_shader_float_controls2;
-        /*  323 */ unsigned char KHR_shader_fma;
-        /*  324 */ unsigned char KHR_shader_integer_dot_product;
-        /*  325 */ unsigned char KHR_shader_maximal_reconvergence;
-        /*  326 */ unsigned char KHR_shader_non_semantic_info;
-        /*  327 */ unsigned char KHR_shader_quad_control;
-        /*  328 */ unsigned char KHR_shader_relaxed_extended_instruction;
-        /*  329 */ unsigned char KHR_shader_subgroup_extended_types;
-        /*  330 */ unsigned char KHR_shader_subgroup_rotate;
-        /*  331 */ unsigned char KHR_shader_subgroup_uniform_control_flow;
-        /*  332 */ unsigned char KHR_shader_terminate_invocation;
-        /*  333 */ unsigned char KHR_shader_untyped_pointers;
-        /*  334 */ unsigned char KHR_shared_presentable_image;
-        /*  335 */ unsigned char KHR_spirv_1_4;
-        /*  336 */ unsigned char KHR_storage_buffer_storage_class;
-        /*  337 */ unsigned char KHR_surface;
-        /*  338 */ unsigned char KHR_surface_maintenance1;
-        /*  339 */ unsigned char KHR_surface_protected_capabilities;
-        /*  340 */ unsigned char KHR_swapchain;
-        /*  341 */ unsigned char KHR_swapchain_maintenance1;
-        /*  342 */ unsigned char KHR_swapchain_mutable_format;
-        /*  343 */ unsigned char KHR_synchronization2;
-        /*  344 */ unsigned char KHR_timeline_semaphore;
-        /*  345 */ unsigned char KHR_unified_image_layouts;
-        /*  346 */ unsigned char KHR_uniform_buffer_standard_layout;
-        /*  347 */ unsigned char KHR_variable_pointers;
-        /*  348 */ unsigned char KHR_vertex_attribute_divisor;
-        /*  349 */ unsigned char KHR_video_decode_av1;
-        /*  350 */ unsigned char KHR_video_decode_h264;
-        /*  351 */ unsigned char KHR_video_decode_h265;
-        /*  352 */ unsigned char KHR_video_decode_queue;
-        /*  353 */ unsigned char KHR_video_decode_vp9;
-        /*  354 */ unsigned char KHR_video_encode_av1;
-        /*  355 */ unsigned char KHR_video_encode_feedback2;
-        /*  356 */ unsigned char KHR_video_encode_h264;
-        /*  357 */ unsigned char KHR_video_encode_h265;
-        /*  358 */ unsigned char KHR_video_encode_intra_refresh;
-        /*  359 */ unsigned char KHR_video_encode_quantization_map;
-        /*  360 */ unsigned char KHR_video_encode_queue;
-        /*  361 */ unsigned char KHR_video_maintenance1;
-        /*  362 */ unsigned char KHR_video_maintenance2;
-        /*  363 */ unsigned char KHR_video_queue;
-        /*  364 */ unsigned char KHR_vulkan_memory_model;
-        /*  365 */ unsigned char KHR_wayland_surface;
-        /*  366 */ unsigned char KHR_win32_keyed_mutex;
-        /*  367 */ unsigned char KHR_win32_surface;
-        /*  368 */ unsigned char KHR_workgroup_memory_explicit_layout;
-        /*  369 */ unsigned char KHR_xcb_surface;
-        /*  370 */ unsigned char KHR_xlib_surface;
-        /*  371 */ unsigned char KHR_zero_initialize_workgroup_memory;
-        /*  372 */ unsigned char LUNARG_direct_driver_loading;
-        /*  373 */ unsigned char MESA_image_alignment_control;
-        /*  374 */ unsigned char MSFT_layered_driver;
-        /*  375 */ unsigned char MVK_ios_surface;
-        /*  376 */ unsigned char MVK_macos_surface;
-        /*  377 */ unsigned char NN_vi_surface;
-        /*  378 */ unsigned char NVX_binary_import;
-        /*  379 */ unsigned char NVX_image_view_handle;
-        /*  380 */ unsigned char NVX_multiview_per_view_attributes;
-        /*  381 */ unsigned char NV_acquire_winrt_display;
-        /*  382 */ unsigned char NV_clip_space_w_scaling;
-        /*  383 */ unsigned char NV_cluster_acceleration_structure;
-        /*  384 */ unsigned char NV_command_buffer_inheritance;
-        /*  385 */ unsigned char NV_compute_occupancy_priority;
-        /*  386 */ unsigned char NV_compute_shader_derivatives;
-        /*  387 */ unsigned char NV_cooperative_matrix;
-        /*  388 */ unsigned char NV_cooperative_matrix2;
-        /*  389 */ unsigned char NV_cooperative_matrix_decode_vector;
-        /*  390 */ unsigned char NV_cooperative_vector;
-        /*  391 */ unsigned char NV_copy_memory_indirect;
-        /*  392 */ unsigned char NV_corner_sampled_image;
-        /*  393 */ unsigned char NV_coverage_reduction_mode;
-        /*  394 */ unsigned char NV_cuda_kernel_launch;
-        /*  395 */ unsigned char NV_dedicated_allocation;
-        /*  396 */ unsigned char NV_dedicated_allocation_image_aliasing;
-        /*  397 */ unsigned char NV_descriptor_pool_overallocation;
-        /*  398 */ unsigned char NV_device_diagnostic_checkpoints;
-        /*  399 */ unsigned char NV_device_diagnostics_config;
-        /*  400 */ unsigned char NV_device_generated_commands;
-        /*  401 */ unsigned char NV_device_generated_commands_compute;
-        /*  402 */ unsigned char NV_displacement_micromap;
-        /*  403 */ unsigned char NV_display_stereo;
-        /*  404 */ unsigned char NV_extended_sparse_address_space;
-        /*  405 */ unsigned char NV_external_compute_queue;
-        /*  406 */ unsigned char NV_external_memory;
-        /*  407 */ unsigned char NV_external_memory_capabilities;
-        /*  408 */ unsigned char NV_external_memory_rdma;
-        /*  409 */ unsigned char NV_external_memory_win32;
-        /*  410 */ unsigned char NV_fill_rectangle;
-        /*  411 */ unsigned char NV_fragment_coverage_to_color;
-        /*  412 */ unsigned char NV_fragment_shader_barycentric;
-        /*  413 */ unsigned char NV_fragment_shading_rate_enums;
-        /*  414 */ unsigned char NV_framebuffer_mixed_samples;
-        /*  415 */ unsigned char NV_geometry_shader_passthrough;
-        /*  416 */ unsigned char NV_glsl_shader;
-        /*  417 */ unsigned char NV_inherited_viewport_scissor;
-        /*  418 */ unsigned char NV_internal_handle;
-        /*  419 */ unsigned char NV_linear_color_attachment;
-        /*  420 */ unsigned char NV_low_latency;
-        /*  421 */ unsigned char NV_low_latency2;
-        /*  422 */ unsigned char NV_memory_decompression;
-        /*  423 */ unsigned char NV_mesh_shader;
-        /*  424 */ unsigned char NV_optical_flow;
-        /*  425 */ unsigned char NV_partitioned_acceleration_structure;
-        /*  426 */ unsigned char NV_per_stage_descriptor_set;
-        /*  427 */ unsigned char NV_present_barrier;
-        /*  428 */ unsigned char NV_present_metering;
-        /*  429 */ unsigned char NV_private_data_base_handle;
-        /*  430 */ unsigned char NV_push_constant_bank;
-        /*  431 */ unsigned char NV_raw_access_chains;
-        /*  432 */ unsigned char NV_ray_tracing;
-        /*  433 */ unsigned char NV_ray_tracing_invocation_reorder;
-        /*  434 */ unsigned char NV_ray_tracing_linear_swept_spheres;
-        /*  435 */ unsigned char NV_ray_tracing_motion_blur;
-        /*  436 */ unsigned char NV_ray_tracing_validation;
-        /*  437 */ unsigned char NV_representative_fragment_test;
-        /*  438 */ unsigned char NV_sample_mask_override_coverage;
-        /*  439 */ unsigned char NV_scissor_exclusive;
-        /*  440 */ unsigned char NV_shader_atomic_float16_vector;
-        /*  441 */ unsigned char NV_shader_image_footprint;
-        /*  442 */ unsigned char NV_shader_sm_builtins;
-        /*  443 */ unsigned char NV_shader_subgroup_partitioned;
-        /*  444 */ unsigned char NV_shading_rate_image;
-        /*  445 */ unsigned char NV_viewport_array2;
-        /*  446 */ unsigned char NV_viewport_swizzle;
-        /*  447 */ unsigned char NV_win32_keyed_mutex;
-        /*  448 */ unsigned char OHOS_external_memory;
-        /*  449 */ unsigned char OHOS_surface;
-        /*  450 */ unsigned char QCOM_cooperative_matrix_conversion;
-        /*  451 */ unsigned char QCOM_data_graph_model;
-        /*  452 */ unsigned char QCOM_elapsed_timer_query;
-        /*  453 */ unsigned char QCOM_filter_cubic_clamp;
-        /*  454 */ unsigned char QCOM_filter_cubic_weights;
-        /*  455 */ unsigned char QCOM_fragment_density_map_offset;
-        /*  456 */ unsigned char QCOM_image_processing;
-        /*  457 */ unsigned char QCOM_image_processing2;
-        /*  458 */ unsigned char QCOM_image_processing3;
-        /*  459 */ unsigned char QCOM_multiview_per_view_render_areas;
-        /*  460 */ unsigned char QCOM_multiview_per_view_viewports;
-        /*  461 */ unsigned char QCOM_queue_perf_hint;
-        /*  462 */ unsigned char QCOM_render_pass_shader_resolve;
-        /*  463 */ unsigned char QCOM_render_pass_store_ops;
-        /*  464 */ unsigned char QCOM_render_pass_transform;
-        /*  465 */ unsigned char QCOM_rotated_copy_commands;
-        /*  466 */ unsigned char QCOM_shader_multiple_wait_queues;
-        /*  467 */ unsigned char QCOM_tile_memory_heap;
-        /*  468 */ unsigned char QCOM_tile_properties;
-        /*  469 */ unsigned char QCOM_tile_shading;
-        /*  470 */ unsigned char QCOM_ycbcr_degamma;
-        /*  471 */ unsigned char QNX_external_memory_screen_buffer;
-        /*  472 */ unsigned char QNX_screen_surface;
-        /*  473 */ unsigned char SEC_amigo_profiling;
-        /*  474 */ unsigned char SEC_pipeline_cache_incremental_mode;
-        /*  475 */ unsigned char SEC_throttle_hint;
-        /*  476 */ unsigned char SEC_ubm_surface;
-        /*  477 */ unsigned char VALVE_buffer_device_address_allocation_alignment;
-        /*  478 */ unsigned char VALVE_descriptor_set_host_mapping;
-        /*  479 */ unsigned char VALVE_fragment_density_map_layered;
-        /*  480 */ unsigned char VALVE_mutable_descriptor_type;
-        /*  481 */ unsigned char VALVE_shader_mixed_float_dot_product;
-        /*  482 */ unsigned char VALVE_video_encode_rgb_conversion;
+        /*   59 */ unsigned char EXT_cooperative_vector;
+        /*   60 */ unsigned char EXT_custom_border_color;
+        /*   61 */ unsigned char EXT_custom_resolve;
+        /*   62 */ unsigned char EXT_debug_marker;
+        /*   63 */ unsigned char EXT_debug_report;
+        /*   64 */ unsigned char EXT_debug_utils;
+        /*   65 */ unsigned char EXT_depth_bias_control;
+        /*   66 */ unsigned char EXT_depth_clamp_control;
+        /*   67 */ unsigned char EXT_depth_clamp_zero_one;
+        /*   68 */ unsigned char EXT_depth_clip_control;
+        /*   69 */ unsigned char EXT_depth_clip_enable;
+        /*   70 */ unsigned char EXT_depth_range_unrestricted;
+        /*   71 */ unsigned char EXT_descriptor_buffer;
+        /*   72 */ unsigned char EXT_descriptor_heap;
+        /*   73 */ unsigned char EXT_descriptor_indexing;
+        /*   74 */ unsigned char EXT_device_address_binding_report;
+        /*   75 */ unsigned char EXT_device_fault;
+        /*   76 */ unsigned char EXT_device_generated_commands;
+        /*   77 */ unsigned char EXT_device_memory_report;
+        /*   78 */ unsigned char EXT_direct_mode_display;
+        /*   79 */ unsigned char EXT_directfb_surface;
+        /*   80 */ unsigned char EXT_discard_rectangles;
+        /*   81 */ unsigned char EXT_display_control;
+        /*   82 */ unsigned char EXT_display_surface_counter;
+        /*   83 */ unsigned char EXT_dynamic_rendering_unused_attachments;
+        /*   84 */ unsigned char EXT_extended_dynamic_state;
+        /*   85 */ unsigned char EXT_extended_dynamic_state2;
+        /*   86 */ unsigned char EXT_extended_dynamic_state3;
+        /*   87 */ unsigned char EXT_external_memory_acquire_unmodified;
+        /*   88 */ unsigned char EXT_external_memory_dma_buf;
+        /*   89 */ unsigned char EXT_external_memory_host;
+        /*   90 */ unsigned char EXT_external_memory_metal;
+        /*   91 */ unsigned char EXT_external_semaphore_drm_syncobj;
+        /*   92 */ unsigned char EXT_filter_cubic;
+        /*   93 */ unsigned char EXT_fragment_density_map;
+        /*   94 */ unsigned char EXT_fragment_density_map2;
+        /*   95 */ unsigned char EXT_fragment_density_map_offset;
+        /*   96 */ unsigned char EXT_fragment_shader_interlock;
+        /*   97 */ unsigned char EXT_frame_boundary;
+        /*   98 */ unsigned char EXT_full_screen_exclusive;
+        /*   99 */ unsigned char EXT_global_priority;
+        /*  100 */ unsigned char EXT_global_priority_query;
+        /*  101 */ unsigned char EXT_graphics_pipeline_library;
+        /*  102 */ unsigned char EXT_hdr_metadata;
+        /*  103 */ unsigned char EXT_headless_surface;
+        /*  104 */ unsigned char EXT_host_image_copy;
+        /*  105 */ unsigned char EXT_host_query_reset;
+        /*  106 */ unsigned char EXT_image_2d_view_of_3d;
+        /*  107 */ unsigned char EXT_image_compression_control;
+        /*  108 */ unsigned char EXT_image_compression_control_swapchain;
+        /*  109 */ unsigned char EXT_image_drm_format_modifier;
+        /*  110 */ unsigned char EXT_image_robustness;
+        /*  111 */ unsigned char EXT_image_sliced_view_of_3d;
+        /*  112 */ unsigned char EXT_image_tiling_control;
+        /*  113 */ unsigned char EXT_image_view_min_lod;
+        /*  114 */ unsigned char EXT_index_type_uint8;
+        /*  115 */ unsigned char EXT_inline_uniform_block;
+        /*  116 */ unsigned char EXT_layer_settings;
+        /*  117 */ unsigned char EXT_legacy_dithering;
+        /*  118 */ unsigned char EXT_legacy_vertex_attributes;
+        /*  119 */ unsigned char EXT_line_rasterization;
+        /*  120 */ unsigned char EXT_load_store_op_none;
+        /*  121 */ unsigned char EXT_map_memory_placed;
+        /*  122 */ unsigned char EXT_memory_budget;
+        /*  123 */ unsigned char EXT_memory_decompression;
+        /*  124 */ unsigned char EXT_memory_priority;
+        /*  125 */ unsigned char EXT_mesh_shader;
+        /*  126 */ unsigned char EXT_metal_objects;
+        /*  127 */ unsigned char EXT_metal_surface;
+        /*  128 */ unsigned char EXT_multi_draw;
+        /*  129 */ unsigned char EXT_multisampled_render_to_single_sampled;
+        /*  130 */ unsigned char EXT_multisampled_render_to_swapchain;
+        /*  131 */ unsigned char EXT_mutable_descriptor_type;
+        /*  132 */ unsigned char EXT_nested_command_buffer;
+        /*  133 */ unsigned char EXT_non_seamless_cube_map;
+        /*  134 */ unsigned char EXT_opacity_micromap;
+        /*  135 */ unsigned char EXT_pageable_device_local_memory;
+        /*  136 */ unsigned char EXT_pci_bus_info;
+        /*  137 */ unsigned char EXT_physical_device_drm;
+        /*  138 */ unsigned char EXT_pipeline_creation_cache_control;
+        /*  139 */ unsigned char EXT_pipeline_creation_feedback;
+        /*  140 */ unsigned char EXT_pipeline_library_group_handles;
+        /*  141 */ unsigned char EXT_pipeline_properties;
+        /*  142 */ unsigned char EXT_pipeline_protected_access;
+        /*  143 */ unsigned char EXT_pipeline_robustness;
+        /*  144 */ unsigned char EXT_post_depth_coverage;
+        /*  145 */ unsigned char EXT_present_mode_fifo_latest_ready;
+        /*  146 */ unsigned char EXT_present_timing;
+        /*  147 */ unsigned char EXT_primitive_restart_index;
+        /*  148 */ unsigned char EXT_primitive_topology_list_restart;
+        /*  149 */ unsigned char EXT_primitives_generated_query;
+        /*  150 */ unsigned char EXT_private_data;
+        /*  151 */ unsigned char EXT_provoking_vertex;
+        /*  152 */ unsigned char EXT_queue_family_foreign;
+        /*  153 */ unsigned char EXT_rasterization_order_attachment_access;
+        /*  154 */ unsigned char EXT_ray_tracing_invocation_reorder;
+        /*  155 */ unsigned char EXT_rgba10x6_formats;
+        /*  156 */ unsigned char EXT_robustness2;
+        /*  157 */ unsigned char EXT_sample_locations;
+        /*  158 */ unsigned char EXT_sampler_filter_minmax;
+        /*  159 */ unsigned char EXT_scalar_block_layout;
+        /*  160 */ unsigned char EXT_separate_stencil_usage;
+        /*  161 */ unsigned char EXT_shader_64bit_indexing;
+        /*  162 */ unsigned char EXT_shader_atomic_float;
+        /*  163 */ unsigned char EXT_shader_atomic_float2;
+        /*  164 */ unsigned char EXT_shader_demote_to_helper_invocation;
+        /*  165 */ unsigned char EXT_shader_early_and_late_fragment_tests;
+        /*  166 */ unsigned char EXT_shader_float8;
+        /*  167 */ unsigned char EXT_shader_image_atomic_int64;
+        /*  168 */ unsigned char EXT_shader_long_vector;
+        /*  169 */ unsigned char EXT_shader_module_identifier;
+        /*  170 */ unsigned char EXT_shader_object;
+        /*  171 */ unsigned char EXT_shader_ocp_microscaling_types;
+        /*  172 */ unsigned char EXT_shader_replicated_composites;
+        /*  173 */ unsigned char EXT_shader_split_barrier;
+        /*  174 */ unsigned char EXT_shader_stencil_export;
+        /*  175 */ unsigned char EXT_shader_subgroup_ballot;
+        /*  176 */ unsigned char EXT_shader_subgroup_partitioned;
+        /*  177 */ unsigned char EXT_shader_subgroup_vote;
+        /*  178 */ unsigned char EXT_shader_tile_image;
+        /*  179 */ unsigned char EXT_shader_uniform_buffer_unsized_array;
+        /*  180 */ unsigned char EXT_shader_viewport_index_layer;
+        /*  181 */ unsigned char EXT_subgroup_size_control;
+        /*  182 */ unsigned char EXT_subpass_merge_feedback;
+        /*  183 */ unsigned char EXT_surface_maintenance1;
+        /*  184 */ unsigned char EXT_swapchain_colorspace;
+        /*  185 */ unsigned char EXT_swapchain_maintenance1;
+        /*  186 */ unsigned char EXT_texel_buffer_alignment;
+        /*  187 */ unsigned char EXT_texture_compression_astc_3d;
+        /*  188 */ unsigned char EXT_texture_compression_astc_hdr;
+        /*  189 */ unsigned char EXT_tooling_info;
+        /*  190 */ unsigned char EXT_transform_feedback;
+        /*  191 */ unsigned char EXT_validation_cache;
+        /*  192 */ unsigned char EXT_validation_features;
+        /*  193 */ unsigned char EXT_validation_flags;
+        /*  194 */ unsigned char EXT_vertex_address_binding_unrestricted;
+        /*  195 */ unsigned char EXT_vertex_attribute_divisor;
+        /*  196 */ unsigned char EXT_vertex_attribute_robustness;
+        /*  197 */ unsigned char EXT_vertex_input_dynamic_state;
+        /*  198 */ unsigned char EXT_ycbcr_2plane_444_formats;
+        /*  199 */ unsigned char EXT_ycbcr_image_arrays;
+        /*  200 */ unsigned char EXT_zero_initialize_device_memory;
+        /*  201 */ unsigned char FUCHSIA_buffer_collection;
+        /*  202 */ unsigned char FUCHSIA_external_memory;
+        /*  203 */ unsigned char FUCHSIA_external_semaphore;
+        /*  204 */ unsigned char FUCHSIA_imagepipe_surface;
+        /*  205 */ unsigned char GGP_frame_token;
+        /*  206 */ unsigned char GGP_stream_descriptor_surface;
+        /*  207 */ unsigned char GOOGLE_decorate_string;
+        /*  208 */ unsigned char GOOGLE_display_timing;
+        /*  209 */ unsigned char GOOGLE_hdr_smpte_st_209450_metadata;
+        /*  210 */ unsigned char GOOGLE_hlsl_functionality1;
+        /*  211 */ unsigned char GOOGLE_surfaceless_query;
+        /*  212 */ unsigned char GOOGLE_user_type;
+        /*  213 */ unsigned char HUAWEI_cluster_culling_shader;
+        /*  214 */ unsigned char HUAWEI_hdr_vivid;
+        /*  215 */ unsigned char HUAWEI_invocation_mask;
+        /*  216 */ unsigned char HUAWEI_subpass_shading;
+        /*  217 */ unsigned char IMG_filter_cubic;
+        /*  218 */ unsigned char IMG_filter_linear_2d;
+        /*  219 */ unsigned char IMG_format_pvrtc;
+        /*  220 */ unsigned char IMG_relaxed_line_rasterization;
+        /*  221 */ unsigned char INTEL_device_info;
+        /*  222 */ unsigned char INTEL_performance_query;
+        /*  223 */ unsigned char INTEL_shader_integer_functions2;
+        /*  224 */ unsigned char KHR_16bit_storage;
+        /*  225 */ unsigned char KHR_8bit_storage;
+        /*  226 */ unsigned char KHR_acceleration_structure;
+        /*  227 */ unsigned char KHR_android_surface;
+        /*  228 */ unsigned char KHR_bind_memory2;
+        /*  229 */ unsigned char KHR_buffer_device_address;
+        /*  230 */ unsigned char KHR_calibrated_timestamps;
+        /*  231 */ unsigned char KHR_compute_shader_derivatives;
+        /*  232 */ unsigned char KHR_cooperative_matrix;
+        /*  233 */ unsigned char KHR_copy_commands2;
+        /*  234 */ unsigned char KHR_copy_memory_indirect;
+        /*  235 */ unsigned char KHR_create_renderpass2;
+        /*  236 */ unsigned char KHR_dedicated_allocation;
+        /*  237 */ unsigned char KHR_deferred_host_operations;
+        /*  238 */ unsigned char KHR_depth_clamp_zero_one;
+        /*  239 */ unsigned char KHR_depth_stencil_resolve;
+        /*  240 */ unsigned char KHR_descriptor_update_template;
+        /*  241 */ unsigned char KHR_device_address_commands;
+        /*  242 */ unsigned char KHR_device_fault;
+        /*  243 */ unsigned char KHR_device_group;
+        /*  244 */ unsigned char KHR_device_group_creation;
+        /*  245 */ unsigned char KHR_display;
+        /*  246 */ unsigned char KHR_display_swapchain;
+        /*  247 */ unsigned char KHR_draw_indirect_count;
+        /*  248 */ unsigned char KHR_driver_properties;
+        /*  249 */ unsigned char KHR_dynamic_rendering;
+        /*  250 */ unsigned char KHR_dynamic_rendering_local_read;
+        /*  251 */ unsigned char KHR_extended_flags;
+        /*  252 */ unsigned char KHR_external_fence;
+        /*  253 */ unsigned char KHR_external_fence_capabilities;
+        /*  254 */ unsigned char KHR_external_fence_fd;
+        /*  255 */ unsigned char KHR_external_fence_win32;
+        /*  256 */ unsigned char KHR_external_memory;
+        /*  257 */ unsigned char KHR_external_memory_capabilities;
+        /*  258 */ unsigned char KHR_external_memory_fd;
+        /*  259 */ unsigned char KHR_external_memory_win32;
+        /*  260 */ unsigned char KHR_external_semaphore;
+        /*  261 */ unsigned char KHR_external_semaphore_capabilities;
+        /*  262 */ unsigned char KHR_external_semaphore_fd;
+        /*  263 */ unsigned char KHR_external_semaphore_win32;
+        /*  264 */ unsigned char KHR_format_feature_flags2;
+        /*  265 */ unsigned char KHR_fragment_shader_barycentric;
+        /*  266 */ unsigned char KHR_fragment_shading_rate;
+        /*  267 */ unsigned char KHR_get_display_properties2;
+        /*  268 */ unsigned char KHR_get_memory_requirements2;
+        /*  269 */ unsigned char KHR_get_physical_device_properties2;
+        /*  270 */ unsigned char KHR_get_surface_capabilities2;
+        /*  271 */ unsigned char KHR_global_priority;
+        /*  272 */ unsigned char KHR_image_format_list;
+        /*  273 */ unsigned char KHR_imageless_framebuffer;
+        /*  274 */ unsigned char KHR_incremental_present;
+        /*  275 */ unsigned char KHR_index_type_uint8;
+        /*  276 */ unsigned char KHR_internally_synchronized_queues;
+        /*  277 */ unsigned char KHR_line_rasterization;
+        /*  278 */ unsigned char KHR_load_store_op_none;
+        /*  279 */ unsigned char KHR_maintenance1;
+        /*  280 */ unsigned char KHR_maintenance10;
+        /*  281 */ unsigned char KHR_maintenance11;
+        /*  282 */ unsigned char KHR_maintenance12;
+        /*  283 */ unsigned char KHR_maintenance2;
+        /*  284 */ unsigned char KHR_maintenance3;
+        /*  285 */ unsigned char KHR_maintenance4;
+        /*  286 */ unsigned char KHR_maintenance5;
+        /*  287 */ unsigned char KHR_maintenance6;
+        /*  288 */ unsigned char KHR_maintenance7;
+        /*  289 */ unsigned char KHR_maintenance8;
+        /*  290 */ unsigned char KHR_maintenance9;
+        /*  291 */ unsigned char KHR_map_memory2;
+        /*  292 */ unsigned char KHR_multiview;
+        /*  293 */ unsigned char KHR_opacity_micromap;
+        /*  294 */ unsigned char KHR_performance_query;
+        /*  295 */ unsigned char KHR_pipeline_binary;
+        /*  296 */ unsigned char KHR_pipeline_executable_properties;
+        /*  297 */ unsigned char KHR_pipeline_library;
+        /*  298 */ unsigned char KHR_pipeline_library_group_handles;
+        /*  299 */ unsigned char KHR_portability_enumeration;
+        /*  300 */ unsigned char KHR_present_id;
+        /*  301 */ unsigned char KHR_present_id2;
+        /*  302 */ unsigned char KHR_present_mode_fifo_latest_ready;
+        /*  303 */ unsigned char KHR_present_wait;
+        /*  304 */ unsigned char KHR_present_wait2;
+        /*  305 */ unsigned char KHR_push_descriptor;
+        /*  306 */ unsigned char KHR_ray_query;
+        /*  307 */ unsigned char KHR_ray_tracing_maintenance1;
+        /*  308 */ unsigned char KHR_ray_tracing_pipeline;
+        /*  309 */ unsigned char KHR_ray_tracing_position_fetch;
+        /*  310 */ unsigned char KHR_relaxed_block_layout;
+        /*  311 */ unsigned char KHR_robustness2;
+        /*  312 */ unsigned char KHR_sampler_mirror_clamp_to_edge;
+        /*  313 */ unsigned char KHR_sampler_ycbcr_conversion;
+        /*  314 */ unsigned char KHR_separate_depth_stencil_layouts;
+        /*  315 */ unsigned char KHR_shader_abort;
+        /*  316 */ unsigned char KHR_shader_atomic_int64;
+        /*  317 */ unsigned char KHR_shader_bfloat16;
+        /*  318 */ unsigned char KHR_shader_clock;
+        /*  319 */ unsigned char KHR_shader_constant_data;
+        /*  320 */ unsigned char KHR_shader_draw_parameters;
+        /*  321 */ unsigned char KHR_shader_expect_assume;
+        /*  322 */ unsigned char KHR_shader_float16_int8;
+        /*  323 */ unsigned char KHR_shader_float_controls;
+        /*  324 */ unsigned char KHR_shader_float_controls2;
+        /*  325 */ unsigned char KHR_shader_fma;
+        /*  326 */ unsigned char KHR_shader_integer_dot_product;
+        /*  327 */ unsigned char KHR_shader_maximal_reconvergence;
+        /*  328 */ unsigned char KHR_shader_non_semantic_info;
+        /*  329 */ unsigned char KHR_shader_quad_control;
+        /*  330 */ unsigned char KHR_shader_relaxed_extended_instruction;
+        /*  331 */ unsigned char KHR_shader_subgroup_extended_types;
+        /*  332 */ unsigned char KHR_shader_subgroup_rotate;
+        /*  333 */ unsigned char KHR_shader_subgroup_uniform_control_flow;
+        /*  334 */ unsigned char KHR_shader_terminate_invocation;
+        /*  335 */ unsigned char KHR_shader_untyped_pointers;
+        /*  336 */ unsigned char KHR_shared_presentable_image;
+        /*  337 */ unsigned char KHR_spirv_1_4;
+        /*  338 */ unsigned char KHR_storage_buffer_storage_class;
+        /*  339 */ unsigned char KHR_surface;
+        /*  340 */ unsigned char KHR_surface_maintenance1;
+        /*  341 */ unsigned char KHR_surface_protected_capabilities;
+        /*  342 */ unsigned char KHR_swapchain;
+        /*  343 */ unsigned char KHR_swapchain_maintenance1;
+        /*  344 */ unsigned char KHR_swapchain_mutable_format;
+        /*  345 */ unsigned char KHR_synchronization2;
+        /*  346 */ unsigned char KHR_timeline_semaphore;
+        /*  347 */ unsigned char KHR_unified_image_layouts;
+        /*  348 */ unsigned char KHR_uniform_buffer_standard_layout;
+        /*  349 */ unsigned char KHR_variable_pointers;
+        /*  350 */ unsigned char KHR_vertex_attribute_divisor;
+        /*  351 */ unsigned char KHR_video_decode_av1;
+        /*  352 */ unsigned char KHR_video_decode_h264;
+        /*  353 */ unsigned char KHR_video_decode_h265;
+        /*  354 */ unsigned char KHR_video_decode_queue;
+        /*  355 */ unsigned char KHR_video_decode_vp9;
+        /*  356 */ unsigned char KHR_video_encode_av1;
+        /*  357 */ unsigned char KHR_video_encode_feedback2;
+        /*  358 */ unsigned char KHR_video_encode_h264;
+        /*  359 */ unsigned char KHR_video_encode_h265;
+        /*  360 */ unsigned char KHR_video_encode_intra_refresh;
+        /*  361 */ unsigned char KHR_video_encode_quantization_map;
+        /*  362 */ unsigned char KHR_video_encode_queue;
+        /*  363 */ unsigned char KHR_video_maintenance1;
+        /*  364 */ unsigned char KHR_video_maintenance2;
+        /*  365 */ unsigned char KHR_video_queue;
+        /*  366 */ unsigned char KHR_vulkan_memory_model;
+        /*  367 */ unsigned char KHR_wayland_surface;
+        /*  368 */ unsigned char KHR_win32_keyed_mutex;
+        /*  369 */ unsigned char KHR_win32_surface;
+        /*  370 */ unsigned char KHR_workgroup_memory_explicit_layout;
+        /*  371 */ unsigned char KHR_xcb_surface;
+        /*  372 */ unsigned char KHR_xlib_surface;
+        /*  373 */ unsigned char KHR_zero_initialize_workgroup_memory;
+        /*  374 */ unsigned char LUNARG_direct_driver_loading;
+        /*  375 */ unsigned char MESA_image_alignment_control;
+        /*  376 */ unsigned char MSFT_layered_driver;
+        /*  377 */ unsigned char MVK_ios_surface;
+        /*  378 */ unsigned char MVK_macos_surface;
+        /*  379 */ unsigned char NN_vi_surface;
+        /*  380 */ unsigned char NVX_binary_import;
+        /*  381 */ unsigned char NVX_image_view_handle;
+        /*  382 */ unsigned char NVX_multiview_per_view_attributes;
+        /*  383 */ unsigned char NV_acquire_winrt_display;
+        /*  384 */ unsigned char NV_clip_space_w_scaling;
+        /*  385 */ unsigned char NV_cluster_acceleration_structure;
+        /*  386 */ unsigned char NV_command_buffer_inheritance;
+        /*  387 */ unsigned char NV_compute_occupancy_priority;
+        /*  388 */ unsigned char NV_compute_shader_derivatives;
+        /*  389 */ unsigned char NV_cooperative_matrix;
+        /*  390 */ unsigned char NV_cooperative_matrix2;
+        /*  391 */ unsigned char NV_cooperative_matrix_decode_vector;
+        /*  392 */ unsigned char NV_cooperative_vector;
+        /*  393 */ unsigned char NV_copy_memory_indirect;
+        /*  394 */ unsigned char NV_corner_sampled_image;
+        /*  395 */ unsigned char NV_coverage_reduction_mode;
+        /*  396 */ unsigned char NV_cuda_kernel_launch;
+        /*  397 */ unsigned char NV_dedicated_allocation;
+        /*  398 */ unsigned char NV_dedicated_allocation_image_aliasing;
+        /*  399 */ unsigned char NV_descriptor_pool_overallocation;
+        /*  400 */ unsigned char NV_device_diagnostic_checkpoints;
+        /*  401 */ unsigned char NV_device_diagnostics_config;
+        /*  402 */ unsigned char NV_device_generated_commands;
+        /*  403 */ unsigned char NV_device_generated_commands_compute;
+        /*  404 */ unsigned char NV_displacement_micromap;
+        /*  405 */ unsigned char NV_display_stereo;
+        /*  406 */ unsigned char NV_extended_sparse_address_space;
+        /*  407 */ unsigned char NV_external_compute_queue;
+        /*  408 */ unsigned char NV_external_memory;
+        /*  409 */ unsigned char NV_external_memory_capabilities;
+        /*  410 */ unsigned char NV_external_memory_rdma;
+        /*  411 */ unsigned char NV_external_memory_win32;
+        /*  412 */ unsigned char NV_fill_rectangle;
+        /*  413 */ unsigned char NV_fragment_coverage_to_color;
+        /*  414 */ unsigned char NV_fragment_shader_barycentric;
+        /*  415 */ unsigned char NV_fragment_shading_rate_enums;
+        /*  416 */ unsigned char NV_framebuffer_mixed_samples;
+        /*  417 */ unsigned char NV_geometry_shader_passthrough;
+        /*  418 */ unsigned char NV_glsl_shader;
+        /*  419 */ unsigned char NV_inherited_viewport_scissor;
+        /*  420 */ unsigned char NV_internal_handle;
+        /*  421 */ unsigned char NV_linear_color_attachment;
+        /*  422 */ unsigned char NV_low_latency;
+        /*  423 */ unsigned char NV_low_latency2;
+        /*  424 */ unsigned char NV_memory_decompression;
+        /*  425 */ unsigned char NV_mesh_shader;
+        /*  426 */ unsigned char NV_optical_flow;
+        /*  427 */ unsigned char NV_partitioned_acceleration_structure;
+        /*  428 */ unsigned char NV_per_stage_descriptor_set;
+        /*  429 */ unsigned char NV_present_barrier;
+        /*  430 */ unsigned char NV_present_metering;
+        /*  431 */ unsigned char NV_private_data_base_handle;
+        /*  432 */ unsigned char NV_push_constant_bank;
+        /*  433 */ unsigned char NV_raw_access_chains;
+        /*  434 */ unsigned char NV_ray_tracing;
+        /*  435 */ unsigned char NV_ray_tracing_invocation_reorder;
+        /*  436 */ unsigned char NV_ray_tracing_linear_swept_spheres;
+        /*  437 */ unsigned char NV_ray_tracing_motion_blur;
+        /*  438 */ unsigned char NV_ray_tracing_validation;
+        /*  439 */ unsigned char NV_representative_fragment_test;
+        /*  440 */ unsigned char NV_sample_mask_override_coverage;
+        /*  441 */ unsigned char NV_scissor_exclusive;
+        /*  442 */ unsigned char NV_shader_atomic_float16_vector;
+        /*  443 */ unsigned char NV_shader_image_footprint;
+        /*  444 */ unsigned char NV_shader_sm_builtins;
+        /*  445 */ unsigned char NV_shader_subgroup_partitioned;
+        /*  446 */ unsigned char NV_shading_rate_image;
+        /*  447 */ unsigned char NV_viewport_array2;
+        /*  448 */ unsigned char NV_viewport_swizzle;
+        /*  449 */ unsigned char NV_win32_keyed_mutex;
+        /*  450 */ unsigned char NV_ycbcr_image_mipmaps;
+        /*  451 */ unsigned char OHOS_external_memory;
+        /*  452 */ unsigned char OHOS_surface;
+        /*  453 */ unsigned char QCOM_cooperative_matrix_conversion;
+        /*  454 */ unsigned char QCOM_data_graph_model;
+        /*  455 */ unsigned char QCOM_elapsed_timer_query;
+        /*  456 */ unsigned char QCOM_filter_cubic_clamp;
+        /*  457 */ unsigned char QCOM_filter_cubic_weights;
+        /*  458 */ unsigned char QCOM_fragment_density_map_offset;
+        /*  459 */ unsigned char QCOM_image_processing;
+        /*  460 */ unsigned char QCOM_image_processing2;
+        /*  461 */ unsigned char QCOM_image_processing3;
+        /*  462 */ unsigned char QCOM_multiview_per_view_render_areas;
+        /*  463 */ unsigned char QCOM_multiview_per_view_viewports;
+        /*  464 */ unsigned char QCOM_queue_perf_hint;
+        /*  465 */ unsigned char QCOM_render_pass_shader_resolve;
+        /*  466 */ unsigned char QCOM_render_pass_store_ops;
+        /*  467 */ unsigned char QCOM_render_pass_transform;
+        /*  468 */ unsigned char QCOM_rotated_copy_commands;
+        /*  469 */ unsigned char QCOM_shader_multiple_wait_queues;
+        /*  470 */ unsigned char QCOM_tile_memory_heap;
+        /*  471 */ unsigned char QCOM_tile_properties;
+        /*  472 */ unsigned char QCOM_tile_shading;
+        /*  473 */ unsigned char QCOM_ycbcr_degamma;
+        /*  474 */ unsigned char QNX_external_memory_screen_buffer;
+        /*  475 */ unsigned char QNX_screen_surface;
+        /*  476 */ unsigned char SEC_amigo_profiling;
+        /*  477 */ unsigned char SEC_pipeline_cache_incremental_mode;
+        /*  478 */ unsigned char SEC_throttle_hint;
+        /*  479 */ unsigned char SEC_ubm_surface;
+        /*  480 */ unsigned char VALVE_buffer_device_address_allocation_alignment;
+        /*  481 */ unsigned char VALVE_descriptor_set_host_mapping;
+        /*  482 */ unsigned char VALVE_fragment_density_map_layered;
+        /*  483 */ unsigned char VALVE_mutable_descriptor_type;
+        /*  484 */ unsigned char VALVE_shader_mixed_float_dot_product;
+        /*  485 */ unsigned char VALVE_video_encode_rgb_conversion;
         };
     };
 
     union {
-        void *pfnArray[846];
+        void *pfnArray[849];
         struct {
         /*    0 */ PFN_vkAllocateCommandBuffers AllocateCommandBuffers;
         /*    1 */ PFN_vkAllocateDescriptorSets AllocateDescriptorSets;
@@ -24953,6 +24991,9 @@ typedef struct GloamVulkanContext {
         /*  843 */ PFN_vkGetPhysicalDeviceInternalHandleNV GetPhysicalDeviceInternalHandleNV;
         /*  844 */ PFN_vkGetQueueInternalHandleNV GetQueueInternalHandleNV;
         /*  845 */ PFN_vkCmdSetPrimitiveRestartIndexEXT CmdSetPrimitiveRestartIndexEXT;
+        /*  846 */ PFN_vkCmdConvertCooperativeVectorMatrixEXT CmdConvertCooperativeVectorMatrixEXT;
+        /*  847 */ PFN_vkConvertCooperativeVectorMatrixEXT ConvertCooperativeVectorMatrixEXT;
+        /*  848 */ PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT GetPhysicalDeviceCooperativeVectorPropertiesEXT;
         };
     };
 
@@ -25002,7 +25043,7 @@ extern GloamVulkanContext gloam_vk_context;
  */
 typedef struct GloamVulkanExtensions {
     union {
-        unsigned char extArray[483];
+        unsigned char extArray[486];
         struct {
         /*    0 */ unsigned char AMDX_dense_geometry_format;
         /*    1 */ unsigned char AMDX_multi_level_acceleration_structure;
@@ -25063,430 +25104,433 @@ typedef struct GloamVulkanExtensions {
         /*   56 */ unsigned char EXT_conditional_rendering;
         /*   57 */ unsigned char EXT_conservative_rasterization;
         /*   58 */ unsigned char EXT_cooperative_matrix_maintenance1;
-        /*   59 */ unsigned char EXT_custom_border_color;
-        /*   60 */ unsigned char EXT_custom_resolve;
-        /*   61 */ unsigned char EXT_debug_marker;
-        /*   62 */ unsigned char EXT_debug_report;
-        /*   63 */ unsigned char EXT_debug_utils;
-        /*   64 */ unsigned char EXT_depth_bias_control;
-        /*   65 */ unsigned char EXT_depth_clamp_control;
-        /*   66 */ unsigned char EXT_depth_clamp_zero_one;
-        /*   67 */ unsigned char EXT_depth_clip_control;
-        /*   68 */ unsigned char EXT_depth_clip_enable;
-        /*   69 */ unsigned char EXT_depth_range_unrestricted;
-        /*   70 */ unsigned char EXT_descriptor_buffer;
-        /*   71 */ unsigned char EXT_descriptor_heap;
-        /*   72 */ unsigned char EXT_descriptor_indexing;
-        /*   73 */ unsigned char EXT_device_address_binding_report;
-        /*   74 */ unsigned char EXT_device_fault;
-        /*   75 */ unsigned char EXT_device_generated_commands;
-        /*   76 */ unsigned char EXT_device_memory_report;
-        /*   77 */ unsigned char EXT_direct_mode_display;
-        /*   78 */ unsigned char EXT_directfb_surface;
-        /*   79 */ unsigned char EXT_discard_rectangles;
-        /*   80 */ unsigned char EXT_display_control;
-        /*   81 */ unsigned char EXT_display_surface_counter;
-        /*   82 */ unsigned char EXT_dynamic_rendering_unused_attachments;
-        /*   83 */ unsigned char EXT_extended_dynamic_state;
-        /*   84 */ unsigned char EXT_extended_dynamic_state2;
-        /*   85 */ unsigned char EXT_extended_dynamic_state3;
-        /*   86 */ unsigned char EXT_external_memory_acquire_unmodified;
-        /*   87 */ unsigned char EXT_external_memory_dma_buf;
-        /*   88 */ unsigned char EXT_external_memory_host;
-        /*   89 */ unsigned char EXT_external_memory_metal;
-        /*   90 */ unsigned char EXT_filter_cubic;
-        /*   91 */ unsigned char EXT_fragment_density_map;
-        /*   92 */ unsigned char EXT_fragment_density_map2;
-        /*   93 */ unsigned char EXT_fragment_density_map_offset;
-        /*   94 */ unsigned char EXT_fragment_shader_interlock;
-        /*   95 */ unsigned char EXT_frame_boundary;
-        /*   96 */ unsigned char EXT_full_screen_exclusive;
-        /*   97 */ unsigned char EXT_global_priority;
-        /*   98 */ unsigned char EXT_global_priority_query;
-        /*   99 */ unsigned char EXT_graphics_pipeline_library;
-        /*  100 */ unsigned char EXT_hdr_metadata;
-        /*  101 */ unsigned char EXT_headless_surface;
-        /*  102 */ unsigned char EXT_host_image_copy;
-        /*  103 */ unsigned char EXT_host_query_reset;
-        /*  104 */ unsigned char EXT_image_2d_view_of_3d;
-        /*  105 */ unsigned char EXT_image_compression_control;
-        /*  106 */ unsigned char EXT_image_compression_control_swapchain;
-        /*  107 */ unsigned char EXT_image_drm_format_modifier;
-        /*  108 */ unsigned char EXT_image_robustness;
-        /*  109 */ unsigned char EXT_image_sliced_view_of_3d;
-        /*  110 */ unsigned char EXT_image_tiling_control;
-        /*  111 */ unsigned char EXT_image_view_min_lod;
-        /*  112 */ unsigned char EXT_index_type_uint8;
-        /*  113 */ unsigned char EXT_inline_uniform_block;
-        /*  114 */ unsigned char EXT_layer_settings;
-        /*  115 */ unsigned char EXT_legacy_dithering;
-        /*  116 */ unsigned char EXT_legacy_vertex_attributes;
-        /*  117 */ unsigned char EXT_line_rasterization;
-        /*  118 */ unsigned char EXT_load_store_op_none;
-        /*  119 */ unsigned char EXT_map_memory_placed;
-        /*  120 */ unsigned char EXT_memory_budget;
-        /*  121 */ unsigned char EXT_memory_decompression;
-        /*  122 */ unsigned char EXT_memory_priority;
-        /*  123 */ unsigned char EXT_mesh_shader;
-        /*  124 */ unsigned char EXT_metal_objects;
-        /*  125 */ unsigned char EXT_metal_surface;
-        /*  126 */ unsigned char EXT_multi_draw;
-        /*  127 */ unsigned char EXT_multisampled_render_to_single_sampled;
-        /*  128 */ unsigned char EXT_multisampled_render_to_swapchain;
-        /*  129 */ unsigned char EXT_mutable_descriptor_type;
-        /*  130 */ unsigned char EXT_nested_command_buffer;
-        /*  131 */ unsigned char EXT_non_seamless_cube_map;
-        /*  132 */ unsigned char EXT_opacity_micromap;
-        /*  133 */ unsigned char EXT_pageable_device_local_memory;
-        /*  134 */ unsigned char EXT_pci_bus_info;
-        /*  135 */ unsigned char EXT_physical_device_drm;
-        /*  136 */ unsigned char EXT_pipeline_creation_cache_control;
-        /*  137 */ unsigned char EXT_pipeline_creation_feedback;
-        /*  138 */ unsigned char EXT_pipeline_library_group_handles;
-        /*  139 */ unsigned char EXT_pipeline_properties;
-        /*  140 */ unsigned char EXT_pipeline_protected_access;
-        /*  141 */ unsigned char EXT_pipeline_robustness;
-        /*  142 */ unsigned char EXT_post_depth_coverage;
-        /*  143 */ unsigned char EXT_present_mode_fifo_latest_ready;
-        /*  144 */ unsigned char EXT_present_timing;
-        /*  145 */ unsigned char EXT_primitive_restart_index;
-        /*  146 */ unsigned char EXT_primitive_topology_list_restart;
-        /*  147 */ unsigned char EXT_primitives_generated_query;
-        /*  148 */ unsigned char EXT_private_data;
-        /*  149 */ unsigned char EXT_provoking_vertex;
-        /*  150 */ unsigned char EXT_queue_family_foreign;
-        /*  151 */ unsigned char EXT_rasterization_order_attachment_access;
-        /*  152 */ unsigned char EXT_ray_tracing_invocation_reorder;
-        /*  153 */ unsigned char EXT_rgba10x6_formats;
-        /*  154 */ unsigned char EXT_robustness2;
-        /*  155 */ unsigned char EXT_sample_locations;
-        /*  156 */ unsigned char EXT_sampler_filter_minmax;
-        /*  157 */ unsigned char EXT_scalar_block_layout;
-        /*  158 */ unsigned char EXT_separate_stencil_usage;
-        /*  159 */ unsigned char EXT_shader_64bit_indexing;
-        /*  160 */ unsigned char EXT_shader_atomic_float;
-        /*  161 */ unsigned char EXT_shader_atomic_float2;
-        /*  162 */ unsigned char EXT_shader_demote_to_helper_invocation;
-        /*  163 */ unsigned char EXT_shader_float8;
-        /*  164 */ unsigned char EXT_shader_image_atomic_int64;
-        /*  165 */ unsigned char EXT_shader_long_vector;
-        /*  166 */ unsigned char EXT_shader_module_identifier;
-        /*  167 */ unsigned char EXT_shader_object;
-        /*  168 */ unsigned char EXT_shader_ocp_microscaling_types;
-        /*  169 */ unsigned char EXT_shader_replicated_composites;
-        /*  170 */ unsigned char EXT_shader_split_barrier;
-        /*  171 */ unsigned char EXT_shader_stencil_export;
-        /*  172 */ unsigned char EXT_shader_subgroup_ballot;
-        /*  173 */ unsigned char EXT_shader_subgroup_partitioned;
-        /*  174 */ unsigned char EXT_shader_subgroup_vote;
-        /*  175 */ unsigned char EXT_shader_tile_image;
-        /*  176 */ unsigned char EXT_shader_uniform_buffer_unsized_array;
-        /*  177 */ unsigned char EXT_shader_viewport_index_layer;
-        /*  178 */ unsigned char EXT_subgroup_size_control;
-        /*  179 */ unsigned char EXT_subpass_merge_feedback;
-        /*  180 */ unsigned char EXT_surface_maintenance1;
-        /*  181 */ unsigned char EXT_swapchain_colorspace;
-        /*  182 */ unsigned char EXT_swapchain_maintenance1;
-        /*  183 */ unsigned char EXT_texel_buffer_alignment;
-        /*  184 */ unsigned char EXT_texture_compression_astc_3d;
-        /*  185 */ unsigned char EXT_texture_compression_astc_hdr;
-        /*  186 */ unsigned char EXT_tooling_info;
-        /*  187 */ unsigned char EXT_transform_feedback;
-        /*  188 */ unsigned char EXT_validation_cache;
-        /*  189 */ unsigned char EXT_validation_features;
-        /*  190 */ unsigned char EXT_validation_flags;
-        /*  191 */ unsigned char EXT_vertex_address_binding_unrestricted;
-        /*  192 */ unsigned char EXT_vertex_attribute_divisor;
-        /*  193 */ unsigned char EXT_vertex_attribute_robustness;
-        /*  194 */ unsigned char EXT_vertex_input_dynamic_state;
-        /*  195 */ unsigned char EXT_ycbcr_2plane_444_formats;
-        /*  196 */ unsigned char EXT_ycbcr_image_arrays;
-        /*  197 */ unsigned char EXT_zero_initialize_device_memory;
-        /*  198 */ unsigned char FUCHSIA_buffer_collection;
-        /*  199 */ unsigned char FUCHSIA_external_memory;
-        /*  200 */ unsigned char FUCHSIA_external_semaphore;
-        /*  201 */ unsigned char FUCHSIA_imagepipe_surface;
-        /*  202 */ unsigned char GGP_frame_token;
-        /*  203 */ unsigned char GGP_stream_descriptor_surface;
-        /*  204 */ unsigned char GOOGLE_decorate_string;
-        /*  205 */ unsigned char GOOGLE_display_timing;
-        /*  206 */ unsigned char GOOGLE_hdr_smpte_st_209450_metadata;
-        /*  207 */ unsigned char GOOGLE_hlsl_functionality1;
-        /*  208 */ unsigned char GOOGLE_surfaceless_query;
-        /*  209 */ unsigned char GOOGLE_user_type;
-        /*  210 */ unsigned char HUAWEI_cluster_culling_shader;
-        /*  211 */ unsigned char HUAWEI_hdr_vivid;
-        /*  212 */ unsigned char HUAWEI_invocation_mask;
-        /*  213 */ unsigned char HUAWEI_subpass_shading;
-        /*  214 */ unsigned char IMG_filter_cubic;
-        /*  215 */ unsigned char IMG_filter_linear_2d;
-        /*  216 */ unsigned char IMG_format_pvrtc;
-        /*  217 */ unsigned char IMG_relaxed_line_rasterization;
-        /*  218 */ unsigned char INTEL_device_info;
-        /*  219 */ unsigned char INTEL_performance_query;
-        /*  220 */ unsigned char INTEL_shader_integer_functions2;
-        /*  221 */ unsigned char KHR_16bit_storage;
-        /*  222 */ unsigned char KHR_8bit_storage;
-        /*  223 */ unsigned char KHR_acceleration_structure;
-        /*  224 */ unsigned char KHR_android_surface;
-        /*  225 */ unsigned char KHR_bind_memory2;
-        /*  226 */ unsigned char KHR_buffer_device_address;
-        /*  227 */ unsigned char KHR_calibrated_timestamps;
-        /*  228 */ unsigned char KHR_compute_shader_derivatives;
-        /*  229 */ unsigned char KHR_cooperative_matrix;
-        /*  230 */ unsigned char KHR_copy_commands2;
-        /*  231 */ unsigned char KHR_copy_memory_indirect;
-        /*  232 */ unsigned char KHR_create_renderpass2;
-        /*  233 */ unsigned char KHR_dedicated_allocation;
-        /*  234 */ unsigned char KHR_deferred_host_operations;
-        /*  235 */ unsigned char KHR_depth_clamp_zero_one;
-        /*  236 */ unsigned char KHR_depth_stencil_resolve;
-        /*  237 */ unsigned char KHR_descriptor_update_template;
-        /*  238 */ unsigned char KHR_device_address_commands;
-        /*  239 */ unsigned char KHR_device_fault;
-        /*  240 */ unsigned char KHR_device_group;
-        /*  241 */ unsigned char KHR_device_group_creation;
-        /*  242 */ unsigned char KHR_display;
-        /*  243 */ unsigned char KHR_display_swapchain;
-        /*  244 */ unsigned char KHR_draw_indirect_count;
-        /*  245 */ unsigned char KHR_driver_properties;
-        /*  246 */ unsigned char KHR_dynamic_rendering;
-        /*  247 */ unsigned char KHR_dynamic_rendering_local_read;
-        /*  248 */ unsigned char KHR_extended_flags;
-        /*  249 */ unsigned char KHR_external_fence;
-        /*  250 */ unsigned char KHR_external_fence_capabilities;
-        /*  251 */ unsigned char KHR_external_fence_fd;
-        /*  252 */ unsigned char KHR_external_fence_win32;
-        /*  253 */ unsigned char KHR_external_memory;
-        /*  254 */ unsigned char KHR_external_memory_capabilities;
-        /*  255 */ unsigned char KHR_external_memory_fd;
-        /*  256 */ unsigned char KHR_external_memory_win32;
-        /*  257 */ unsigned char KHR_external_semaphore;
-        /*  258 */ unsigned char KHR_external_semaphore_capabilities;
-        /*  259 */ unsigned char KHR_external_semaphore_fd;
-        /*  260 */ unsigned char KHR_external_semaphore_win32;
-        /*  261 */ unsigned char KHR_format_feature_flags2;
-        /*  262 */ unsigned char KHR_fragment_shader_barycentric;
-        /*  263 */ unsigned char KHR_fragment_shading_rate;
-        /*  264 */ unsigned char KHR_get_display_properties2;
-        /*  265 */ unsigned char KHR_get_memory_requirements2;
-        /*  266 */ unsigned char KHR_get_physical_device_properties2;
-        /*  267 */ unsigned char KHR_get_surface_capabilities2;
-        /*  268 */ unsigned char KHR_global_priority;
-        /*  269 */ unsigned char KHR_image_format_list;
-        /*  270 */ unsigned char KHR_imageless_framebuffer;
-        /*  271 */ unsigned char KHR_incremental_present;
-        /*  272 */ unsigned char KHR_index_type_uint8;
-        /*  273 */ unsigned char KHR_internally_synchronized_queues;
-        /*  274 */ unsigned char KHR_line_rasterization;
-        /*  275 */ unsigned char KHR_load_store_op_none;
-        /*  276 */ unsigned char KHR_maintenance1;
-        /*  277 */ unsigned char KHR_maintenance10;
-        /*  278 */ unsigned char KHR_maintenance11;
-        /*  279 */ unsigned char KHR_maintenance12;
-        /*  280 */ unsigned char KHR_maintenance2;
-        /*  281 */ unsigned char KHR_maintenance3;
-        /*  282 */ unsigned char KHR_maintenance4;
-        /*  283 */ unsigned char KHR_maintenance5;
-        /*  284 */ unsigned char KHR_maintenance6;
-        /*  285 */ unsigned char KHR_maintenance7;
-        /*  286 */ unsigned char KHR_maintenance8;
-        /*  287 */ unsigned char KHR_maintenance9;
-        /*  288 */ unsigned char KHR_map_memory2;
-        /*  289 */ unsigned char KHR_multiview;
-        /*  290 */ unsigned char KHR_opacity_micromap;
-        /*  291 */ unsigned char KHR_performance_query;
-        /*  292 */ unsigned char KHR_pipeline_binary;
-        /*  293 */ unsigned char KHR_pipeline_executable_properties;
-        /*  294 */ unsigned char KHR_pipeline_library;
-        /*  295 */ unsigned char KHR_pipeline_library_group_handles;
-        /*  296 */ unsigned char KHR_portability_enumeration;
-        /*  297 */ unsigned char KHR_portability_subset;
-        /*  298 */ unsigned char KHR_present_id;
-        /*  299 */ unsigned char KHR_present_id2;
-        /*  300 */ unsigned char KHR_present_mode_fifo_latest_ready;
-        /*  301 */ unsigned char KHR_present_wait;
-        /*  302 */ unsigned char KHR_present_wait2;
-        /*  303 */ unsigned char KHR_push_descriptor;
-        /*  304 */ unsigned char KHR_ray_query;
-        /*  305 */ unsigned char KHR_ray_tracing_maintenance1;
-        /*  306 */ unsigned char KHR_ray_tracing_pipeline;
-        /*  307 */ unsigned char KHR_ray_tracing_position_fetch;
-        /*  308 */ unsigned char KHR_relaxed_block_layout;
-        /*  309 */ unsigned char KHR_robustness2;
-        /*  310 */ unsigned char KHR_sampler_mirror_clamp_to_edge;
-        /*  311 */ unsigned char KHR_sampler_ycbcr_conversion;
-        /*  312 */ unsigned char KHR_separate_depth_stencil_layouts;
-        /*  313 */ unsigned char KHR_shader_abort;
-        /*  314 */ unsigned char KHR_shader_atomic_int64;
-        /*  315 */ unsigned char KHR_shader_bfloat16;
-        /*  316 */ unsigned char KHR_shader_clock;
-        /*  317 */ unsigned char KHR_shader_constant_data;
-        /*  318 */ unsigned char KHR_shader_draw_parameters;
-        /*  319 */ unsigned char KHR_shader_expect_assume;
-        /*  320 */ unsigned char KHR_shader_float16_int8;
-        /*  321 */ unsigned char KHR_shader_float_controls;
-        /*  322 */ unsigned char KHR_shader_float_controls2;
-        /*  323 */ unsigned char KHR_shader_fma;
-        /*  324 */ unsigned char KHR_shader_integer_dot_product;
-        /*  325 */ unsigned char KHR_shader_maximal_reconvergence;
-        /*  326 */ unsigned char KHR_shader_non_semantic_info;
-        /*  327 */ unsigned char KHR_shader_quad_control;
-        /*  328 */ unsigned char KHR_shader_relaxed_extended_instruction;
-        /*  329 */ unsigned char KHR_shader_subgroup_extended_types;
-        /*  330 */ unsigned char KHR_shader_subgroup_rotate;
-        /*  331 */ unsigned char KHR_shader_subgroup_uniform_control_flow;
-        /*  332 */ unsigned char KHR_shader_terminate_invocation;
-        /*  333 */ unsigned char KHR_shader_untyped_pointers;
-        /*  334 */ unsigned char KHR_shared_presentable_image;
-        /*  335 */ unsigned char KHR_spirv_1_4;
-        /*  336 */ unsigned char KHR_storage_buffer_storage_class;
-        /*  337 */ unsigned char KHR_surface;
-        /*  338 */ unsigned char KHR_surface_maintenance1;
-        /*  339 */ unsigned char KHR_surface_protected_capabilities;
-        /*  340 */ unsigned char KHR_swapchain;
-        /*  341 */ unsigned char KHR_swapchain_maintenance1;
-        /*  342 */ unsigned char KHR_swapchain_mutable_format;
-        /*  343 */ unsigned char KHR_synchronization2;
-        /*  344 */ unsigned char KHR_timeline_semaphore;
-        /*  345 */ unsigned char KHR_unified_image_layouts;
-        /*  346 */ unsigned char KHR_uniform_buffer_standard_layout;
-        /*  347 */ unsigned char KHR_variable_pointers;
-        /*  348 */ unsigned char KHR_vertex_attribute_divisor;
-        /*  349 */ unsigned char KHR_video_decode_av1;
-        /*  350 */ unsigned char KHR_video_decode_h264;
-        /*  351 */ unsigned char KHR_video_decode_h265;
-        /*  352 */ unsigned char KHR_video_decode_queue;
-        /*  353 */ unsigned char KHR_video_decode_vp9;
-        /*  354 */ unsigned char KHR_video_encode_av1;
-        /*  355 */ unsigned char KHR_video_encode_feedback2;
-        /*  356 */ unsigned char KHR_video_encode_h264;
-        /*  357 */ unsigned char KHR_video_encode_h265;
-        /*  358 */ unsigned char KHR_video_encode_intra_refresh;
-        /*  359 */ unsigned char KHR_video_encode_quantization_map;
-        /*  360 */ unsigned char KHR_video_encode_queue;
-        /*  361 */ unsigned char KHR_video_maintenance1;
-        /*  362 */ unsigned char KHR_video_maintenance2;
-        /*  363 */ unsigned char KHR_video_queue;
-        /*  364 */ unsigned char KHR_vulkan_memory_model;
-        /*  365 */ unsigned char KHR_wayland_surface;
-        /*  366 */ unsigned char KHR_win32_keyed_mutex;
-        /*  367 */ unsigned char KHR_win32_surface;
-        /*  368 */ unsigned char KHR_workgroup_memory_explicit_layout;
-        /*  369 */ unsigned char KHR_xcb_surface;
-        /*  370 */ unsigned char KHR_xlib_surface;
-        /*  371 */ unsigned char KHR_zero_initialize_workgroup_memory;
-        /*  372 */ unsigned char LUNARG_direct_driver_loading;
-        /*  373 */ unsigned char MESA_image_alignment_control;
-        /*  374 */ unsigned char MSFT_layered_driver;
-        /*  375 */ unsigned char MVK_ios_surface;
-        /*  376 */ unsigned char MVK_macos_surface;
-        /*  377 */ unsigned char NN_vi_surface;
-        /*  378 */ unsigned char NVX_binary_import;
-        /*  379 */ unsigned char NVX_image_view_handle;
-        /*  380 */ unsigned char NVX_multiview_per_view_attributes;
-        /*  381 */ unsigned char NV_acquire_winrt_display;
-        /*  382 */ unsigned char NV_clip_space_w_scaling;
-        /*  383 */ unsigned char NV_cluster_acceleration_structure;
-        /*  384 */ unsigned char NV_command_buffer_inheritance;
-        /*  385 */ unsigned char NV_compute_occupancy_priority;
-        /*  386 */ unsigned char NV_compute_shader_derivatives;
-        /*  387 */ unsigned char NV_cooperative_matrix;
-        /*  388 */ unsigned char NV_cooperative_matrix2;
-        /*  389 */ unsigned char NV_cooperative_matrix_decode_vector;
-        /*  390 */ unsigned char NV_cooperative_vector;
-        /*  391 */ unsigned char NV_copy_memory_indirect;
-        /*  392 */ unsigned char NV_corner_sampled_image;
-        /*  393 */ unsigned char NV_coverage_reduction_mode;
-        /*  394 */ unsigned char NV_cuda_kernel_launch;
-        /*  395 */ unsigned char NV_dedicated_allocation;
-        /*  396 */ unsigned char NV_dedicated_allocation_image_aliasing;
-        /*  397 */ unsigned char NV_descriptor_pool_overallocation;
-        /*  398 */ unsigned char NV_device_diagnostic_checkpoints;
-        /*  399 */ unsigned char NV_device_diagnostics_config;
-        /*  400 */ unsigned char NV_device_generated_commands;
-        /*  401 */ unsigned char NV_device_generated_commands_compute;
-        /*  402 */ unsigned char NV_displacement_micromap;
-        /*  403 */ unsigned char NV_display_stereo;
-        /*  404 */ unsigned char NV_extended_sparse_address_space;
-        /*  405 */ unsigned char NV_external_compute_queue;
-        /*  406 */ unsigned char NV_external_memory;
-        /*  407 */ unsigned char NV_external_memory_capabilities;
-        /*  408 */ unsigned char NV_external_memory_rdma;
-        /*  409 */ unsigned char NV_external_memory_win32;
-        /*  410 */ unsigned char NV_fill_rectangle;
-        /*  411 */ unsigned char NV_fragment_coverage_to_color;
-        /*  412 */ unsigned char NV_fragment_shader_barycentric;
-        /*  413 */ unsigned char NV_fragment_shading_rate_enums;
-        /*  414 */ unsigned char NV_framebuffer_mixed_samples;
-        /*  415 */ unsigned char NV_geometry_shader_passthrough;
-        /*  416 */ unsigned char NV_glsl_shader;
-        /*  417 */ unsigned char NV_inherited_viewport_scissor;
-        /*  418 */ unsigned char NV_internal_handle;
-        /*  419 */ unsigned char NV_linear_color_attachment;
-        /*  420 */ unsigned char NV_low_latency;
-        /*  421 */ unsigned char NV_low_latency2;
-        /*  422 */ unsigned char NV_memory_decompression;
-        /*  423 */ unsigned char NV_mesh_shader;
-        /*  424 */ unsigned char NV_optical_flow;
-        /*  425 */ unsigned char NV_partitioned_acceleration_structure;
-        /*  426 */ unsigned char NV_per_stage_descriptor_set;
-        /*  427 */ unsigned char NV_present_barrier;
-        /*  428 */ unsigned char NV_present_metering;
-        /*  429 */ unsigned char NV_private_data_base_handle;
-        /*  430 */ unsigned char NV_push_constant_bank;
-        /*  431 */ unsigned char NV_raw_access_chains;
-        /*  432 */ unsigned char NV_ray_tracing;
-        /*  433 */ unsigned char NV_ray_tracing_invocation_reorder;
-        /*  434 */ unsigned char NV_ray_tracing_linear_swept_spheres;
-        /*  435 */ unsigned char NV_ray_tracing_motion_blur;
-        /*  436 */ unsigned char NV_ray_tracing_validation;
-        /*  437 */ unsigned char NV_representative_fragment_test;
-        /*  438 */ unsigned char NV_sample_mask_override_coverage;
-        /*  439 */ unsigned char NV_scissor_exclusive;
-        /*  440 */ unsigned char NV_shader_atomic_float16_vector;
-        /*  441 */ unsigned char NV_shader_image_footprint;
-        /*  442 */ unsigned char NV_shader_sm_builtins;
-        /*  443 */ unsigned char NV_shader_subgroup_partitioned;
-        /*  444 */ unsigned char NV_shading_rate_image;
-        /*  445 */ unsigned char NV_viewport_array2;
-        /*  446 */ unsigned char NV_viewport_swizzle;
-        /*  447 */ unsigned char NV_win32_keyed_mutex;
-        /*  448 */ unsigned char OHOS_external_memory;
-        /*  449 */ unsigned char OHOS_surface;
-        /*  450 */ unsigned char QCOM_cooperative_matrix_conversion;
-        /*  451 */ unsigned char QCOM_data_graph_model;
-        /*  452 */ unsigned char QCOM_elapsed_timer_query;
-        /*  453 */ unsigned char QCOM_filter_cubic_clamp;
-        /*  454 */ unsigned char QCOM_filter_cubic_weights;
-        /*  455 */ unsigned char QCOM_fragment_density_map_offset;
-        /*  456 */ unsigned char QCOM_image_processing;
-        /*  457 */ unsigned char QCOM_image_processing2;
-        /*  458 */ unsigned char QCOM_image_processing3;
-        /*  459 */ unsigned char QCOM_multiview_per_view_render_areas;
-        /*  460 */ unsigned char QCOM_multiview_per_view_viewports;
-        /*  461 */ unsigned char QCOM_queue_perf_hint;
-        /*  462 */ unsigned char QCOM_render_pass_shader_resolve;
-        /*  463 */ unsigned char QCOM_render_pass_store_ops;
-        /*  464 */ unsigned char QCOM_render_pass_transform;
-        /*  465 */ unsigned char QCOM_rotated_copy_commands;
-        /*  466 */ unsigned char QCOM_shader_multiple_wait_queues;
-        /*  467 */ unsigned char QCOM_tile_memory_heap;
-        /*  468 */ unsigned char QCOM_tile_properties;
-        /*  469 */ unsigned char QCOM_tile_shading;
-        /*  470 */ unsigned char QCOM_ycbcr_degamma;
-        /*  471 */ unsigned char QNX_external_memory_screen_buffer;
-        /*  472 */ unsigned char QNX_screen_surface;
-        /*  473 */ unsigned char SEC_amigo_profiling;
-        /*  474 */ unsigned char SEC_pipeline_cache_incremental_mode;
-        /*  475 */ unsigned char SEC_throttle_hint;
-        /*  476 */ unsigned char SEC_ubm_surface;
-        /*  477 */ unsigned char VALVE_buffer_device_address_allocation_alignment;
-        /*  478 */ unsigned char VALVE_descriptor_set_host_mapping;
-        /*  479 */ unsigned char VALVE_fragment_density_map_layered;
-        /*  480 */ unsigned char VALVE_mutable_descriptor_type;
-        /*  481 */ unsigned char VALVE_shader_mixed_float_dot_product;
-        /*  482 */ unsigned char VALVE_video_encode_rgb_conversion;
+        /*   59 */ unsigned char EXT_cooperative_vector;
+        /*   60 */ unsigned char EXT_custom_border_color;
+        /*   61 */ unsigned char EXT_custom_resolve;
+        /*   62 */ unsigned char EXT_debug_marker;
+        /*   63 */ unsigned char EXT_debug_report;
+        /*   64 */ unsigned char EXT_debug_utils;
+        /*   65 */ unsigned char EXT_depth_bias_control;
+        /*   66 */ unsigned char EXT_depth_clamp_control;
+        /*   67 */ unsigned char EXT_depth_clamp_zero_one;
+        /*   68 */ unsigned char EXT_depth_clip_control;
+        /*   69 */ unsigned char EXT_depth_clip_enable;
+        /*   70 */ unsigned char EXT_depth_range_unrestricted;
+        /*   71 */ unsigned char EXT_descriptor_buffer;
+        /*   72 */ unsigned char EXT_descriptor_heap;
+        /*   73 */ unsigned char EXT_descriptor_indexing;
+        /*   74 */ unsigned char EXT_device_address_binding_report;
+        /*   75 */ unsigned char EXT_device_fault;
+        /*   76 */ unsigned char EXT_device_generated_commands;
+        /*   77 */ unsigned char EXT_device_memory_report;
+        /*   78 */ unsigned char EXT_direct_mode_display;
+        /*   79 */ unsigned char EXT_directfb_surface;
+        /*   80 */ unsigned char EXT_discard_rectangles;
+        /*   81 */ unsigned char EXT_display_control;
+        /*   82 */ unsigned char EXT_display_surface_counter;
+        /*   83 */ unsigned char EXT_dynamic_rendering_unused_attachments;
+        /*   84 */ unsigned char EXT_extended_dynamic_state;
+        /*   85 */ unsigned char EXT_extended_dynamic_state2;
+        /*   86 */ unsigned char EXT_extended_dynamic_state3;
+        /*   87 */ unsigned char EXT_external_memory_acquire_unmodified;
+        /*   88 */ unsigned char EXT_external_memory_dma_buf;
+        /*   89 */ unsigned char EXT_external_memory_host;
+        /*   90 */ unsigned char EXT_external_memory_metal;
+        /*   91 */ unsigned char EXT_external_semaphore_drm_syncobj;
+        /*   92 */ unsigned char EXT_filter_cubic;
+        /*   93 */ unsigned char EXT_fragment_density_map;
+        /*   94 */ unsigned char EXT_fragment_density_map2;
+        /*   95 */ unsigned char EXT_fragment_density_map_offset;
+        /*   96 */ unsigned char EXT_fragment_shader_interlock;
+        /*   97 */ unsigned char EXT_frame_boundary;
+        /*   98 */ unsigned char EXT_full_screen_exclusive;
+        /*   99 */ unsigned char EXT_global_priority;
+        /*  100 */ unsigned char EXT_global_priority_query;
+        /*  101 */ unsigned char EXT_graphics_pipeline_library;
+        /*  102 */ unsigned char EXT_hdr_metadata;
+        /*  103 */ unsigned char EXT_headless_surface;
+        /*  104 */ unsigned char EXT_host_image_copy;
+        /*  105 */ unsigned char EXT_host_query_reset;
+        /*  106 */ unsigned char EXT_image_2d_view_of_3d;
+        /*  107 */ unsigned char EXT_image_compression_control;
+        /*  108 */ unsigned char EXT_image_compression_control_swapchain;
+        /*  109 */ unsigned char EXT_image_drm_format_modifier;
+        /*  110 */ unsigned char EXT_image_robustness;
+        /*  111 */ unsigned char EXT_image_sliced_view_of_3d;
+        /*  112 */ unsigned char EXT_image_tiling_control;
+        /*  113 */ unsigned char EXT_image_view_min_lod;
+        /*  114 */ unsigned char EXT_index_type_uint8;
+        /*  115 */ unsigned char EXT_inline_uniform_block;
+        /*  116 */ unsigned char EXT_layer_settings;
+        /*  117 */ unsigned char EXT_legacy_dithering;
+        /*  118 */ unsigned char EXT_legacy_vertex_attributes;
+        /*  119 */ unsigned char EXT_line_rasterization;
+        /*  120 */ unsigned char EXT_load_store_op_none;
+        /*  121 */ unsigned char EXT_map_memory_placed;
+        /*  122 */ unsigned char EXT_memory_budget;
+        /*  123 */ unsigned char EXT_memory_decompression;
+        /*  124 */ unsigned char EXT_memory_priority;
+        /*  125 */ unsigned char EXT_mesh_shader;
+        /*  126 */ unsigned char EXT_metal_objects;
+        /*  127 */ unsigned char EXT_metal_surface;
+        /*  128 */ unsigned char EXT_multi_draw;
+        /*  129 */ unsigned char EXT_multisampled_render_to_single_sampled;
+        /*  130 */ unsigned char EXT_multisampled_render_to_swapchain;
+        /*  131 */ unsigned char EXT_mutable_descriptor_type;
+        /*  132 */ unsigned char EXT_nested_command_buffer;
+        /*  133 */ unsigned char EXT_non_seamless_cube_map;
+        /*  134 */ unsigned char EXT_opacity_micromap;
+        /*  135 */ unsigned char EXT_pageable_device_local_memory;
+        /*  136 */ unsigned char EXT_pci_bus_info;
+        /*  137 */ unsigned char EXT_physical_device_drm;
+        /*  138 */ unsigned char EXT_pipeline_creation_cache_control;
+        /*  139 */ unsigned char EXT_pipeline_creation_feedback;
+        /*  140 */ unsigned char EXT_pipeline_library_group_handles;
+        /*  141 */ unsigned char EXT_pipeline_properties;
+        /*  142 */ unsigned char EXT_pipeline_protected_access;
+        /*  143 */ unsigned char EXT_pipeline_robustness;
+        /*  144 */ unsigned char EXT_post_depth_coverage;
+        /*  145 */ unsigned char EXT_present_mode_fifo_latest_ready;
+        /*  146 */ unsigned char EXT_present_timing;
+        /*  147 */ unsigned char EXT_primitive_restart_index;
+        /*  148 */ unsigned char EXT_primitive_topology_list_restart;
+        /*  149 */ unsigned char EXT_primitives_generated_query;
+        /*  150 */ unsigned char EXT_private_data;
+        /*  151 */ unsigned char EXT_provoking_vertex;
+        /*  152 */ unsigned char EXT_queue_family_foreign;
+        /*  153 */ unsigned char EXT_rasterization_order_attachment_access;
+        /*  154 */ unsigned char EXT_ray_tracing_invocation_reorder;
+        /*  155 */ unsigned char EXT_rgba10x6_formats;
+        /*  156 */ unsigned char EXT_robustness2;
+        /*  157 */ unsigned char EXT_sample_locations;
+        /*  158 */ unsigned char EXT_sampler_filter_minmax;
+        /*  159 */ unsigned char EXT_scalar_block_layout;
+        /*  160 */ unsigned char EXT_separate_stencil_usage;
+        /*  161 */ unsigned char EXT_shader_64bit_indexing;
+        /*  162 */ unsigned char EXT_shader_atomic_float;
+        /*  163 */ unsigned char EXT_shader_atomic_float2;
+        /*  164 */ unsigned char EXT_shader_demote_to_helper_invocation;
+        /*  165 */ unsigned char EXT_shader_early_and_late_fragment_tests;
+        /*  166 */ unsigned char EXT_shader_float8;
+        /*  167 */ unsigned char EXT_shader_image_atomic_int64;
+        /*  168 */ unsigned char EXT_shader_long_vector;
+        /*  169 */ unsigned char EXT_shader_module_identifier;
+        /*  170 */ unsigned char EXT_shader_object;
+        /*  171 */ unsigned char EXT_shader_ocp_microscaling_types;
+        /*  172 */ unsigned char EXT_shader_replicated_composites;
+        /*  173 */ unsigned char EXT_shader_split_barrier;
+        /*  174 */ unsigned char EXT_shader_stencil_export;
+        /*  175 */ unsigned char EXT_shader_subgroup_ballot;
+        /*  176 */ unsigned char EXT_shader_subgroup_partitioned;
+        /*  177 */ unsigned char EXT_shader_subgroup_vote;
+        /*  178 */ unsigned char EXT_shader_tile_image;
+        /*  179 */ unsigned char EXT_shader_uniform_buffer_unsized_array;
+        /*  180 */ unsigned char EXT_shader_viewport_index_layer;
+        /*  181 */ unsigned char EXT_subgroup_size_control;
+        /*  182 */ unsigned char EXT_subpass_merge_feedback;
+        /*  183 */ unsigned char EXT_surface_maintenance1;
+        /*  184 */ unsigned char EXT_swapchain_colorspace;
+        /*  185 */ unsigned char EXT_swapchain_maintenance1;
+        /*  186 */ unsigned char EXT_texel_buffer_alignment;
+        /*  187 */ unsigned char EXT_texture_compression_astc_3d;
+        /*  188 */ unsigned char EXT_texture_compression_astc_hdr;
+        /*  189 */ unsigned char EXT_tooling_info;
+        /*  190 */ unsigned char EXT_transform_feedback;
+        /*  191 */ unsigned char EXT_validation_cache;
+        /*  192 */ unsigned char EXT_validation_features;
+        /*  193 */ unsigned char EXT_validation_flags;
+        /*  194 */ unsigned char EXT_vertex_address_binding_unrestricted;
+        /*  195 */ unsigned char EXT_vertex_attribute_divisor;
+        /*  196 */ unsigned char EXT_vertex_attribute_robustness;
+        /*  197 */ unsigned char EXT_vertex_input_dynamic_state;
+        /*  198 */ unsigned char EXT_ycbcr_2plane_444_formats;
+        /*  199 */ unsigned char EXT_ycbcr_image_arrays;
+        /*  200 */ unsigned char EXT_zero_initialize_device_memory;
+        /*  201 */ unsigned char FUCHSIA_buffer_collection;
+        /*  202 */ unsigned char FUCHSIA_external_memory;
+        /*  203 */ unsigned char FUCHSIA_external_semaphore;
+        /*  204 */ unsigned char FUCHSIA_imagepipe_surface;
+        /*  205 */ unsigned char GGP_frame_token;
+        /*  206 */ unsigned char GGP_stream_descriptor_surface;
+        /*  207 */ unsigned char GOOGLE_decorate_string;
+        /*  208 */ unsigned char GOOGLE_display_timing;
+        /*  209 */ unsigned char GOOGLE_hdr_smpte_st_209450_metadata;
+        /*  210 */ unsigned char GOOGLE_hlsl_functionality1;
+        /*  211 */ unsigned char GOOGLE_surfaceless_query;
+        /*  212 */ unsigned char GOOGLE_user_type;
+        /*  213 */ unsigned char HUAWEI_cluster_culling_shader;
+        /*  214 */ unsigned char HUAWEI_hdr_vivid;
+        /*  215 */ unsigned char HUAWEI_invocation_mask;
+        /*  216 */ unsigned char HUAWEI_subpass_shading;
+        /*  217 */ unsigned char IMG_filter_cubic;
+        /*  218 */ unsigned char IMG_filter_linear_2d;
+        /*  219 */ unsigned char IMG_format_pvrtc;
+        /*  220 */ unsigned char IMG_relaxed_line_rasterization;
+        /*  221 */ unsigned char INTEL_device_info;
+        /*  222 */ unsigned char INTEL_performance_query;
+        /*  223 */ unsigned char INTEL_shader_integer_functions2;
+        /*  224 */ unsigned char KHR_16bit_storage;
+        /*  225 */ unsigned char KHR_8bit_storage;
+        /*  226 */ unsigned char KHR_acceleration_structure;
+        /*  227 */ unsigned char KHR_android_surface;
+        /*  228 */ unsigned char KHR_bind_memory2;
+        /*  229 */ unsigned char KHR_buffer_device_address;
+        /*  230 */ unsigned char KHR_calibrated_timestamps;
+        /*  231 */ unsigned char KHR_compute_shader_derivatives;
+        /*  232 */ unsigned char KHR_cooperative_matrix;
+        /*  233 */ unsigned char KHR_copy_commands2;
+        /*  234 */ unsigned char KHR_copy_memory_indirect;
+        /*  235 */ unsigned char KHR_create_renderpass2;
+        /*  236 */ unsigned char KHR_dedicated_allocation;
+        /*  237 */ unsigned char KHR_deferred_host_operations;
+        /*  238 */ unsigned char KHR_depth_clamp_zero_one;
+        /*  239 */ unsigned char KHR_depth_stencil_resolve;
+        /*  240 */ unsigned char KHR_descriptor_update_template;
+        /*  241 */ unsigned char KHR_device_address_commands;
+        /*  242 */ unsigned char KHR_device_fault;
+        /*  243 */ unsigned char KHR_device_group;
+        /*  244 */ unsigned char KHR_device_group_creation;
+        /*  245 */ unsigned char KHR_display;
+        /*  246 */ unsigned char KHR_display_swapchain;
+        /*  247 */ unsigned char KHR_draw_indirect_count;
+        /*  248 */ unsigned char KHR_driver_properties;
+        /*  249 */ unsigned char KHR_dynamic_rendering;
+        /*  250 */ unsigned char KHR_dynamic_rendering_local_read;
+        /*  251 */ unsigned char KHR_extended_flags;
+        /*  252 */ unsigned char KHR_external_fence;
+        /*  253 */ unsigned char KHR_external_fence_capabilities;
+        /*  254 */ unsigned char KHR_external_fence_fd;
+        /*  255 */ unsigned char KHR_external_fence_win32;
+        /*  256 */ unsigned char KHR_external_memory;
+        /*  257 */ unsigned char KHR_external_memory_capabilities;
+        /*  258 */ unsigned char KHR_external_memory_fd;
+        /*  259 */ unsigned char KHR_external_memory_win32;
+        /*  260 */ unsigned char KHR_external_semaphore;
+        /*  261 */ unsigned char KHR_external_semaphore_capabilities;
+        /*  262 */ unsigned char KHR_external_semaphore_fd;
+        /*  263 */ unsigned char KHR_external_semaphore_win32;
+        /*  264 */ unsigned char KHR_format_feature_flags2;
+        /*  265 */ unsigned char KHR_fragment_shader_barycentric;
+        /*  266 */ unsigned char KHR_fragment_shading_rate;
+        /*  267 */ unsigned char KHR_get_display_properties2;
+        /*  268 */ unsigned char KHR_get_memory_requirements2;
+        /*  269 */ unsigned char KHR_get_physical_device_properties2;
+        /*  270 */ unsigned char KHR_get_surface_capabilities2;
+        /*  271 */ unsigned char KHR_global_priority;
+        /*  272 */ unsigned char KHR_image_format_list;
+        /*  273 */ unsigned char KHR_imageless_framebuffer;
+        /*  274 */ unsigned char KHR_incremental_present;
+        /*  275 */ unsigned char KHR_index_type_uint8;
+        /*  276 */ unsigned char KHR_internally_synchronized_queues;
+        /*  277 */ unsigned char KHR_line_rasterization;
+        /*  278 */ unsigned char KHR_load_store_op_none;
+        /*  279 */ unsigned char KHR_maintenance1;
+        /*  280 */ unsigned char KHR_maintenance10;
+        /*  281 */ unsigned char KHR_maintenance11;
+        /*  282 */ unsigned char KHR_maintenance12;
+        /*  283 */ unsigned char KHR_maintenance2;
+        /*  284 */ unsigned char KHR_maintenance3;
+        /*  285 */ unsigned char KHR_maintenance4;
+        /*  286 */ unsigned char KHR_maintenance5;
+        /*  287 */ unsigned char KHR_maintenance6;
+        /*  288 */ unsigned char KHR_maintenance7;
+        /*  289 */ unsigned char KHR_maintenance8;
+        /*  290 */ unsigned char KHR_maintenance9;
+        /*  291 */ unsigned char KHR_map_memory2;
+        /*  292 */ unsigned char KHR_multiview;
+        /*  293 */ unsigned char KHR_opacity_micromap;
+        /*  294 */ unsigned char KHR_performance_query;
+        /*  295 */ unsigned char KHR_pipeline_binary;
+        /*  296 */ unsigned char KHR_pipeline_executable_properties;
+        /*  297 */ unsigned char KHR_pipeline_library;
+        /*  298 */ unsigned char KHR_pipeline_library_group_handles;
+        /*  299 */ unsigned char KHR_portability_enumeration;
+        /*  300 */ unsigned char KHR_present_id;
+        /*  301 */ unsigned char KHR_present_id2;
+        /*  302 */ unsigned char KHR_present_mode_fifo_latest_ready;
+        /*  303 */ unsigned char KHR_present_wait;
+        /*  304 */ unsigned char KHR_present_wait2;
+        /*  305 */ unsigned char KHR_push_descriptor;
+        /*  306 */ unsigned char KHR_ray_query;
+        /*  307 */ unsigned char KHR_ray_tracing_maintenance1;
+        /*  308 */ unsigned char KHR_ray_tracing_pipeline;
+        /*  309 */ unsigned char KHR_ray_tracing_position_fetch;
+        /*  310 */ unsigned char KHR_relaxed_block_layout;
+        /*  311 */ unsigned char KHR_robustness2;
+        /*  312 */ unsigned char KHR_sampler_mirror_clamp_to_edge;
+        /*  313 */ unsigned char KHR_sampler_ycbcr_conversion;
+        /*  314 */ unsigned char KHR_separate_depth_stencil_layouts;
+        /*  315 */ unsigned char KHR_shader_abort;
+        /*  316 */ unsigned char KHR_shader_atomic_int64;
+        /*  317 */ unsigned char KHR_shader_bfloat16;
+        /*  318 */ unsigned char KHR_shader_clock;
+        /*  319 */ unsigned char KHR_shader_constant_data;
+        /*  320 */ unsigned char KHR_shader_draw_parameters;
+        /*  321 */ unsigned char KHR_shader_expect_assume;
+        /*  322 */ unsigned char KHR_shader_float16_int8;
+        /*  323 */ unsigned char KHR_shader_float_controls;
+        /*  324 */ unsigned char KHR_shader_float_controls2;
+        /*  325 */ unsigned char KHR_shader_fma;
+        /*  326 */ unsigned char KHR_shader_integer_dot_product;
+        /*  327 */ unsigned char KHR_shader_maximal_reconvergence;
+        /*  328 */ unsigned char KHR_shader_non_semantic_info;
+        /*  329 */ unsigned char KHR_shader_quad_control;
+        /*  330 */ unsigned char KHR_shader_relaxed_extended_instruction;
+        /*  331 */ unsigned char KHR_shader_subgroup_extended_types;
+        /*  332 */ unsigned char KHR_shader_subgroup_rotate;
+        /*  333 */ unsigned char KHR_shader_subgroup_uniform_control_flow;
+        /*  334 */ unsigned char KHR_shader_terminate_invocation;
+        /*  335 */ unsigned char KHR_shader_untyped_pointers;
+        /*  336 */ unsigned char KHR_shared_presentable_image;
+        /*  337 */ unsigned char KHR_spirv_1_4;
+        /*  338 */ unsigned char KHR_storage_buffer_storage_class;
+        /*  339 */ unsigned char KHR_surface;
+        /*  340 */ unsigned char KHR_surface_maintenance1;
+        /*  341 */ unsigned char KHR_surface_protected_capabilities;
+        /*  342 */ unsigned char KHR_swapchain;
+        /*  343 */ unsigned char KHR_swapchain_maintenance1;
+        /*  344 */ unsigned char KHR_swapchain_mutable_format;
+        /*  345 */ unsigned char KHR_synchronization2;
+        /*  346 */ unsigned char KHR_timeline_semaphore;
+        /*  347 */ unsigned char KHR_unified_image_layouts;
+        /*  348 */ unsigned char KHR_uniform_buffer_standard_layout;
+        /*  349 */ unsigned char KHR_variable_pointers;
+        /*  350 */ unsigned char KHR_vertex_attribute_divisor;
+        /*  351 */ unsigned char KHR_video_decode_av1;
+        /*  352 */ unsigned char KHR_video_decode_h264;
+        /*  353 */ unsigned char KHR_video_decode_h265;
+        /*  354 */ unsigned char KHR_video_decode_queue;
+        /*  355 */ unsigned char KHR_video_decode_vp9;
+        /*  356 */ unsigned char KHR_video_encode_av1;
+        /*  357 */ unsigned char KHR_video_encode_feedback2;
+        /*  358 */ unsigned char KHR_video_encode_h264;
+        /*  359 */ unsigned char KHR_video_encode_h265;
+        /*  360 */ unsigned char KHR_video_encode_intra_refresh;
+        /*  361 */ unsigned char KHR_video_encode_quantization_map;
+        /*  362 */ unsigned char KHR_video_encode_queue;
+        /*  363 */ unsigned char KHR_video_maintenance1;
+        /*  364 */ unsigned char KHR_video_maintenance2;
+        /*  365 */ unsigned char KHR_video_queue;
+        /*  366 */ unsigned char KHR_vulkan_memory_model;
+        /*  367 */ unsigned char KHR_wayland_surface;
+        /*  368 */ unsigned char KHR_win32_keyed_mutex;
+        /*  369 */ unsigned char KHR_win32_surface;
+        /*  370 */ unsigned char KHR_workgroup_memory_explicit_layout;
+        /*  371 */ unsigned char KHR_xcb_surface;
+        /*  372 */ unsigned char KHR_xlib_surface;
+        /*  373 */ unsigned char KHR_zero_initialize_workgroup_memory;
+        /*  374 */ unsigned char LUNARG_direct_driver_loading;
+        /*  375 */ unsigned char MESA_image_alignment_control;
+        /*  376 */ unsigned char MSFT_layered_driver;
+        /*  377 */ unsigned char MVK_ios_surface;
+        /*  378 */ unsigned char MVK_macos_surface;
+        /*  379 */ unsigned char NN_vi_surface;
+        /*  380 */ unsigned char NVX_binary_import;
+        /*  381 */ unsigned char NVX_image_view_handle;
+        /*  382 */ unsigned char NVX_multiview_per_view_attributes;
+        /*  383 */ unsigned char NV_acquire_winrt_display;
+        /*  384 */ unsigned char NV_clip_space_w_scaling;
+        /*  385 */ unsigned char NV_cluster_acceleration_structure;
+        /*  386 */ unsigned char NV_command_buffer_inheritance;
+        /*  387 */ unsigned char NV_compute_occupancy_priority;
+        /*  388 */ unsigned char NV_compute_shader_derivatives;
+        /*  389 */ unsigned char NV_cooperative_matrix;
+        /*  390 */ unsigned char NV_cooperative_matrix2;
+        /*  391 */ unsigned char NV_cooperative_matrix_decode_vector;
+        /*  392 */ unsigned char NV_cooperative_vector;
+        /*  393 */ unsigned char NV_copy_memory_indirect;
+        /*  394 */ unsigned char NV_corner_sampled_image;
+        /*  395 */ unsigned char NV_coverage_reduction_mode;
+        /*  396 */ unsigned char NV_cuda_kernel_launch;
+        /*  397 */ unsigned char NV_dedicated_allocation;
+        /*  398 */ unsigned char NV_dedicated_allocation_image_aliasing;
+        /*  399 */ unsigned char NV_descriptor_pool_overallocation;
+        /*  400 */ unsigned char NV_device_diagnostic_checkpoints;
+        /*  401 */ unsigned char NV_device_diagnostics_config;
+        /*  402 */ unsigned char NV_device_generated_commands;
+        /*  403 */ unsigned char NV_device_generated_commands_compute;
+        /*  404 */ unsigned char NV_displacement_micromap;
+        /*  405 */ unsigned char NV_display_stereo;
+        /*  406 */ unsigned char NV_extended_sparse_address_space;
+        /*  407 */ unsigned char NV_external_compute_queue;
+        /*  408 */ unsigned char NV_external_memory;
+        /*  409 */ unsigned char NV_external_memory_capabilities;
+        /*  410 */ unsigned char NV_external_memory_rdma;
+        /*  411 */ unsigned char NV_external_memory_win32;
+        /*  412 */ unsigned char NV_fill_rectangle;
+        /*  413 */ unsigned char NV_fragment_coverage_to_color;
+        /*  414 */ unsigned char NV_fragment_shader_barycentric;
+        /*  415 */ unsigned char NV_fragment_shading_rate_enums;
+        /*  416 */ unsigned char NV_framebuffer_mixed_samples;
+        /*  417 */ unsigned char NV_geometry_shader_passthrough;
+        /*  418 */ unsigned char NV_glsl_shader;
+        /*  419 */ unsigned char NV_inherited_viewport_scissor;
+        /*  420 */ unsigned char NV_internal_handle;
+        /*  421 */ unsigned char NV_linear_color_attachment;
+        /*  422 */ unsigned char NV_low_latency;
+        /*  423 */ unsigned char NV_low_latency2;
+        /*  424 */ unsigned char NV_memory_decompression;
+        /*  425 */ unsigned char NV_mesh_shader;
+        /*  426 */ unsigned char NV_optical_flow;
+        /*  427 */ unsigned char NV_partitioned_acceleration_structure;
+        /*  428 */ unsigned char NV_per_stage_descriptor_set;
+        /*  429 */ unsigned char NV_present_barrier;
+        /*  430 */ unsigned char NV_present_metering;
+        /*  431 */ unsigned char NV_private_data_base_handle;
+        /*  432 */ unsigned char NV_push_constant_bank;
+        /*  433 */ unsigned char NV_raw_access_chains;
+        /*  434 */ unsigned char NV_ray_tracing;
+        /*  435 */ unsigned char NV_ray_tracing_invocation_reorder;
+        /*  436 */ unsigned char NV_ray_tracing_linear_swept_spheres;
+        /*  437 */ unsigned char NV_ray_tracing_motion_blur;
+        /*  438 */ unsigned char NV_ray_tracing_validation;
+        /*  439 */ unsigned char NV_representative_fragment_test;
+        /*  440 */ unsigned char NV_sample_mask_override_coverage;
+        /*  441 */ unsigned char NV_scissor_exclusive;
+        /*  442 */ unsigned char NV_shader_atomic_float16_vector;
+        /*  443 */ unsigned char NV_shader_image_footprint;
+        /*  444 */ unsigned char NV_shader_sm_builtins;
+        /*  445 */ unsigned char NV_shader_subgroup_partitioned;
+        /*  446 */ unsigned char NV_shading_rate_image;
+        /*  447 */ unsigned char NV_viewport_array2;
+        /*  448 */ unsigned char NV_viewport_swizzle;
+        /*  449 */ unsigned char NV_win32_keyed_mutex;
+        /*  450 */ unsigned char NV_ycbcr_image_mipmaps;
+        /*  451 */ unsigned char OHOS_external_memory;
+        /*  452 */ unsigned char OHOS_surface;
+        /*  453 */ unsigned char QCOM_cooperative_matrix_conversion;
+        /*  454 */ unsigned char QCOM_data_graph_model;
+        /*  455 */ unsigned char QCOM_elapsed_timer_query;
+        /*  456 */ unsigned char QCOM_filter_cubic_clamp;
+        /*  457 */ unsigned char QCOM_filter_cubic_weights;
+        /*  458 */ unsigned char QCOM_fragment_density_map_offset;
+        /*  459 */ unsigned char QCOM_image_processing;
+        /*  460 */ unsigned char QCOM_image_processing2;
+        /*  461 */ unsigned char QCOM_image_processing3;
+        /*  462 */ unsigned char QCOM_multiview_per_view_render_areas;
+        /*  463 */ unsigned char QCOM_multiview_per_view_viewports;
+        /*  464 */ unsigned char QCOM_queue_perf_hint;
+        /*  465 */ unsigned char QCOM_render_pass_shader_resolve;
+        /*  466 */ unsigned char QCOM_render_pass_store_ops;
+        /*  467 */ unsigned char QCOM_render_pass_transform;
+        /*  468 */ unsigned char QCOM_rotated_copy_commands;
+        /*  469 */ unsigned char QCOM_shader_multiple_wait_queues;
+        /*  470 */ unsigned char QCOM_tile_memory_heap;
+        /*  471 */ unsigned char QCOM_tile_properties;
+        /*  472 */ unsigned char QCOM_tile_shading;
+        /*  473 */ unsigned char QCOM_ycbcr_degamma;
+        /*  474 */ unsigned char QNX_external_memory_screen_buffer;
+        /*  475 */ unsigned char QNX_screen_surface;
+        /*  476 */ unsigned char SEC_amigo_profiling;
+        /*  477 */ unsigned char SEC_pipeline_cache_incremental_mode;
+        /*  478 */ unsigned char SEC_throttle_hint;
+        /*  479 */ unsigned char SEC_ubm_surface;
+        /*  480 */ unsigned char VALVE_buffer_device_address_allocation_alignment;
+        /*  481 */ unsigned char VALVE_descriptor_set_host_mapping;
+        /*  482 */ unsigned char VALVE_fragment_density_map_layered;
+        /*  483 */ unsigned char VALVE_mutable_descriptor_type;
+        /*  484 */ unsigned char VALVE_shader_mixed_float_dot_product;
+        /*  485 */ unsigned char VALVE_video_encode_rgb_conversion;
         };
     };
 } GloamVulkanExtensions;
@@ -25566,6 +25610,7 @@ typedef struct GloamVulkanExtensions {
 #define GLOAM_VK_EXT_conditional_rendering (gloam_vk_context.EXT_conditional_rendering)
 #define GLOAM_VK_EXT_conservative_rasterization (gloam_vk_context.EXT_conservative_rasterization)
 #define GLOAM_VK_EXT_cooperative_matrix_maintenance1 (gloam_vk_context.EXT_cooperative_matrix_maintenance1)
+#define GLOAM_VK_EXT_cooperative_vector (gloam_vk_context.EXT_cooperative_vector)
 #define GLOAM_VK_EXT_custom_border_color (gloam_vk_context.EXT_custom_border_color)
 #define GLOAM_VK_EXT_custom_resolve (gloam_vk_context.EXT_custom_resolve)
 #define GLOAM_VK_EXT_debug_marker (gloam_vk_context.EXT_debug_marker)
@@ -25601,6 +25646,7 @@ typedef struct GloamVulkanExtensions {
 #if defined(VK_USE_PLATFORM_METAL_EXT)
 #define GLOAM_VK_EXT_external_memory_metal (gloam_vk_context.EXT_external_memory_metal)
 #endif
+#define GLOAM_VK_EXT_external_semaphore_drm_syncobj (gloam_vk_context.EXT_external_semaphore_drm_syncobj)
 #define GLOAM_VK_EXT_filter_cubic (gloam_vk_context.EXT_filter_cubic)
 #define GLOAM_VK_EXT_fragment_density_map (gloam_vk_context.EXT_fragment_density_map)
 #define GLOAM_VK_EXT_fragment_density_map2 (gloam_vk_context.EXT_fragment_density_map2)
@@ -25678,6 +25724,7 @@ typedef struct GloamVulkanExtensions {
 #define GLOAM_VK_EXT_shader_atomic_float (gloam_vk_context.EXT_shader_atomic_float)
 #define GLOAM_VK_EXT_shader_atomic_float2 (gloam_vk_context.EXT_shader_atomic_float2)
 #define GLOAM_VK_EXT_shader_demote_to_helper_invocation (gloam_vk_context.EXT_shader_demote_to_helper_invocation)
+#define GLOAM_VK_EXT_shader_early_and_late_fragment_tests (gloam_vk_context.EXT_shader_early_and_late_fragment_tests)
 #define GLOAM_VK_EXT_shader_float8 (gloam_vk_context.EXT_shader_float8)
 #define GLOAM_VK_EXT_shader_image_atomic_int64 (gloam_vk_context.EXT_shader_image_atomic_int64)
 #define GLOAM_VK_EXT_shader_long_vector (gloam_vk_context.EXT_shader_long_vector)
@@ -25824,9 +25871,6 @@ typedef struct GloamVulkanExtensions {
 #define GLOAM_VK_KHR_pipeline_library (gloam_vk_context.KHR_pipeline_library)
 #define GLOAM_VK_KHR_pipeline_library_group_handles (gloam_vk_context.KHR_pipeline_library_group_handles)
 #define GLOAM_VK_KHR_portability_enumeration (gloam_vk_context.KHR_portability_enumeration)
-#if defined(VK_ENABLE_BETA_EXTENSIONS)
-#define GLOAM_VK_KHR_portability_subset (gloam_vk_context.KHR_portability_subset)
-#endif
 #define GLOAM_VK_KHR_present_id (gloam_vk_context.KHR_present_id)
 #define GLOAM_VK_KHR_present_id2 (gloam_vk_context.KHR_present_id2)
 #define GLOAM_VK_KHR_present_mode_fifo_latest_ready (gloam_vk_context.KHR_present_mode_fifo_latest_ready)
@@ -26001,6 +26045,7 @@ typedef struct GloamVulkanExtensions {
 #if defined(VK_USE_PLATFORM_WIN32_KHR)
 #define GLOAM_VK_NV_win32_keyed_mutex (gloam_vk_context.NV_win32_keyed_mutex)
 #endif
+#define GLOAM_VK_NV_ycbcr_image_mipmaps (gloam_vk_context.NV_ycbcr_image_mipmaps)
 #if defined(VK_USE_PLATFORM_OHOS)
 #define GLOAM_VK_OHOS_external_memory (gloam_vk_context.OHOS_external_memory)
 #define GLOAM_VK_OHOS_surface (gloam_vk_context.OHOS_surface)
@@ -28396,13 +28441,13 @@ GLOAM_FORCE_INLINE VkResult vkGetFramebufferTilePropertiesQCOM(VkDevice device, 
 GLOAM_FORCE_INLINE VkResult vkReleaseSwapchainImagesKHR(VkDevice device, const VkReleaseSwapchainImagesInfoKHR* pReleaseInfo) {
     return gloam_vk_context.ReleaseSwapchainImagesKHR(device, pReleaseInfo);
 }
-GLOAM_FORCE_INLINE void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+GLOAM_FORCE_INLINE void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     gloam_vk_context.CmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
 }
-GLOAM_FORCE_INLINE VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoNV* pInfo) {
+GLOAM_FORCE_INLINE VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo) {
     return gloam_vk_context.ConvertCooperativeVectorMatrixNV(device, pInfo);
 }
-GLOAM_FORCE_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesNV* pProperties) {
+GLOAM_FORCE_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties) {
     return gloam_vk_context.GetPhysicalDeviceCooperativeVectorPropertiesNV(physicalDevice, pPropertyCount, pProperties);
 }
 GLOAM_FORCE_INLINE void vkGetLatencyTimingsNV(VkDevice device, VkSwapchainKHR swapchain, VkGetLatencyMarkerInfoNV* pLatencyMarkerInfo) {
@@ -28643,6 +28688,15 @@ GLOAM_FORCE_INLINE void vkGetQueueInternalHandleNV(VkQueue queue, VkInternalHand
 }
 GLOAM_FORCE_INLINE void vkCmdSetPrimitiveRestartIndexEXT(VkCommandBuffer commandBuffer, uint32_t primitiveRestartIndex) {
     gloam_vk_context.CmdSetPrimitiveRestartIndexEXT(commandBuffer, primitiveRestartIndex);
+}
+GLOAM_FORCE_INLINE void vkCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    gloam_vk_context.CmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+}
+GLOAM_FORCE_INLINE VkResult vkConvertCooperativeVectorMatrixEXT(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo) {
+    return gloam_vk_context.ConvertCooperativeVectorMatrixEXT(device, pInfo);
+}
+GLOAM_FORCE_INLINE VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesEXT(VkPhysicalDevice physicalDevice, uint32_t* pPropertyCount, VkCooperativeVectorPropertiesEXT* pProperties) {
+    return gloam_vk_context.GetPhysicalDeviceCooperativeVectorPropertiesEXT(physicalDevice, pPropertyCount, pProperties);
 }
 /* ---- API declarations ---------------------------------------------------- */
 
