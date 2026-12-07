@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8",
+    "version": "0.7.9",
+    "describe": "0.7.9",
     "commit": "",
     "command_line": "gloam --fetch lock --out manifest.json"
   },

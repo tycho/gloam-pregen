@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8",
+    "version": "0.7.9",
+    "describe": "0.7.9",
     "commit": "",
     "command_line": "gloam --api gl:core,gles2,egl --merge --fetch --out-path gl-egl --quiet c --alias --loader"
   },
@@ -83,7 +83,7 @@
     },
     {
       "path": "include/gloam/egl.h",
-      "blob": "1c8a158db87be1647c1375ff25566aeaad1827a6",
+      "blob": "890fe5739cda4ad4d1e95a8bd27c3c75285d7856",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -94,7 +94,7 @@
     },
     {
       "path": "include/gloam/gl.h",
-      "blob": "058104cd84166c50ec8f7d9400f4c93a692b9012",
+      "blob": "4afb31655407539ddc511085f6c0168438767121",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/egl.c",
-      "blob": "9003133cdd2096f88852605b46811e9276621f18",
+      "blob": "50d10ec7a93bb1030ca5172685f4b842c403cad8",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -124,7 +124,7 @@
     },
     {
       "path": "src/gl.c",
-      "blob": "e2f85d0b7176726fd3aa49c105de6c034c045216",
+      "blob": "135ef190f9672785be8efceec06a8403f70fd4ed",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",

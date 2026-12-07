@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gloam": {
-    "version": "0.7.8",
-    "describe": "0.7.8",
+    "version": "0.7.9",
+    "describe": "0.7.9",
     "commit": "",
     "command_line": "gloam --api vk --fetch --out-path vulkan-aio --quiet c --alias --loader"
   },
@@ -116,7 +116,7 @@
   "output": [
     {
       "path": "include/gloam/vk.h",
-      "blob": "fbdbfb8abe36ba81ba831cf3a9de157adc6f08bc",
+      "blob": "55b40d2119f6e12d999269187b58f181c5d3275c",
       "derived_from": [
         "vk.xml",
         "vk_video/vulkan_video_codec_av1std.h",
@@ -248,7 +248,7 @@
     },
     {
       "path": "src/vk.c",
-      "blob": "31424992026c7422310588e722c1aa404a6a75c9",
+      "blob": "c9c8fa9df56c73b71a06b848bb727c2fd97d5d52",
       "derived_from": [
         "vk.xml",
         "vk_video/vulkan_video_codec_av1std.h",
