@@ -11,8 +11,8 @@
       "repo": "KhronosGroup/Vulkan-Docs",
       "repo_url": "https://github.com/KhronosGroup/Vulkan-Docs",
       "path_in_repo": "xml/vk.xml",
-      "commit": "ec77e84a2a1d5c56f4fead970a1db9150ec39d1b",
-      "blob": "dafb66033816b17440b370b03bfaafaa0bf913f7"
+      "commit": "5adf3d5f0c06dabf6c532aa263d2dcade334341a",
+      "blob": "584cebce1eb2576dee233e43f2c79f3dbaa1fbe9"
     },
     "vk_video/vulkan_video_codec_av1std.h": {
       "repo": "KhronosGroup/Vulkan-Headers",
@@ -116,7 +116,7 @@
   "output": [
     {
       "path": "include/gloam/vk.h",
-      "blob": "55b40d2119f6e12d999269187b58f181c5d3275c",
+      "blob": "defd99c65ddb0352350645861df386543007af2b",
       "derived_from": [
         "vk.xml",
         "vk_video/vulkan_video_codec_av1std.h",
@@ -248,7 +248,7 @@
     },
     {
       "path": "src/vk.c",
-      "blob": "c9c8fa9df56c73b71a06b848bb727c2fd97d5d52",
+      "blob": "3413f987d921a407541d2657a70a4fd56d2e30a5",
       "derived_from": [
         "vk.xml",
         "vk_video/vulkan_video_codec_av1std.h",

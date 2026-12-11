@@ -3,7 +3,7 @@
  *
  *   gloam --api vk --fetch --out-path vulkan-aio --quiet c --alias --loader
  *
- * Extensions: all (486 included)
+ * Extensions: all (489 included)
  *
  * Copyright (c) 2026 Steven Noonan
  * SPDX-License-Identifier: MIT
@@ -20,8 +20,8 @@
  *
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
- *   KhronosGroup/Vulkan-Docs (ec77e84)
- *     xml/vk.xml (blob dafb660)
+ *   KhronosGroup/Vulkan-Docs (5adf3d5)
+ *     xml/vk.xml (blob 584cebc)
  *   KhronosGroup/Vulkan-Headers (b0c3dd6)
  *     include/vk_video/vulkan_video_codec_av1std.h (blob c25080a)
  *     include/vk_video/vulkan_video_codec_av1std_decode.h (blob 11f9e7b)
@@ -297,7 +297,7 @@ GloamVulkanContext gloam_vk_context = { 0 };
  * plus one relocation entry (~24 bytes in PIC builds) per command compared to
  * the traditional const char * const [] approach.
  */
-static const uint32_t kFnCount_Vulkan = 849;
+static const uint32_t kFnCount_Vulkan = 851;
 
 static const char kFnNameData_Vulkan[] =
     /*     0 */ "vkAllocateCommandBuffers\0"
@@ -996,159 +996,161 @@ static const char kFnNameData_Vulkan[] =
     /* 19584 */ "vkCmdUpdatePipelineIndirectBufferNV\0"
     /* 19620 */ "vkGetPipelineIndirectDeviceAddressNV\0"
     /* 19657 */ "vkGetPipelineIndirectMemoryRequirementsNV\0"
-    /* 19699 */ "vkGetMemoryNativeBufferOHOS\0"
-    /* 19727 */ "vkGetNativeBufferPropertiesOHOS\0"
-    /* 19759 */ "vkCmdSetAlphaToCoverageEnableEXT\0"
-    /* 19792 */ "vkCmdSetAlphaToOneEnableEXT\0"
-    /* 19820 */ "vkCmdSetColorBlendAdvancedEXT\0"
-    /* 19850 */ "vkCmdSetColorBlendEnableEXT\0"
-    /* 19878 */ "vkCmdSetColorBlendEquationEXT\0"
-    /* 19908 */ "vkCmdSetColorWriteMaskEXT\0"
-    /* 19934 */ "vkCmdSetConservativeRasterizationModeEXT\0"
-    /* 19975 */ "vkCmdSetCoverageModulationModeNV\0"
-    /* 20008 */ "vkCmdSetCoverageModulationTableEnableNV\0"
-    /* 20048 */ "vkCmdSetCoverageModulationTableNV\0"
-    /* 20082 */ "vkCmdSetCoverageReductionModeNV\0"
-    /* 20114 */ "vkCmdSetCoverageToColorEnableNV\0"
-    /* 20146 */ "vkCmdSetCoverageToColorLocationNV\0"
-    /* 20180 */ "vkCmdSetDepthClampEnableEXT\0"
-    /* 20208 */ "vkCmdSetDepthClipEnableEXT\0"
-    /* 20235 */ "vkCmdSetDepthClipNegativeOneToOneEXT\0"
-    /* 20272 */ "vkCmdSetExtraPrimitiveOverestimationSizeEXT\0"
-    /* 20316 */ "vkCmdSetLineRasterizationModeEXT\0"
-    /* 20349 */ "vkCmdSetLineStippleEnableEXT\0"
-    /* 20378 */ "vkCmdSetLogicOpEnableEXT\0"
-    /* 20403 */ "vkCmdSetPolygonModeEXT\0"
-    /* 20426 */ "vkCmdSetProvokingVertexModeEXT\0"
-    /* 20457 */ "vkCmdSetRasterizationSamplesEXT\0"
-    /* 20489 */ "vkCmdSetRasterizationStreamEXT\0"
-    /* 20520 */ "vkCmdSetRepresentativeFragmentTestEnableNV\0"
-    /* 20563 */ "vkCmdSetSampleLocationsEnableEXT\0"
-    /* 20596 */ "vkCmdSetSampleMaskEXT\0"
-    /* 20618 */ "vkCmdSetShadingRateImageEnableNV\0"
-    /* 20651 */ "vkCmdSetTessellationDomainOriginEXT\0"
-    /* 20687 */ "vkCmdSetViewportSwizzleNV\0"
-    /* 20713 */ "vkCmdSetViewportWScalingEnableNV\0"
-    /* 20746 */ "vkBindTensorMemoryARM\0"
-    /* 20768 */ "vkCmdCopyTensorARM\0"
-    /* 20787 */ "vkCreateTensorARM\0"
-    /* 20805 */ "vkCreateTensorViewARM\0"
-    /* 20827 */ "vkDestroyTensorARM\0"
-    /* 20846 */ "vkDestroyTensorViewARM\0"
-    /* 20869 */ "vkGetDeviceTensorMemoryRequirementsARM\0"
-    /* 20908 */ "vkGetPhysicalDeviceExternalTensorPropertiesARM\0"
-    /* 20955 */ "vkGetTensorMemoryRequirementsARM\0"
-    /* 20988 */ "vkGetTensorOpaqueCaptureDescriptorDataARM\0"
-    /* 21030 */ "vkGetTensorViewOpaqueCaptureDescriptorDataARM\0"
-    /* 21076 */ "vkGetShaderModuleCreateInfoIdentifierEXT\0"
-    /* 21117 */ "vkGetShaderModuleIdentifierEXT\0"
-    /* 21148 */ "vkBindOpticalFlowSessionImageNV\0"
-    /* 21180 */ "vkCmdOpticalFlowExecuteNV\0"
-    /* 21206 */ "vkCreateOpticalFlowSessionNV\0"
-    /* 21235 */ "vkDestroyOpticalFlowSessionNV\0"
-    /* 21265 */ "vkGetPhysicalDeviceOpticalFlowImageFormatsNV\0"
-    /* 21310 */ "vkCmdBindIndexBuffer2KHR\0"
-    /* 21335 */ "vkGetDeviceImageSubresourceLayoutKHR\0"
-    /* 21372 */ "vkGetImageSubresourceLayout2KHR\0"
-    /* 21404 */ "vkGetRenderingAreaGranularityKHR\0"
-    /* 21437 */ "vkAntiLagUpdateAMD\0"
-    /* 21456 */ "vkWaitForPresent2KHR\0"
-    /* 21477 */ "vkCmdBindShadersEXT\0"
-    /* 21497 */ "vkCreateShadersEXT\0"
-    /* 21516 */ "vkDestroyShaderEXT\0"
-    /* 21535 */ "vkGetShaderBinaryDataEXT\0"
-    /* 21560 */ "vkCmdSetDepthClampRangeEXT\0"
-    /* 21587 */ "vkCreatePipelineBinariesKHR\0"
-    /* 21615 */ "vkDestroyPipelineBinaryKHR\0"
-    /* 21642 */ "vkGetPipelineBinaryDataKHR\0"
-    /* 21669 */ "vkGetPipelineKeyKHR\0"
-    /* 21689 */ "vkReleaseCapturedPipelineDataKHR\0"
-    /* 21722 */ "vkGetDynamicRenderingTilePropertiesQCOM\0"
-    /* 21762 */ "vkGetFramebufferTilePropertiesQCOM\0"
-    /* 21797 */ "vkReleaseSwapchainImagesKHR\0"
-    /* 21825 */ "vkCmdConvertCooperativeVectorMatrixNV\0"
-    /* 21863 */ "vkConvertCooperativeVectorMatrixNV\0"
-    /* 21898 */ "vkGetPhysicalDeviceCooperativeVectorPropertiesNV\0"
-    /* 21947 */ "vkGetLatencyTimingsNV\0"
-    /* 21969 */ "vkLatencySleepNV\0"
-    /* 21986 */ "vkQueueNotifyOutOfBandNV\0"
-    /* 22011 */ "vkSetLatencyMarkerNV\0"
-    /* 22032 */ "vkSetLatencySleepModeNV\0"
-    /* 22056 */ "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR\0"
-    /* 22106 */ "vkBindDataGraphPipelineSessionMemoryARM\0"
-    /* 22146 */ "vkCmdDispatchDataGraphARM\0"
-    /* 22172 */ "vkCreateDataGraphPipelineSessionARM\0"
-    /* 22208 */ "vkCreateDataGraphPipelinesARM\0"
-    /* 22238 */ "vkDestroyDataGraphPipelineSessionARM\0"
-    /* 22275 */ "vkGetDataGraphPipelineAvailablePropertiesARM\0"
-    /* 22320 */ "vkGetDataGraphPipelinePropertiesARM\0"
-    /* 22356 */ "vkGetDataGraphPipelineSessionBindPointRequirementsARM\0"
-    /* 22410 */ "vkGetDataGraphPipelineSessionMemoryRequirementsARM\0"
-    /* 22461 */ "vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM\0"
-    /* 22530 */ "vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM\0"
-    /* 22583 */ "vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM\0"
-    /* 22651 */ "vkCmdSetAttachmentFeedbackLoopEnableEXT\0"
-    /* 22691 */ "vkGetScreenBufferPropertiesQNX\0"
-    /* 22722 */ "vkCmdSetLineStippleKHR\0"
-    /* 22745 */ "vkGetCalibratedTimestampsKHR\0"
-    /* 22774 */ "vkGetPhysicalDeviceCalibrateableTimeDomainsKHR\0"
-    /* 22821 */ "vkCmdBindDescriptorBufferEmbeddedSamplers2EXT\0"
-    /* 22867 */ "vkCmdBindDescriptorSets2KHR\0"
-    /* 22895 */ "vkCmdPushConstants2KHR\0"
-    /* 22918 */ "vkCmdPushDescriptorSet2KHR\0"
-    /* 22945 */ "vkCmdPushDescriptorSetWithTemplate2KHR\0"
-    /* 22984 */ "vkCmdSetDescriptorBufferOffsets2EXT\0"
-    /* 23020 */ "vkCmdBindTileMemoryQCOM\0"
-    /* 23044 */ "vkCmdCopyMemoryIndirectKHR\0"
-    /* 23071 */ "vkCmdCopyMemoryToImageIndirectKHR\0"
-    /* 23105 */ "vkCmdDecompressMemoryEXT\0"
-    /* 23130 */ "vkCmdDecompressMemoryIndirectCountEXT\0"
-    /* 23168 */ "vkCreateExternalComputeQueueNV\0"
-    /* 23199 */ "vkDestroyExternalComputeQueueNV\0"
-    /* 23231 */ "vkGetExternalComputeQueueDataNV\0"
-    /* 23263 */ "vkCmdBuildClusterAccelerationStructureIndirectNV\0"
-    /* 23312 */ "vkGetClusterAccelerationStructureBuildSizesNV\0"
-    /* 23358 */ "vkCmdBuildPartitionedAccelerationStructuresNV\0"
-    /* 23404 */ "vkGetPartitionedAccelerationStructuresBuildSizesNV\0"
-    /* 23455 */ "vkCmdExecuteGeneratedCommandsEXT\0"
-    /* 23488 */ "vkCmdPreprocessGeneratedCommandsEXT\0"
-    /* 23524 */ "vkCreateIndirectCommandsLayoutEXT\0"
-    /* 23558 */ "vkCreateIndirectExecutionSetEXT\0"
-    /* 23590 */ "vkDestroyIndirectCommandsLayoutEXT\0"
-    /* 23625 */ "vkDestroyIndirectExecutionSetEXT\0"
-    /* 23658 */ "vkGetGeneratedCommandsMemoryRequirementsEXT\0"
-    /* 23702 */ "vkUpdateIndirectExecutionSetPipelineEXT\0"
-    /* 23742 */ "vkUpdateIndirectExecutionSetShaderEXT\0"
-    /* 23780 */ "vkGetDeviceFaultDebugInfoKHR\0"
-    /* 23809 */ "vkGetDeviceFaultReportsKHR\0"
-    /* 23836 */ "vkCreateSurfaceOHOS\0"
-    /* 23856 */ "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV\0"
-    /* 23923 */ "vkGetMemoryMetalHandleEXT\0"
-    /* 23949 */ "vkGetMemoryMetalHandlePropertiesEXT\0"
-    /* 23985 */ "vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM\0"
-    /* 24052 */ "vkClearShaderInstrumentationMetricsARM\0"
-    /* 24091 */ "vkCmdBeginShaderInstrumentationARM\0"
-    /* 24126 */ "vkCmdEndShaderInstrumentationARM\0"
-    /* 24159 */ "vkCreateShaderInstrumentationARM\0"
-    /* 24192 */ "vkDestroyShaderInstrumentationARM\0"
-    /* 24226 */ "vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM\0"
-    /* 24283 */ "vkGetShaderInstrumentationValuesARM\0"
-    /* 24319 */ "vkCmdEndRendering2EXT\0"
-    /* 24341 */ "vkCmdBeginCustomResolveEXT\0"
-    /* 24368 */ "vkCmdEndRendering2KHR\0"
-    /* 24390 */ "vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM\0"
-    /* 24456 */ "vkCmdSetComputeOccupancyPriorityNV\0"
-    /* 24491 */ "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT\0"
-    /* 24542 */ "vkCreateUbmSurfaceSEC\0"
-    /* 24564 */ "vkGetPhysicalDeviceUbmPresentationSupportSEC\0"
-    /* 24609 */ "vkGetCommandBufferInternalHandleNV\0"
-    /* 24644 */ "vkGetDeviceInternalHandleNV\0"
-    /* 24672 */ "vkGetPhysicalDeviceInternalHandleNV\0"
-    /* 24708 */ "vkGetQueueInternalHandleNV\0"
-    /* 24735 */ "vkCmdSetPrimitiveRestartIndexEXT\0"
-    /* 24768 */ "vkCmdConvertCooperativeVectorMatrixEXT\0"
-    /* 24807 */ "vkConvertCooperativeVectorMatrixEXT\0"
-    /* 24843 */ "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT\0"
+    /* 19699 */ "vkGetApplicationDriverStateDataNV\0"
+    /* 19733 */ "vkRestoreApplicationDriverStateNV\0"
+    /* 19767 */ "vkGetMemoryNativeBufferOHOS\0"
+    /* 19795 */ "vkGetNativeBufferPropertiesOHOS\0"
+    /* 19827 */ "vkCmdSetAlphaToCoverageEnableEXT\0"
+    /* 19860 */ "vkCmdSetAlphaToOneEnableEXT\0"
+    /* 19888 */ "vkCmdSetColorBlendAdvancedEXT\0"
+    /* 19918 */ "vkCmdSetColorBlendEnableEXT\0"
+    /* 19946 */ "vkCmdSetColorBlendEquationEXT\0"
+    /* 19976 */ "vkCmdSetColorWriteMaskEXT\0"
+    /* 20002 */ "vkCmdSetConservativeRasterizationModeEXT\0"
+    /* 20043 */ "vkCmdSetCoverageModulationModeNV\0"
+    /* 20076 */ "vkCmdSetCoverageModulationTableEnableNV\0"
+    /* 20116 */ "vkCmdSetCoverageModulationTableNV\0"
+    /* 20150 */ "vkCmdSetCoverageReductionModeNV\0"
+    /* 20182 */ "vkCmdSetCoverageToColorEnableNV\0"
+    /* 20214 */ "vkCmdSetCoverageToColorLocationNV\0"
+    /* 20248 */ "vkCmdSetDepthClampEnableEXT\0"
+    /* 20276 */ "vkCmdSetDepthClipEnableEXT\0"
+    /* 20303 */ "vkCmdSetDepthClipNegativeOneToOneEXT\0"
+    /* 20340 */ "vkCmdSetExtraPrimitiveOverestimationSizeEXT\0"
+    /* 20384 */ "vkCmdSetLineRasterizationModeEXT\0"
+    /* 20417 */ "vkCmdSetLineStippleEnableEXT\0"
+    /* 20446 */ "vkCmdSetLogicOpEnableEXT\0"
+    /* 20471 */ "vkCmdSetPolygonModeEXT\0"
+    /* 20494 */ "vkCmdSetProvokingVertexModeEXT\0"
+    /* 20525 */ "vkCmdSetRasterizationSamplesEXT\0"
+    /* 20557 */ "vkCmdSetRasterizationStreamEXT\0"
+    /* 20588 */ "vkCmdSetRepresentativeFragmentTestEnableNV\0"
+    /* 20631 */ "vkCmdSetSampleLocationsEnableEXT\0"
+    /* 20664 */ "vkCmdSetSampleMaskEXT\0"
+    /* 20686 */ "vkCmdSetShadingRateImageEnableNV\0"
+    /* 20719 */ "vkCmdSetTessellationDomainOriginEXT\0"
+    /* 20755 */ "vkCmdSetViewportSwizzleNV\0"
+    /* 20781 */ "vkCmdSetViewportWScalingEnableNV\0"
+    /* 20814 */ "vkBindTensorMemoryARM\0"
+    /* 20836 */ "vkCmdCopyTensorARM\0"
+    /* 20855 */ "vkCreateTensorARM\0"
+    /* 20873 */ "vkCreateTensorViewARM\0"
+    /* 20895 */ "vkDestroyTensorARM\0"
+    /* 20914 */ "vkDestroyTensorViewARM\0"
+    /* 20937 */ "vkGetDeviceTensorMemoryRequirementsARM\0"
+    /* 20976 */ "vkGetPhysicalDeviceExternalTensorPropertiesARM\0"
+    /* 21023 */ "vkGetTensorMemoryRequirementsARM\0"
+    /* 21056 */ "vkGetTensorOpaqueCaptureDescriptorDataARM\0"
+    /* 21098 */ "vkGetTensorViewOpaqueCaptureDescriptorDataARM\0"
+    /* 21144 */ "vkGetShaderModuleCreateInfoIdentifierEXT\0"
+    /* 21185 */ "vkGetShaderModuleIdentifierEXT\0"
+    /* 21216 */ "vkBindOpticalFlowSessionImageNV\0"
+    /* 21248 */ "vkCmdOpticalFlowExecuteNV\0"
+    /* 21274 */ "vkCreateOpticalFlowSessionNV\0"
+    /* 21303 */ "vkDestroyOpticalFlowSessionNV\0"
+    /* 21333 */ "vkGetPhysicalDeviceOpticalFlowImageFormatsNV\0"
+    /* 21378 */ "vkCmdBindIndexBuffer2KHR\0"
+    /* 21403 */ "vkGetDeviceImageSubresourceLayoutKHR\0"
+    /* 21440 */ "vkGetImageSubresourceLayout2KHR\0"
+    /* 21472 */ "vkGetRenderingAreaGranularityKHR\0"
+    /* 21505 */ "vkAntiLagUpdateAMD\0"
+    /* 21524 */ "vkWaitForPresent2KHR\0"
+    /* 21545 */ "vkCmdBindShadersEXT\0"
+    /* 21565 */ "vkCreateShadersEXT\0"
+    /* 21584 */ "vkDestroyShaderEXT\0"
+    /* 21603 */ "vkGetShaderBinaryDataEXT\0"
+    /* 21628 */ "vkCmdSetDepthClampRangeEXT\0"
+    /* 21655 */ "vkCreatePipelineBinariesKHR\0"
+    /* 21683 */ "vkDestroyPipelineBinaryKHR\0"
+    /* 21710 */ "vkGetPipelineBinaryDataKHR\0"
+    /* 21737 */ "vkGetPipelineKeyKHR\0"
+    /* 21757 */ "vkReleaseCapturedPipelineDataKHR\0"
+    /* 21790 */ "vkGetDynamicRenderingTilePropertiesQCOM\0"
+    /* 21830 */ "vkGetFramebufferTilePropertiesQCOM\0"
+    /* 21865 */ "vkReleaseSwapchainImagesKHR\0"
+    /* 21893 */ "vkCmdConvertCooperativeVectorMatrixNV\0"
+    /* 21931 */ "vkConvertCooperativeVectorMatrixNV\0"
+    /* 21966 */ "vkGetPhysicalDeviceCooperativeVectorPropertiesNV\0"
+    /* 22015 */ "vkGetLatencyTimingsNV\0"
+    /* 22037 */ "vkLatencySleepNV\0"
+    /* 22054 */ "vkQueueNotifyOutOfBandNV\0"
+    /* 22079 */ "vkSetLatencyMarkerNV\0"
+    /* 22100 */ "vkSetLatencySleepModeNV\0"
+    /* 22124 */ "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR\0"
+    /* 22174 */ "vkBindDataGraphPipelineSessionMemoryARM\0"
+    /* 22214 */ "vkCmdDispatchDataGraphARM\0"
+    /* 22240 */ "vkCreateDataGraphPipelineSessionARM\0"
+    /* 22276 */ "vkCreateDataGraphPipelinesARM\0"
+    /* 22306 */ "vkDestroyDataGraphPipelineSessionARM\0"
+    /* 22343 */ "vkGetDataGraphPipelineAvailablePropertiesARM\0"
+    /* 22388 */ "vkGetDataGraphPipelinePropertiesARM\0"
+    /* 22424 */ "vkGetDataGraphPipelineSessionBindPointRequirementsARM\0"
+    /* 22478 */ "vkGetDataGraphPipelineSessionMemoryRequirementsARM\0"
+    /* 22529 */ "vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM\0"
+    /* 22598 */ "vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM\0"
+    /* 22651 */ "vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM\0"
+    /* 22719 */ "vkCmdSetAttachmentFeedbackLoopEnableEXT\0"
+    /* 22759 */ "vkGetScreenBufferPropertiesQNX\0"
+    /* 22790 */ "vkCmdSetLineStippleKHR\0"
+    /* 22813 */ "vkGetCalibratedTimestampsKHR\0"
+    /* 22842 */ "vkGetPhysicalDeviceCalibrateableTimeDomainsKHR\0"
+    /* 22889 */ "vkCmdBindDescriptorBufferEmbeddedSamplers2EXT\0"
+    /* 22935 */ "vkCmdBindDescriptorSets2KHR\0"
+    /* 22963 */ "vkCmdPushConstants2KHR\0"
+    /* 22986 */ "vkCmdPushDescriptorSet2KHR\0"
+    /* 23013 */ "vkCmdPushDescriptorSetWithTemplate2KHR\0"
+    /* 23052 */ "vkCmdSetDescriptorBufferOffsets2EXT\0"
+    /* 23088 */ "vkCmdBindTileMemoryQCOM\0"
+    /* 23112 */ "vkCmdCopyMemoryIndirectKHR\0"
+    /* 23139 */ "vkCmdCopyMemoryToImageIndirectKHR\0"
+    /* 23173 */ "vkCmdDecompressMemoryEXT\0"
+    /* 23198 */ "vkCmdDecompressMemoryIndirectCountEXT\0"
+    /* 23236 */ "vkCreateExternalComputeQueueNV\0"
+    /* 23267 */ "vkDestroyExternalComputeQueueNV\0"
+    /* 23299 */ "vkGetExternalComputeQueueDataNV\0"
+    /* 23331 */ "vkCmdBuildClusterAccelerationStructureIndirectNV\0"
+    /* 23380 */ "vkGetClusterAccelerationStructureBuildSizesNV\0"
+    /* 23426 */ "vkCmdBuildPartitionedAccelerationStructuresNV\0"
+    /* 23472 */ "vkGetPartitionedAccelerationStructuresBuildSizesNV\0"
+    /* 23523 */ "vkCmdExecuteGeneratedCommandsEXT\0"
+    /* 23556 */ "vkCmdPreprocessGeneratedCommandsEXT\0"
+    /* 23592 */ "vkCreateIndirectCommandsLayoutEXT\0"
+    /* 23626 */ "vkCreateIndirectExecutionSetEXT\0"
+    /* 23658 */ "vkDestroyIndirectCommandsLayoutEXT\0"
+    /* 23693 */ "vkDestroyIndirectExecutionSetEXT\0"
+    /* 23726 */ "vkGetGeneratedCommandsMemoryRequirementsEXT\0"
+    /* 23770 */ "vkUpdateIndirectExecutionSetPipelineEXT\0"
+    /* 23810 */ "vkUpdateIndirectExecutionSetShaderEXT\0"
+    /* 23848 */ "vkGetDeviceFaultDebugInfoKHR\0"
+    /* 23877 */ "vkGetDeviceFaultReportsKHR\0"
+    /* 23904 */ "vkCreateSurfaceOHOS\0"
+    /* 23924 */ "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV\0"
+    /* 23991 */ "vkGetMemoryMetalHandleEXT\0"
+    /* 24017 */ "vkGetMemoryMetalHandlePropertiesEXT\0"
+    /* 24053 */ "vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM\0"
+    /* 24120 */ "vkClearShaderInstrumentationMetricsARM\0"
+    /* 24159 */ "vkCmdBeginShaderInstrumentationARM\0"
+    /* 24194 */ "vkCmdEndShaderInstrumentationARM\0"
+    /* 24227 */ "vkCreateShaderInstrumentationARM\0"
+    /* 24260 */ "vkDestroyShaderInstrumentationARM\0"
+    /* 24294 */ "vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM\0"
+    /* 24351 */ "vkGetShaderInstrumentationValuesARM\0"
+    /* 24387 */ "vkCmdEndRendering2EXT\0"
+    /* 24409 */ "vkCmdBeginCustomResolveEXT\0"
+    /* 24436 */ "vkCmdEndRendering2KHR\0"
+    /* 24458 */ "vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM\0"
+    /* 24524 */ "vkCmdSetComputeOccupancyPriorityNV\0"
+    /* 24559 */ "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT\0"
+    /* 24610 */ "vkCreateUbmSurfaceSEC\0"
+    /* 24632 */ "vkGetPhysicalDeviceUbmPresentationSupportSEC\0"
+    /* 24677 */ "vkGetCommandBufferInternalHandleNV\0"
+    /* 24712 */ "vkGetDeviceInternalHandleNV\0"
+    /* 24740 */ "vkGetPhysicalDeviceInternalHandleNV\0"
+    /* 24776 */ "vkGetQueueInternalHandleNV\0"
+    /* 24803 */ "vkCmdSetPrimitiveRestartIndexEXT\0"
+    /* 24836 */ "vkCmdConvertCooperativeVectorMatrixEXT\0"
+    /* 24875 */ "vkConvertCooperativeVectorMatrixEXT\0"
+    /* 24911 */ "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT\0"
 ;
 static const uint16_t kFnNameOffsets_Vulkan[] = {
     /*    0 */     0, /* vkAllocateCommandBuffers */
@@ -1847,159 +1849,161 @@ static const uint16_t kFnNameOffsets_Vulkan[] = {
     /*  693 */ 19584, /* vkCmdUpdatePipelineIndirectBufferNV */
     /*  694 */ 19620, /* vkGetPipelineIndirectDeviceAddressNV */
     /*  695 */ 19657, /* vkGetPipelineIndirectMemoryRequirementsNV */
-    /*  696 */ 19699, /* vkGetMemoryNativeBufferOHOS */
-    /*  697 */ 19727, /* vkGetNativeBufferPropertiesOHOS */
-    /*  698 */ 19759, /* vkCmdSetAlphaToCoverageEnableEXT */
-    /*  699 */ 19792, /* vkCmdSetAlphaToOneEnableEXT */
-    /*  700 */ 19820, /* vkCmdSetColorBlendAdvancedEXT */
-    /*  701 */ 19850, /* vkCmdSetColorBlendEnableEXT */
-    /*  702 */ 19878, /* vkCmdSetColorBlendEquationEXT */
-    /*  703 */ 19908, /* vkCmdSetColorWriteMaskEXT */
-    /*  704 */ 19934, /* vkCmdSetConservativeRasterizationModeEXT */
-    /*  705 */ 19975, /* vkCmdSetCoverageModulationModeNV */
-    /*  706 */ 20008, /* vkCmdSetCoverageModulationTableEnableNV */
-    /*  707 */ 20048, /* vkCmdSetCoverageModulationTableNV */
-    /*  708 */ 20082, /* vkCmdSetCoverageReductionModeNV */
-    /*  709 */ 20114, /* vkCmdSetCoverageToColorEnableNV */
-    /*  710 */ 20146, /* vkCmdSetCoverageToColorLocationNV */
-    /*  711 */ 20180, /* vkCmdSetDepthClampEnableEXT */
-    /*  712 */ 20208, /* vkCmdSetDepthClipEnableEXT */
-    /*  713 */ 20235, /* vkCmdSetDepthClipNegativeOneToOneEXT */
-    /*  714 */ 20272, /* vkCmdSetExtraPrimitiveOverestimationSizeEXT */
-    /*  715 */ 20316, /* vkCmdSetLineRasterizationModeEXT */
-    /*  716 */ 20349, /* vkCmdSetLineStippleEnableEXT */
-    /*  717 */ 20378, /* vkCmdSetLogicOpEnableEXT */
-    /*  718 */ 20403, /* vkCmdSetPolygonModeEXT */
-    /*  719 */ 20426, /* vkCmdSetProvokingVertexModeEXT */
-    /*  720 */ 20457, /* vkCmdSetRasterizationSamplesEXT */
-    /*  721 */ 20489, /* vkCmdSetRasterizationStreamEXT */
-    /*  722 */ 20520, /* vkCmdSetRepresentativeFragmentTestEnableNV */
-    /*  723 */ 20563, /* vkCmdSetSampleLocationsEnableEXT */
-    /*  724 */ 20596, /* vkCmdSetSampleMaskEXT */
-    /*  725 */ 20618, /* vkCmdSetShadingRateImageEnableNV */
-    /*  726 */ 20651, /* vkCmdSetTessellationDomainOriginEXT */
-    /*  727 */ 20687, /* vkCmdSetViewportSwizzleNV */
-    /*  728 */ 20713, /* vkCmdSetViewportWScalingEnableNV */
-    /*  729 */ 20746, /* vkBindTensorMemoryARM */
-    /*  730 */ 20768, /* vkCmdCopyTensorARM */
-    /*  731 */ 20787, /* vkCreateTensorARM */
-    /*  732 */ 20805, /* vkCreateTensorViewARM */
-    /*  733 */ 20827, /* vkDestroyTensorARM */
-    /*  734 */ 20846, /* vkDestroyTensorViewARM */
-    /*  735 */ 20869, /* vkGetDeviceTensorMemoryRequirementsARM */
-    /*  736 */ 20908, /* vkGetPhysicalDeviceExternalTensorPropertiesARM */
-    /*  737 */ 20955, /* vkGetTensorMemoryRequirementsARM */
-    /*  738 */ 20988, /* vkGetTensorOpaqueCaptureDescriptorDataARM */
-    /*  739 */ 21030, /* vkGetTensorViewOpaqueCaptureDescriptorDataARM */
-    /*  740 */ 21076, /* vkGetShaderModuleCreateInfoIdentifierEXT */
-    /*  741 */ 21117, /* vkGetShaderModuleIdentifierEXT */
-    /*  742 */ 21148, /* vkBindOpticalFlowSessionImageNV */
-    /*  743 */ 21180, /* vkCmdOpticalFlowExecuteNV */
-    /*  744 */ 21206, /* vkCreateOpticalFlowSessionNV */
-    /*  745 */ 21235, /* vkDestroyOpticalFlowSessionNV */
-    /*  746 */ 21265, /* vkGetPhysicalDeviceOpticalFlowImageFormatsNV */
-    /*  747 */ 21310, /* vkCmdBindIndexBuffer2KHR */
-    /*  748 */ 21335, /* vkGetDeviceImageSubresourceLayoutKHR */
-    /*  749 */ 21372, /* vkGetImageSubresourceLayout2KHR */
-    /*  750 */ 21404, /* vkGetRenderingAreaGranularityKHR */
-    /*  751 */ 21437, /* vkAntiLagUpdateAMD */
-    /*  752 */ 21456, /* vkWaitForPresent2KHR */
-    /*  753 */ 21477, /* vkCmdBindShadersEXT */
-    /*  754 */ 21497, /* vkCreateShadersEXT */
-    /*  755 */ 21516, /* vkDestroyShaderEXT */
-    /*  756 */ 21535, /* vkGetShaderBinaryDataEXT */
-    /*  757 */ 21560, /* vkCmdSetDepthClampRangeEXT */
-    /*  758 */ 21587, /* vkCreatePipelineBinariesKHR */
-    /*  759 */ 21615, /* vkDestroyPipelineBinaryKHR */
-    /*  760 */ 21642, /* vkGetPipelineBinaryDataKHR */
-    /*  761 */ 21669, /* vkGetPipelineKeyKHR */
-    /*  762 */ 21689, /* vkReleaseCapturedPipelineDataKHR */
-    /*  763 */ 21722, /* vkGetDynamicRenderingTilePropertiesQCOM */
-    /*  764 */ 21762, /* vkGetFramebufferTilePropertiesQCOM */
-    /*  765 */ 21797, /* vkReleaseSwapchainImagesKHR */
-    /*  766 */ 21825, /* vkCmdConvertCooperativeVectorMatrixNV */
-    /*  767 */ 21863, /* vkConvertCooperativeVectorMatrixNV */
-    /*  768 */ 21898, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV */
-    /*  769 */ 21947, /* vkGetLatencyTimingsNV */
-    /*  770 */ 21969, /* vkLatencySleepNV */
-    /*  771 */ 21986, /* vkQueueNotifyOutOfBandNV */
-    /*  772 */ 22011, /* vkSetLatencyMarkerNV */
-    /*  773 */ 22032, /* vkSetLatencySleepModeNV */
-    /*  774 */ 22056, /* vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR */
-    /*  775 */ 22106, /* vkBindDataGraphPipelineSessionMemoryARM */
-    /*  776 */ 22146, /* vkCmdDispatchDataGraphARM */
-    /*  777 */ 22172, /* vkCreateDataGraphPipelineSessionARM */
-    /*  778 */ 22208, /* vkCreateDataGraphPipelinesARM */
-    /*  779 */ 22238, /* vkDestroyDataGraphPipelineSessionARM */
-    /*  780 */ 22275, /* vkGetDataGraphPipelineAvailablePropertiesARM */
-    /*  781 */ 22320, /* vkGetDataGraphPipelinePropertiesARM */
-    /*  782 */ 22356, /* vkGetDataGraphPipelineSessionBindPointRequirementsARM */
-    /*  783 */ 22410, /* vkGetDataGraphPipelineSessionMemoryRequirementsARM */
-    /*  784 */ 22461, /* vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM */
-    /*  785 */ 22530, /* vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM */
-    /*  786 */ 22583, /* vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM */
-    /*  787 */ 22651, /* vkCmdSetAttachmentFeedbackLoopEnableEXT */
-    /*  788 */ 22691, /* vkGetScreenBufferPropertiesQNX */
-    /*  789 */ 22722, /* vkCmdSetLineStippleKHR */
-    /*  790 */ 22745, /* vkGetCalibratedTimestampsKHR */
-    /*  791 */ 22774, /* vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
-    /*  792 */ 22821, /* vkCmdBindDescriptorBufferEmbeddedSamplers2EXT */
-    /*  793 */ 22867, /* vkCmdBindDescriptorSets2KHR */
-    /*  794 */ 22895, /* vkCmdPushConstants2KHR */
-    /*  795 */ 22918, /* vkCmdPushDescriptorSet2KHR */
-    /*  796 */ 22945, /* vkCmdPushDescriptorSetWithTemplate2KHR */
-    /*  797 */ 22984, /* vkCmdSetDescriptorBufferOffsets2EXT */
-    /*  798 */ 23020, /* vkCmdBindTileMemoryQCOM */
-    /*  799 */ 23044, /* vkCmdCopyMemoryIndirectKHR */
-    /*  800 */ 23071, /* vkCmdCopyMemoryToImageIndirectKHR */
-    /*  801 */ 23105, /* vkCmdDecompressMemoryEXT */
-    /*  802 */ 23130, /* vkCmdDecompressMemoryIndirectCountEXT */
-    /*  803 */ 23168, /* vkCreateExternalComputeQueueNV */
-    /*  804 */ 23199, /* vkDestroyExternalComputeQueueNV */
-    /*  805 */ 23231, /* vkGetExternalComputeQueueDataNV */
-    /*  806 */ 23263, /* vkCmdBuildClusterAccelerationStructureIndirectNV */
-    /*  807 */ 23312, /* vkGetClusterAccelerationStructureBuildSizesNV */
-    /*  808 */ 23358, /* vkCmdBuildPartitionedAccelerationStructuresNV */
-    /*  809 */ 23404, /* vkGetPartitionedAccelerationStructuresBuildSizesNV */
-    /*  810 */ 23455, /* vkCmdExecuteGeneratedCommandsEXT */
-    /*  811 */ 23488, /* vkCmdPreprocessGeneratedCommandsEXT */
-    /*  812 */ 23524, /* vkCreateIndirectCommandsLayoutEXT */
-    /*  813 */ 23558, /* vkCreateIndirectExecutionSetEXT */
-    /*  814 */ 23590, /* vkDestroyIndirectCommandsLayoutEXT */
-    /*  815 */ 23625, /* vkDestroyIndirectExecutionSetEXT */
-    /*  816 */ 23658, /* vkGetGeneratedCommandsMemoryRequirementsEXT */
-    /*  817 */ 23702, /* vkUpdateIndirectExecutionSetPipelineEXT */
-    /*  818 */ 23742, /* vkUpdateIndirectExecutionSetShaderEXT */
-    /*  819 */ 23780, /* vkGetDeviceFaultDebugInfoKHR */
-    /*  820 */ 23809, /* vkGetDeviceFaultReportsKHR */
-    /*  821 */ 23836, /* vkCreateSurfaceOHOS */
-    /*  822 */ 23856, /* vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV */
-    /*  823 */ 23923, /* vkGetMemoryMetalHandleEXT */
-    /*  824 */ 23949, /* vkGetMemoryMetalHandlePropertiesEXT */
-    /*  825 */ 23985, /* vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM */
-    /*  826 */ 24052, /* vkClearShaderInstrumentationMetricsARM */
-    /*  827 */ 24091, /* vkCmdBeginShaderInstrumentationARM */
-    /*  828 */ 24126, /* vkCmdEndShaderInstrumentationARM */
-    /*  829 */ 24159, /* vkCreateShaderInstrumentationARM */
-    /*  830 */ 24192, /* vkDestroyShaderInstrumentationARM */
-    /*  831 */ 24226, /* vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM */
-    /*  832 */ 24283, /* vkGetShaderInstrumentationValuesARM */
-    /*  833 */ 24319, /* vkCmdEndRendering2EXT */
-    /*  834 */ 24341, /* vkCmdBeginCustomResolveEXT */
-    /*  835 */ 24368, /* vkCmdEndRendering2KHR */
-    /*  836 */ 24390, /* vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM */
-    /*  837 */ 24456, /* vkCmdSetComputeOccupancyPriorityNV */
-    /*  838 */ 24491, /* vkGetPhysicalDeviceCooperativeMatrixProperties2EXT */
-    /*  839 */ 24542, /* vkCreateUbmSurfaceSEC */
-    /*  840 */ 24564, /* vkGetPhysicalDeviceUbmPresentationSupportSEC */
-    /*  841 */ 24609, /* vkGetCommandBufferInternalHandleNV */
-    /*  842 */ 24644, /* vkGetDeviceInternalHandleNV */
-    /*  843 */ 24672, /* vkGetPhysicalDeviceInternalHandleNV */
-    /*  844 */ 24708, /* vkGetQueueInternalHandleNV */
-    /*  845 */ 24735, /* vkCmdSetPrimitiveRestartIndexEXT */
-    /*  846 */ 24768, /* vkCmdConvertCooperativeVectorMatrixEXT */
-    /*  847 */ 24807, /* vkConvertCooperativeVectorMatrixEXT */
-    /*  848 */ 24843 /* vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
+    /*  696 */ 19699, /* vkGetApplicationDriverStateDataNV */
+    /*  697 */ 19733, /* vkRestoreApplicationDriverStateNV */
+    /*  698 */ 19767, /* vkGetMemoryNativeBufferOHOS */
+    /*  699 */ 19795, /* vkGetNativeBufferPropertiesOHOS */
+    /*  700 */ 19827, /* vkCmdSetAlphaToCoverageEnableEXT */
+    /*  701 */ 19860, /* vkCmdSetAlphaToOneEnableEXT */
+    /*  702 */ 19888, /* vkCmdSetColorBlendAdvancedEXT */
+    /*  703 */ 19918, /* vkCmdSetColorBlendEnableEXT */
+    /*  704 */ 19946, /* vkCmdSetColorBlendEquationEXT */
+    /*  705 */ 19976, /* vkCmdSetColorWriteMaskEXT */
+    /*  706 */ 20002, /* vkCmdSetConservativeRasterizationModeEXT */
+    /*  707 */ 20043, /* vkCmdSetCoverageModulationModeNV */
+    /*  708 */ 20076, /* vkCmdSetCoverageModulationTableEnableNV */
+    /*  709 */ 20116, /* vkCmdSetCoverageModulationTableNV */
+    /*  710 */ 20150, /* vkCmdSetCoverageReductionModeNV */
+    /*  711 */ 20182, /* vkCmdSetCoverageToColorEnableNV */
+    /*  712 */ 20214, /* vkCmdSetCoverageToColorLocationNV */
+    /*  713 */ 20248, /* vkCmdSetDepthClampEnableEXT */
+    /*  714 */ 20276, /* vkCmdSetDepthClipEnableEXT */
+    /*  715 */ 20303, /* vkCmdSetDepthClipNegativeOneToOneEXT */
+    /*  716 */ 20340, /* vkCmdSetExtraPrimitiveOverestimationSizeEXT */
+    /*  717 */ 20384, /* vkCmdSetLineRasterizationModeEXT */
+    /*  718 */ 20417, /* vkCmdSetLineStippleEnableEXT */
+    /*  719 */ 20446, /* vkCmdSetLogicOpEnableEXT */
+    /*  720 */ 20471, /* vkCmdSetPolygonModeEXT */
+    /*  721 */ 20494, /* vkCmdSetProvokingVertexModeEXT */
+    /*  722 */ 20525, /* vkCmdSetRasterizationSamplesEXT */
+    /*  723 */ 20557, /* vkCmdSetRasterizationStreamEXT */
+    /*  724 */ 20588, /* vkCmdSetRepresentativeFragmentTestEnableNV */
+    /*  725 */ 20631, /* vkCmdSetSampleLocationsEnableEXT */
+    /*  726 */ 20664, /* vkCmdSetSampleMaskEXT */
+    /*  727 */ 20686, /* vkCmdSetShadingRateImageEnableNV */
+    /*  728 */ 20719, /* vkCmdSetTessellationDomainOriginEXT */
+    /*  729 */ 20755, /* vkCmdSetViewportSwizzleNV */
+    /*  730 */ 20781, /* vkCmdSetViewportWScalingEnableNV */
+    /*  731 */ 20814, /* vkBindTensorMemoryARM */
+    /*  732 */ 20836, /* vkCmdCopyTensorARM */
+    /*  733 */ 20855, /* vkCreateTensorARM */
+    /*  734 */ 20873, /* vkCreateTensorViewARM */
+    /*  735 */ 20895, /* vkDestroyTensorARM */
+    /*  736 */ 20914, /* vkDestroyTensorViewARM */
+    /*  737 */ 20937, /* vkGetDeviceTensorMemoryRequirementsARM */
+    /*  738 */ 20976, /* vkGetPhysicalDeviceExternalTensorPropertiesARM */
+    /*  739 */ 21023, /* vkGetTensorMemoryRequirementsARM */
+    /*  740 */ 21056, /* vkGetTensorOpaqueCaptureDescriptorDataARM */
+    /*  741 */ 21098, /* vkGetTensorViewOpaqueCaptureDescriptorDataARM */
+    /*  742 */ 21144, /* vkGetShaderModuleCreateInfoIdentifierEXT */
+    /*  743 */ 21185, /* vkGetShaderModuleIdentifierEXT */
+    /*  744 */ 21216, /* vkBindOpticalFlowSessionImageNV */
+    /*  745 */ 21248, /* vkCmdOpticalFlowExecuteNV */
+    /*  746 */ 21274, /* vkCreateOpticalFlowSessionNV */
+    /*  747 */ 21303, /* vkDestroyOpticalFlowSessionNV */
+    /*  748 */ 21333, /* vkGetPhysicalDeviceOpticalFlowImageFormatsNV */
+    /*  749 */ 21378, /* vkCmdBindIndexBuffer2KHR */
+    /*  750 */ 21403, /* vkGetDeviceImageSubresourceLayoutKHR */
+    /*  751 */ 21440, /* vkGetImageSubresourceLayout2KHR */
+    /*  752 */ 21472, /* vkGetRenderingAreaGranularityKHR */
+    /*  753 */ 21505, /* vkAntiLagUpdateAMD */
+    /*  754 */ 21524, /* vkWaitForPresent2KHR */
+    /*  755 */ 21545, /* vkCmdBindShadersEXT */
+    /*  756 */ 21565, /* vkCreateShadersEXT */
+    /*  757 */ 21584, /* vkDestroyShaderEXT */
+    /*  758 */ 21603, /* vkGetShaderBinaryDataEXT */
+    /*  759 */ 21628, /* vkCmdSetDepthClampRangeEXT */
+    /*  760 */ 21655, /* vkCreatePipelineBinariesKHR */
+    /*  761 */ 21683, /* vkDestroyPipelineBinaryKHR */
+    /*  762 */ 21710, /* vkGetPipelineBinaryDataKHR */
+    /*  763 */ 21737, /* vkGetPipelineKeyKHR */
+    /*  764 */ 21757, /* vkReleaseCapturedPipelineDataKHR */
+    /*  765 */ 21790, /* vkGetDynamicRenderingTilePropertiesQCOM */
+    /*  766 */ 21830, /* vkGetFramebufferTilePropertiesQCOM */
+    /*  767 */ 21865, /* vkReleaseSwapchainImagesKHR */
+    /*  768 */ 21893, /* vkCmdConvertCooperativeVectorMatrixNV */
+    /*  769 */ 21931, /* vkConvertCooperativeVectorMatrixNV */
+    /*  770 */ 21966, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV */
+    /*  771 */ 22015, /* vkGetLatencyTimingsNV */
+    /*  772 */ 22037, /* vkLatencySleepNV */
+    /*  773 */ 22054, /* vkQueueNotifyOutOfBandNV */
+    /*  774 */ 22079, /* vkSetLatencyMarkerNV */
+    /*  775 */ 22100, /* vkSetLatencySleepModeNV */
+    /*  776 */ 22124, /* vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR */
+    /*  777 */ 22174, /* vkBindDataGraphPipelineSessionMemoryARM */
+    /*  778 */ 22214, /* vkCmdDispatchDataGraphARM */
+    /*  779 */ 22240, /* vkCreateDataGraphPipelineSessionARM */
+    /*  780 */ 22276, /* vkCreateDataGraphPipelinesARM */
+    /*  781 */ 22306, /* vkDestroyDataGraphPipelineSessionARM */
+    /*  782 */ 22343, /* vkGetDataGraphPipelineAvailablePropertiesARM */
+    /*  783 */ 22388, /* vkGetDataGraphPipelinePropertiesARM */
+    /*  784 */ 22424, /* vkGetDataGraphPipelineSessionBindPointRequirementsARM */
+    /*  785 */ 22478, /* vkGetDataGraphPipelineSessionMemoryRequirementsARM */
+    /*  786 */ 22529, /* vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM */
+    /*  787 */ 22598, /* vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM */
+    /*  788 */ 22651, /* vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM */
+    /*  789 */ 22719, /* vkCmdSetAttachmentFeedbackLoopEnableEXT */
+    /*  790 */ 22759, /* vkGetScreenBufferPropertiesQNX */
+    /*  791 */ 22790, /* vkCmdSetLineStippleKHR */
+    /*  792 */ 22813, /* vkGetCalibratedTimestampsKHR */
+    /*  793 */ 22842, /* vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
+    /*  794 */ 22889, /* vkCmdBindDescriptorBufferEmbeddedSamplers2EXT */
+    /*  795 */ 22935, /* vkCmdBindDescriptorSets2KHR */
+    /*  796 */ 22963, /* vkCmdPushConstants2KHR */
+    /*  797 */ 22986, /* vkCmdPushDescriptorSet2KHR */
+    /*  798 */ 23013, /* vkCmdPushDescriptorSetWithTemplate2KHR */
+    /*  799 */ 23052, /* vkCmdSetDescriptorBufferOffsets2EXT */
+    /*  800 */ 23088, /* vkCmdBindTileMemoryQCOM */
+    /*  801 */ 23112, /* vkCmdCopyMemoryIndirectKHR */
+    /*  802 */ 23139, /* vkCmdCopyMemoryToImageIndirectKHR */
+    /*  803 */ 23173, /* vkCmdDecompressMemoryEXT */
+    /*  804 */ 23198, /* vkCmdDecompressMemoryIndirectCountEXT */
+    /*  805 */ 23236, /* vkCreateExternalComputeQueueNV */
+    /*  806 */ 23267, /* vkDestroyExternalComputeQueueNV */
+    /*  807 */ 23299, /* vkGetExternalComputeQueueDataNV */
+    /*  808 */ 23331, /* vkCmdBuildClusterAccelerationStructureIndirectNV */
+    /*  809 */ 23380, /* vkGetClusterAccelerationStructureBuildSizesNV */
+    /*  810 */ 23426, /* vkCmdBuildPartitionedAccelerationStructuresNV */
+    /*  811 */ 23472, /* vkGetPartitionedAccelerationStructuresBuildSizesNV */
+    /*  812 */ 23523, /* vkCmdExecuteGeneratedCommandsEXT */
+    /*  813 */ 23556, /* vkCmdPreprocessGeneratedCommandsEXT */
+    /*  814 */ 23592, /* vkCreateIndirectCommandsLayoutEXT */
+    /*  815 */ 23626, /* vkCreateIndirectExecutionSetEXT */
+    /*  816 */ 23658, /* vkDestroyIndirectCommandsLayoutEXT */
+    /*  817 */ 23693, /* vkDestroyIndirectExecutionSetEXT */
+    /*  818 */ 23726, /* vkGetGeneratedCommandsMemoryRequirementsEXT */
+    /*  819 */ 23770, /* vkUpdateIndirectExecutionSetPipelineEXT */
+    /*  820 */ 23810, /* vkUpdateIndirectExecutionSetShaderEXT */
+    /*  821 */ 23848, /* vkGetDeviceFaultDebugInfoKHR */
+    /*  822 */ 23877, /* vkGetDeviceFaultReportsKHR */
+    /*  823 */ 23904, /* vkCreateSurfaceOHOS */
+    /*  824 */ 23924, /* vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV */
+    /*  825 */ 23991, /* vkGetMemoryMetalHandleEXT */
+    /*  826 */ 24017, /* vkGetMemoryMetalHandlePropertiesEXT */
+    /*  827 */ 24053, /* vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM */
+    /*  828 */ 24120, /* vkClearShaderInstrumentationMetricsARM */
+    /*  829 */ 24159, /* vkCmdBeginShaderInstrumentationARM */
+    /*  830 */ 24194, /* vkCmdEndShaderInstrumentationARM */
+    /*  831 */ 24227, /* vkCreateShaderInstrumentationARM */
+    /*  832 */ 24260, /* vkDestroyShaderInstrumentationARM */
+    /*  833 */ 24294, /* vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM */
+    /*  834 */ 24351, /* vkGetShaderInstrumentationValuesARM */
+    /*  835 */ 24387, /* vkCmdEndRendering2EXT */
+    /*  836 */ 24409, /* vkCmdBeginCustomResolveEXT */
+    /*  837 */ 24436, /* vkCmdEndRendering2KHR */
+    /*  838 */ 24458, /* vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM */
+    /*  839 */ 24524, /* vkCmdSetComputeOccupancyPriorityNV */
+    /*  840 */ 24559, /* vkGetPhysicalDeviceCooperativeMatrixProperties2EXT */
+    /*  841 */ 24610, /* vkCreateUbmSurfaceSEC */
+    /*  842 */ 24632, /* vkGetPhysicalDeviceUbmPresentationSupportSEC */
+    /*  843 */ 24677, /* vkGetCommandBufferInternalHandleNV */
+    /*  844 */ 24712, /* vkGetDeviceInternalHandleNV */
+    /*  845 */ 24740, /* vkGetPhysicalDeviceInternalHandleNV */
+    /*  846 */ 24776, /* vkGetQueueInternalHandleNV */
+    /*  847 */ 24803, /* vkCmdSetPrimitiveRestartIndexEXT */
+    /*  848 */ 24836, /* vkCmdConvertCooperativeVectorMatrixEXT */
+    /*  849 */ 24875, /* vkConvertCooperativeVectorMatrixEXT */
+    /*  850 */ 24911 /* vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
 };
 /* ---- Command scope table -------------------------------------------------
  * Indexed in lockstep with kFnNameOffsets_Vulkan[].
@@ -2704,159 +2708,161 @@ static const uint8_t kCommandScopes_Vulkan[] = {
     /*  693 */ GloamCommandScopeDevice  , /* vkCmdUpdatePipelineIndirectBufferNV */
     /*  694 */ GloamCommandScopeDevice  , /* vkGetPipelineIndirectDeviceAddressNV */
     /*  695 */ GloamCommandScopeDevice  , /* vkGetPipelineIndirectMemoryRequirementsNV */
-    /*  696 */ GloamCommandScopeDevice  , /* vkGetMemoryNativeBufferOHOS */
-    /*  697 */ GloamCommandScopeDevice  , /* vkGetNativeBufferPropertiesOHOS */
-    /*  698 */ GloamCommandScopeDevice  , /* vkCmdSetAlphaToCoverageEnableEXT */
-    /*  699 */ GloamCommandScopeDevice  , /* vkCmdSetAlphaToOneEnableEXT */
-    /*  700 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendAdvancedEXT */
-    /*  701 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendEnableEXT */
-    /*  702 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendEquationEXT */
-    /*  703 */ GloamCommandScopeDevice  , /* vkCmdSetColorWriteMaskEXT */
-    /*  704 */ GloamCommandScopeDevice  , /* vkCmdSetConservativeRasterizationModeEXT */
-    /*  705 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationModeNV */
-    /*  706 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationTableEnableNV */
-    /*  707 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationTableNV */
-    /*  708 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageReductionModeNV */
-    /*  709 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageToColorEnableNV */
-    /*  710 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageToColorLocationNV */
-    /*  711 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClampEnableEXT */
-    /*  712 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClipEnableEXT */
-    /*  713 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClipNegativeOneToOneEXT */
-    /*  714 */ GloamCommandScopeDevice  , /* vkCmdSetExtraPrimitiveOverestimationSizeEXT */
-    /*  715 */ GloamCommandScopeDevice  , /* vkCmdSetLineRasterizationModeEXT */
-    /*  716 */ GloamCommandScopeDevice  , /* vkCmdSetLineStippleEnableEXT */
-    /*  717 */ GloamCommandScopeDevice  , /* vkCmdSetLogicOpEnableEXT */
-    /*  718 */ GloamCommandScopeDevice  , /* vkCmdSetPolygonModeEXT */
-    /*  719 */ GloamCommandScopeDevice  , /* vkCmdSetProvokingVertexModeEXT */
-    /*  720 */ GloamCommandScopeDevice  , /* vkCmdSetRasterizationSamplesEXT */
-    /*  721 */ GloamCommandScopeDevice  , /* vkCmdSetRasterizationStreamEXT */
-    /*  722 */ GloamCommandScopeDevice  , /* vkCmdSetRepresentativeFragmentTestEnableNV */
-    /*  723 */ GloamCommandScopeDevice  , /* vkCmdSetSampleLocationsEnableEXT */
-    /*  724 */ GloamCommandScopeDevice  , /* vkCmdSetSampleMaskEXT */
-    /*  725 */ GloamCommandScopeDevice  , /* vkCmdSetShadingRateImageEnableNV */
-    /*  726 */ GloamCommandScopeDevice  , /* vkCmdSetTessellationDomainOriginEXT */
-    /*  727 */ GloamCommandScopeDevice  , /* vkCmdSetViewportSwizzleNV */
-    /*  728 */ GloamCommandScopeDevice  , /* vkCmdSetViewportWScalingEnableNV */
-    /*  729 */ GloamCommandScopeDevice  , /* vkBindTensorMemoryARM */
-    /*  730 */ GloamCommandScopeDevice  , /* vkCmdCopyTensorARM */
-    /*  731 */ GloamCommandScopeDevice  , /* vkCreateTensorARM */
-    /*  732 */ GloamCommandScopeDevice  , /* vkCreateTensorViewARM */
-    /*  733 */ GloamCommandScopeDevice  , /* vkDestroyTensorARM */
-    /*  734 */ GloamCommandScopeDevice  , /* vkDestroyTensorViewARM */
-    /*  735 */ GloamCommandScopeDevice  , /* vkGetDeviceTensorMemoryRequirementsARM */
-    /*  736 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceExternalTensorPropertiesARM */
-    /*  737 */ GloamCommandScopeDevice  , /* vkGetTensorMemoryRequirementsARM */
-    /*  738 */ GloamCommandScopeDevice  , /* vkGetTensorOpaqueCaptureDescriptorDataARM */
-    /*  739 */ GloamCommandScopeDevice  , /* vkGetTensorViewOpaqueCaptureDescriptorDataARM */
-    /*  740 */ GloamCommandScopeDevice  , /* vkGetShaderModuleCreateInfoIdentifierEXT */
-    /*  741 */ GloamCommandScopeDevice  , /* vkGetShaderModuleIdentifierEXT */
-    /*  742 */ GloamCommandScopeDevice  , /* vkBindOpticalFlowSessionImageNV */
-    /*  743 */ GloamCommandScopeDevice  , /* vkCmdOpticalFlowExecuteNV */
-    /*  744 */ GloamCommandScopeDevice  , /* vkCreateOpticalFlowSessionNV */
-    /*  745 */ GloamCommandScopeDevice  , /* vkDestroyOpticalFlowSessionNV */
-    /*  746 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceOpticalFlowImageFormatsNV */
-    /*  747 */ GloamCommandScopeDevice  , /* vkCmdBindIndexBuffer2KHR */
-    /*  748 */ GloamCommandScopeDevice  , /* vkGetDeviceImageSubresourceLayoutKHR */
-    /*  749 */ GloamCommandScopeDevice  , /* vkGetImageSubresourceLayout2KHR */
-    /*  750 */ GloamCommandScopeDevice  , /* vkGetRenderingAreaGranularityKHR */
-    /*  751 */ GloamCommandScopeDevice  , /* vkAntiLagUpdateAMD */
-    /*  752 */ GloamCommandScopeDevice  , /* vkWaitForPresent2KHR */
-    /*  753 */ GloamCommandScopeDevice  , /* vkCmdBindShadersEXT */
-    /*  754 */ GloamCommandScopeDevice  , /* vkCreateShadersEXT */
-    /*  755 */ GloamCommandScopeDevice  , /* vkDestroyShaderEXT */
-    /*  756 */ GloamCommandScopeDevice  , /* vkGetShaderBinaryDataEXT */
-    /*  757 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClampRangeEXT */
-    /*  758 */ GloamCommandScopeDevice  , /* vkCreatePipelineBinariesKHR */
-    /*  759 */ GloamCommandScopeDevice  , /* vkDestroyPipelineBinaryKHR */
-    /*  760 */ GloamCommandScopeDevice  , /* vkGetPipelineBinaryDataKHR */
-    /*  761 */ GloamCommandScopeDevice  , /* vkGetPipelineKeyKHR */
-    /*  762 */ GloamCommandScopeDevice  , /* vkReleaseCapturedPipelineDataKHR */
-    /*  763 */ GloamCommandScopeDevice  , /* vkGetDynamicRenderingTilePropertiesQCOM */
-    /*  764 */ GloamCommandScopeDevice  , /* vkGetFramebufferTilePropertiesQCOM */
-    /*  765 */ GloamCommandScopeDevice  , /* vkReleaseSwapchainImagesKHR */
-    /*  766 */ GloamCommandScopeDevice  , /* vkCmdConvertCooperativeVectorMatrixNV */
-    /*  767 */ GloamCommandScopeDevice  , /* vkConvertCooperativeVectorMatrixNV */
-    /*  768 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV */
-    /*  769 */ GloamCommandScopeDevice  , /* vkGetLatencyTimingsNV */
-    /*  770 */ GloamCommandScopeDevice  , /* vkLatencySleepNV */
-    /*  771 */ GloamCommandScopeDevice  , /* vkQueueNotifyOutOfBandNV */
-    /*  772 */ GloamCommandScopeDevice  , /* vkSetLatencyMarkerNV */
-    /*  773 */ GloamCommandScopeDevice  , /* vkSetLatencySleepModeNV */
-    /*  774 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR */
-    /*  775 */ GloamCommandScopeDevice  , /* vkBindDataGraphPipelineSessionMemoryARM */
-    /*  776 */ GloamCommandScopeDevice  , /* vkCmdDispatchDataGraphARM */
-    /*  777 */ GloamCommandScopeDevice  , /* vkCreateDataGraphPipelineSessionARM */
-    /*  778 */ GloamCommandScopeDevice  , /* vkCreateDataGraphPipelinesARM */
-    /*  779 */ GloamCommandScopeDevice  , /* vkDestroyDataGraphPipelineSessionARM */
-    /*  780 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineAvailablePropertiesARM */
-    /*  781 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelinePropertiesARM */
-    /*  782 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineSessionBindPointRequirementsARM */
-    /*  783 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineSessionMemoryRequirementsARM */
-    /*  784 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM */
-    /*  785 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM */
-    /*  786 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM */
-    /*  787 */ GloamCommandScopeDevice  , /* vkCmdSetAttachmentFeedbackLoopEnableEXT */
-    /*  788 */ GloamCommandScopeDevice  , /* vkGetScreenBufferPropertiesQNX */
-    /*  789 */ GloamCommandScopeDevice  , /* vkCmdSetLineStippleKHR */
-    /*  790 */ GloamCommandScopeDevice  , /* vkGetCalibratedTimestampsKHR */
-    /*  791 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
-    /*  792 */ GloamCommandScopeDevice  , /* vkCmdBindDescriptorBufferEmbeddedSamplers2EXT */
-    /*  793 */ GloamCommandScopeDevice  , /* vkCmdBindDescriptorSets2KHR */
-    /*  794 */ GloamCommandScopeDevice  , /* vkCmdPushConstants2KHR */
-    /*  795 */ GloamCommandScopeDevice  , /* vkCmdPushDescriptorSet2KHR */
-    /*  796 */ GloamCommandScopeDevice  , /* vkCmdPushDescriptorSetWithTemplate2KHR */
-    /*  797 */ GloamCommandScopeDevice  , /* vkCmdSetDescriptorBufferOffsets2EXT */
-    /*  798 */ GloamCommandScopeDevice  , /* vkCmdBindTileMemoryQCOM */
-    /*  799 */ GloamCommandScopeDevice  , /* vkCmdCopyMemoryIndirectKHR */
-    /*  800 */ GloamCommandScopeDevice  , /* vkCmdCopyMemoryToImageIndirectKHR */
-    /*  801 */ GloamCommandScopeDevice  , /* vkCmdDecompressMemoryEXT */
-    /*  802 */ GloamCommandScopeDevice  , /* vkCmdDecompressMemoryIndirectCountEXT */
-    /*  803 */ GloamCommandScopeDevice  , /* vkCreateExternalComputeQueueNV */
-    /*  804 */ GloamCommandScopeDevice  , /* vkDestroyExternalComputeQueueNV */
-    /*  805 */ GloamCommandScopeGlobal  , /* vkGetExternalComputeQueueDataNV */
-    /*  806 */ GloamCommandScopeDevice  , /* vkCmdBuildClusterAccelerationStructureIndirectNV */
-    /*  807 */ GloamCommandScopeDevice  , /* vkGetClusterAccelerationStructureBuildSizesNV */
-    /*  808 */ GloamCommandScopeDevice  , /* vkCmdBuildPartitionedAccelerationStructuresNV */
-    /*  809 */ GloamCommandScopeDevice  , /* vkGetPartitionedAccelerationStructuresBuildSizesNV */
-    /*  810 */ GloamCommandScopeDevice  , /* vkCmdExecuteGeneratedCommandsEXT */
-    /*  811 */ GloamCommandScopeDevice  , /* vkCmdPreprocessGeneratedCommandsEXT */
-    /*  812 */ GloamCommandScopeDevice  , /* vkCreateIndirectCommandsLayoutEXT */
-    /*  813 */ GloamCommandScopeDevice  , /* vkCreateIndirectExecutionSetEXT */
-    /*  814 */ GloamCommandScopeDevice  , /* vkDestroyIndirectCommandsLayoutEXT */
-    /*  815 */ GloamCommandScopeDevice  , /* vkDestroyIndirectExecutionSetEXT */
-    /*  816 */ GloamCommandScopeDevice  , /* vkGetGeneratedCommandsMemoryRequirementsEXT */
-    /*  817 */ GloamCommandScopeDevice  , /* vkUpdateIndirectExecutionSetPipelineEXT */
-    /*  818 */ GloamCommandScopeDevice  , /* vkUpdateIndirectExecutionSetShaderEXT */
-    /*  819 */ GloamCommandScopeDevice  , /* vkGetDeviceFaultDebugInfoKHR */
-    /*  820 */ GloamCommandScopeDevice  , /* vkGetDeviceFaultReportsKHR */
-    /*  821 */ GloamCommandScopeInstance, /* vkCreateSurfaceOHOS */
-    /*  822 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV */
-    /*  823 */ GloamCommandScopeDevice  , /* vkGetMemoryMetalHandleEXT */
-    /*  824 */ GloamCommandScopeDevice  , /* vkGetMemoryMetalHandlePropertiesEXT */
-    /*  825 */ GloamCommandScopeInstance, /* vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM */
-    /*  826 */ GloamCommandScopeDevice  , /* vkClearShaderInstrumentationMetricsARM */
-    /*  827 */ GloamCommandScopeDevice  , /* vkCmdBeginShaderInstrumentationARM */
-    /*  828 */ GloamCommandScopeDevice  , /* vkCmdEndShaderInstrumentationARM */
-    /*  829 */ GloamCommandScopeDevice  , /* vkCreateShaderInstrumentationARM */
-    /*  830 */ GloamCommandScopeDevice  , /* vkDestroyShaderInstrumentationARM */
-    /*  831 */ GloamCommandScopeInstance, /* vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM */
-    /*  832 */ GloamCommandScopeDevice  , /* vkGetShaderInstrumentationValuesARM */
-    /*  833 */ GloamCommandScopeDevice  , /* vkCmdEndRendering2EXT */
-    /*  834 */ GloamCommandScopeDevice  , /* vkCmdBeginCustomResolveEXT */
-    /*  835 */ GloamCommandScopeDevice  , /* vkCmdEndRendering2KHR */
-    /*  836 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM */
-    /*  837 */ GloamCommandScopeDevice  , /* vkCmdSetComputeOccupancyPriorityNV */
-    /*  838 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixProperties2EXT */
-    /*  839 */ GloamCommandScopeInstance, /* vkCreateUbmSurfaceSEC */
-    /*  840 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceUbmPresentationSupportSEC */
-    /*  841 */ GloamCommandScopeDevice  , /* vkGetCommandBufferInternalHandleNV */
-    /*  842 */ GloamCommandScopeDevice  , /* vkGetDeviceInternalHandleNV */
-    /*  843 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceInternalHandleNV */
-    /*  844 */ GloamCommandScopeDevice  , /* vkGetQueueInternalHandleNV */
-    /*  845 */ GloamCommandScopeDevice  , /* vkCmdSetPrimitiveRestartIndexEXT */
-    /*  846 */ GloamCommandScopeDevice  , /* vkCmdConvertCooperativeVectorMatrixEXT */
-    /*  847 */ GloamCommandScopeDevice  , /* vkConvertCooperativeVectorMatrixEXT */
-    /*  848 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
+    /*  696 */ GloamCommandScopeInstance, /* vkGetApplicationDriverStateDataNV */
+    /*  697 */ GloamCommandScopeInstance, /* vkRestoreApplicationDriverStateNV */
+    /*  698 */ GloamCommandScopeDevice  , /* vkGetMemoryNativeBufferOHOS */
+    /*  699 */ GloamCommandScopeDevice  , /* vkGetNativeBufferPropertiesOHOS */
+    /*  700 */ GloamCommandScopeDevice  , /* vkCmdSetAlphaToCoverageEnableEXT */
+    /*  701 */ GloamCommandScopeDevice  , /* vkCmdSetAlphaToOneEnableEXT */
+    /*  702 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendAdvancedEXT */
+    /*  703 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendEnableEXT */
+    /*  704 */ GloamCommandScopeDevice  , /* vkCmdSetColorBlendEquationEXT */
+    /*  705 */ GloamCommandScopeDevice  , /* vkCmdSetColorWriteMaskEXT */
+    /*  706 */ GloamCommandScopeDevice  , /* vkCmdSetConservativeRasterizationModeEXT */
+    /*  707 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationModeNV */
+    /*  708 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationTableEnableNV */
+    /*  709 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageModulationTableNV */
+    /*  710 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageReductionModeNV */
+    /*  711 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageToColorEnableNV */
+    /*  712 */ GloamCommandScopeDevice  , /* vkCmdSetCoverageToColorLocationNV */
+    /*  713 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClampEnableEXT */
+    /*  714 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClipEnableEXT */
+    /*  715 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClipNegativeOneToOneEXT */
+    /*  716 */ GloamCommandScopeDevice  , /* vkCmdSetExtraPrimitiveOverestimationSizeEXT */
+    /*  717 */ GloamCommandScopeDevice  , /* vkCmdSetLineRasterizationModeEXT */
+    /*  718 */ GloamCommandScopeDevice  , /* vkCmdSetLineStippleEnableEXT */
+    /*  719 */ GloamCommandScopeDevice  , /* vkCmdSetLogicOpEnableEXT */
+    /*  720 */ GloamCommandScopeDevice  , /* vkCmdSetPolygonModeEXT */
+    /*  721 */ GloamCommandScopeDevice  , /* vkCmdSetProvokingVertexModeEXT */
+    /*  722 */ GloamCommandScopeDevice  , /* vkCmdSetRasterizationSamplesEXT */
+    /*  723 */ GloamCommandScopeDevice  , /* vkCmdSetRasterizationStreamEXT */
+    /*  724 */ GloamCommandScopeDevice  , /* vkCmdSetRepresentativeFragmentTestEnableNV */
+    /*  725 */ GloamCommandScopeDevice  , /* vkCmdSetSampleLocationsEnableEXT */
+    /*  726 */ GloamCommandScopeDevice  , /* vkCmdSetSampleMaskEXT */
+    /*  727 */ GloamCommandScopeDevice  , /* vkCmdSetShadingRateImageEnableNV */
+    /*  728 */ GloamCommandScopeDevice  , /* vkCmdSetTessellationDomainOriginEXT */
+    /*  729 */ GloamCommandScopeDevice  , /* vkCmdSetViewportSwizzleNV */
+    /*  730 */ GloamCommandScopeDevice  , /* vkCmdSetViewportWScalingEnableNV */
+    /*  731 */ GloamCommandScopeDevice  , /* vkBindTensorMemoryARM */
+    /*  732 */ GloamCommandScopeDevice  , /* vkCmdCopyTensorARM */
+    /*  733 */ GloamCommandScopeDevice  , /* vkCreateTensorARM */
+    /*  734 */ GloamCommandScopeDevice  , /* vkCreateTensorViewARM */
+    /*  735 */ GloamCommandScopeDevice  , /* vkDestroyTensorARM */
+    /*  736 */ GloamCommandScopeDevice  , /* vkDestroyTensorViewARM */
+    /*  737 */ GloamCommandScopeDevice  , /* vkGetDeviceTensorMemoryRequirementsARM */
+    /*  738 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceExternalTensorPropertiesARM */
+    /*  739 */ GloamCommandScopeDevice  , /* vkGetTensorMemoryRequirementsARM */
+    /*  740 */ GloamCommandScopeDevice  , /* vkGetTensorOpaqueCaptureDescriptorDataARM */
+    /*  741 */ GloamCommandScopeDevice  , /* vkGetTensorViewOpaqueCaptureDescriptorDataARM */
+    /*  742 */ GloamCommandScopeDevice  , /* vkGetShaderModuleCreateInfoIdentifierEXT */
+    /*  743 */ GloamCommandScopeDevice  , /* vkGetShaderModuleIdentifierEXT */
+    /*  744 */ GloamCommandScopeDevice  , /* vkBindOpticalFlowSessionImageNV */
+    /*  745 */ GloamCommandScopeDevice  , /* vkCmdOpticalFlowExecuteNV */
+    /*  746 */ GloamCommandScopeDevice  , /* vkCreateOpticalFlowSessionNV */
+    /*  747 */ GloamCommandScopeDevice  , /* vkDestroyOpticalFlowSessionNV */
+    /*  748 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceOpticalFlowImageFormatsNV */
+    /*  749 */ GloamCommandScopeDevice  , /* vkCmdBindIndexBuffer2KHR */
+    /*  750 */ GloamCommandScopeDevice  , /* vkGetDeviceImageSubresourceLayoutKHR */
+    /*  751 */ GloamCommandScopeDevice  , /* vkGetImageSubresourceLayout2KHR */
+    /*  752 */ GloamCommandScopeDevice  , /* vkGetRenderingAreaGranularityKHR */
+    /*  753 */ GloamCommandScopeDevice  , /* vkAntiLagUpdateAMD */
+    /*  754 */ GloamCommandScopeDevice  , /* vkWaitForPresent2KHR */
+    /*  755 */ GloamCommandScopeDevice  , /* vkCmdBindShadersEXT */
+    /*  756 */ GloamCommandScopeDevice  , /* vkCreateShadersEXT */
+    /*  757 */ GloamCommandScopeDevice  , /* vkDestroyShaderEXT */
+    /*  758 */ GloamCommandScopeDevice  , /* vkGetShaderBinaryDataEXT */
+    /*  759 */ GloamCommandScopeDevice  , /* vkCmdSetDepthClampRangeEXT */
+    /*  760 */ GloamCommandScopeDevice  , /* vkCreatePipelineBinariesKHR */
+    /*  761 */ GloamCommandScopeDevice  , /* vkDestroyPipelineBinaryKHR */
+    /*  762 */ GloamCommandScopeDevice  , /* vkGetPipelineBinaryDataKHR */
+    /*  763 */ GloamCommandScopeDevice  , /* vkGetPipelineKeyKHR */
+    /*  764 */ GloamCommandScopeDevice  , /* vkReleaseCapturedPipelineDataKHR */
+    /*  765 */ GloamCommandScopeDevice  , /* vkGetDynamicRenderingTilePropertiesQCOM */
+    /*  766 */ GloamCommandScopeDevice  , /* vkGetFramebufferTilePropertiesQCOM */
+    /*  767 */ GloamCommandScopeDevice  , /* vkReleaseSwapchainImagesKHR */
+    /*  768 */ GloamCommandScopeDevice  , /* vkCmdConvertCooperativeVectorMatrixNV */
+    /*  769 */ GloamCommandScopeDevice  , /* vkConvertCooperativeVectorMatrixNV */
+    /*  770 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV */
+    /*  771 */ GloamCommandScopeDevice  , /* vkGetLatencyTimingsNV */
+    /*  772 */ GloamCommandScopeDevice  , /* vkLatencySleepNV */
+    /*  773 */ GloamCommandScopeDevice  , /* vkQueueNotifyOutOfBandNV */
+    /*  774 */ GloamCommandScopeDevice  , /* vkSetLatencyMarkerNV */
+    /*  775 */ GloamCommandScopeDevice  , /* vkSetLatencySleepModeNV */
+    /*  776 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR */
+    /*  777 */ GloamCommandScopeDevice  , /* vkBindDataGraphPipelineSessionMemoryARM */
+    /*  778 */ GloamCommandScopeDevice  , /* vkCmdDispatchDataGraphARM */
+    /*  779 */ GloamCommandScopeDevice  , /* vkCreateDataGraphPipelineSessionARM */
+    /*  780 */ GloamCommandScopeDevice  , /* vkCreateDataGraphPipelinesARM */
+    /*  781 */ GloamCommandScopeDevice  , /* vkDestroyDataGraphPipelineSessionARM */
+    /*  782 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineAvailablePropertiesARM */
+    /*  783 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelinePropertiesARM */
+    /*  784 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineSessionBindPointRequirementsARM */
+    /*  785 */ GloamCommandScopeDevice  , /* vkGetDataGraphPipelineSessionMemoryRequirementsARM */
+    /*  786 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM */
+    /*  787 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM */
+    /*  788 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM */
+    /*  789 */ GloamCommandScopeDevice  , /* vkCmdSetAttachmentFeedbackLoopEnableEXT */
+    /*  790 */ GloamCommandScopeDevice  , /* vkGetScreenBufferPropertiesQNX */
+    /*  791 */ GloamCommandScopeDevice  , /* vkCmdSetLineStippleKHR */
+    /*  792 */ GloamCommandScopeDevice  , /* vkGetCalibratedTimestampsKHR */
+    /*  793 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
+    /*  794 */ GloamCommandScopeDevice  , /* vkCmdBindDescriptorBufferEmbeddedSamplers2EXT */
+    /*  795 */ GloamCommandScopeDevice  , /* vkCmdBindDescriptorSets2KHR */
+    /*  796 */ GloamCommandScopeDevice  , /* vkCmdPushConstants2KHR */
+    /*  797 */ GloamCommandScopeDevice  , /* vkCmdPushDescriptorSet2KHR */
+    /*  798 */ GloamCommandScopeDevice  , /* vkCmdPushDescriptorSetWithTemplate2KHR */
+    /*  799 */ GloamCommandScopeDevice  , /* vkCmdSetDescriptorBufferOffsets2EXT */
+    /*  800 */ GloamCommandScopeDevice  , /* vkCmdBindTileMemoryQCOM */
+    /*  801 */ GloamCommandScopeDevice  , /* vkCmdCopyMemoryIndirectKHR */
+    /*  802 */ GloamCommandScopeDevice  , /* vkCmdCopyMemoryToImageIndirectKHR */
+    /*  803 */ GloamCommandScopeDevice  , /* vkCmdDecompressMemoryEXT */
+    /*  804 */ GloamCommandScopeDevice  , /* vkCmdDecompressMemoryIndirectCountEXT */
+    /*  805 */ GloamCommandScopeDevice  , /* vkCreateExternalComputeQueueNV */
+    /*  806 */ GloamCommandScopeDevice  , /* vkDestroyExternalComputeQueueNV */
+    /*  807 */ GloamCommandScopeGlobal  , /* vkGetExternalComputeQueueDataNV */
+    /*  808 */ GloamCommandScopeDevice  , /* vkCmdBuildClusterAccelerationStructureIndirectNV */
+    /*  809 */ GloamCommandScopeDevice  , /* vkGetClusterAccelerationStructureBuildSizesNV */
+    /*  810 */ GloamCommandScopeDevice  , /* vkCmdBuildPartitionedAccelerationStructuresNV */
+    /*  811 */ GloamCommandScopeDevice  , /* vkGetPartitionedAccelerationStructuresBuildSizesNV */
+    /*  812 */ GloamCommandScopeDevice  , /* vkCmdExecuteGeneratedCommandsEXT */
+    /*  813 */ GloamCommandScopeDevice  , /* vkCmdPreprocessGeneratedCommandsEXT */
+    /*  814 */ GloamCommandScopeDevice  , /* vkCreateIndirectCommandsLayoutEXT */
+    /*  815 */ GloamCommandScopeDevice  , /* vkCreateIndirectExecutionSetEXT */
+    /*  816 */ GloamCommandScopeDevice  , /* vkDestroyIndirectCommandsLayoutEXT */
+    /*  817 */ GloamCommandScopeDevice  , /* vkDestroyIndirectExecutionSetEXT */
+    /*  818 */ GloamCommandScopeDevice  , /* vkGetGeneratedCommandsMemoryRequirementsEXT */
+    /*  819 */ GloamCommandScopeDevice  , /* vkUpdateIndirectExecutionSetPipelineEXT */
+    /*  820 */ GloamCommandScopeDevice  , /* vkUpdateIndirectExecutionSetShaderEXT */
+    /*  821 */ GloamCommandScopeDevice  , /* vkGetDeviceFaultDebugInfoKHR */
+    /*  822 */ GloamCommandScopeDevice  , /* vkGetDeviceFaultReportsKHR */
+    /*  823 */ GloamCommandScopeInstance, /* vkCreateSurfaceOHOS */
+    /*  824 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV */
+    /*  825 */ GloamCommandScopeDevice  , /* vkGetMemoryMetalHandleEXT */
+    /*  826 */ GloamCommandScopeDevice  , /* vkGetMemoryMetalHandlePropertiesEXT */
+    /*  827 */ GloamCommandScopeInstance, /* vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM */
+    /*  828 */ GloamCommandScopeDevice  , /* vkClearShaderInstrumentationMetricsARM */
+    /*  829 */ GloamCommandScopeDevice  , /* vkCmdBeginShaderInstrumentationARM */
+    /*  830 */ GloamCommandScopeDevice  , /* vkCmdEndShaderInstrumentationARM */
+    /*  831 */ GloamCommandScopeDevice  , /* vkCreateShaderInstrumentationARM */
+    /*  832 */ GloamCommandScopeDevice  , /* vkDestroyShaderInstrumentationARM */
+    /*  833 */ GloamCommandScopeInstance, /* vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM */
+    /*  834 */ GloamCommandScopeDevice  , /* vkGetShaderInstrumentationValuesARM */
+    /*  835 */ GloamCommandScopeDevice  , /* vkCmdEndRendering2EXT */
+    /*  836 */ GloamCommandScopeDevice  , /* vkCmdBeginCustomResolveEXT */
+    /*  837 */ GloamCommandScopeDevice  , /* vkCmdEndRendering2KHR */
+    /*  838 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM */
+    /*  839 */ GloamCommandScopeDevice  , /* vkCmdSetComputeOccupancyPriorityNV */
+    /*  840 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeMatrixProperties2EXT */
+    /*  841 */ GloamCommandScopeInstance, /* vkCreateUbmSurfaceSEC */
+    /*  842 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceUbmPresentationSupportSEC */
+    /*  843 */ GloamCommandScopeDevice  , /* vkGetCommandBufferInternalHandleNV */
+    /*  844 */ GloamCommandScopeDevice  , /* vkGetDeviceInternalHandleNV */
+    /*  845 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceInternalHandleNV */
+    /*  846 */ GloamCommandScopeDevice  , /* vkGetQueueInternalHandleNV */
+    /*  847 */ GloamCommandScopeDevice  , /* vkCmdSetPrimitiveRestartIndexEXT */
+    /*  848 */ GloamCommandScopeDevice  , /* vkCmdConvertCooperativeVectorMatrixEXT */
+    /*  849 */ GloamCommandScopeDevice  , /* vkConvertCooperativeVectorMatrixEXT */
+    /*  850 */ GloamCommandScopeInstance, /* vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
 };
 
 /* ---- Extension hash table ------------------------------------------------
@@ -3247,108 +3253,111 @@ static const uint64_t kExtHashes_Vulkan[] = {
     /*  381 */ 0x20b59934a97efd1cULL, /* VK_NVX_image_view_handle */
     /*  382 */ 0x112ee8733e2b22b3ULL, /* VK_NVX_multiview_per_view_attributes */
     /*  383 */ 0x71fe862eee072b1eULL, /* VK_NV_acquire_winrt_display */
-    /*  384 */ 0x9217a69de789d3feULL, /* VK_NV_clip_space_w_scaling */
-    /*  385 */ 0x5d2cfdaf5ecc308bULL, /* VK_NV_cluster_acceleration_structure */
-    /*  386 */ 0xad1ba91484f69ca3ULL, /* VK_NV_command_buffer_inheritance */
-    /*  387 */ 0x9e21a0bcf274063aULL, /* VK_NV_compute_occupancy_priority */
-    /*  388 */ 0x21d19e30b520bdd6ULL, /* VK_NV_compute_shader_derivatives */
-    /*  389 */ 0x069e842b3b51cefbULL, /* VK_NV_cooperative_matrix */
-    /*  390 */ 0xfecfd80519026209ULL, /* VK_NV_cooperative_matrix2 */
-    /*  391 */ 0x446337509f542c99ULL, /* VK_NV_cooperative_matrix_decode_vector */
-    /*  392 */ 0x9b6d5b7725490586ULL, /* VK_NV_cooperative_vector */
-    /*  393 */ 0xce889f8d6b40e84fULL, /* VK_NV_copy_memory_indirect */
-    /*  394 */ 0xed85b1ac0329a8cdULL, /* VK_NV_corner_sampled_image */
-    /*  395 */ 0x81b617790445f852ULL, /* VK_NV_coverage_reduction_mode */
-    /*  396 */ 0x3644690c3bd14289ULL, /* VK_NV_cuda_kernel_launch */
-    /*  397 */ 0xbb81f8243fcc7db5ULL, /* VK_NV_dedicated_allocation */
-    /*  398 */ 0x00ce18bba106c2adULL, /* VK_NV_dedicated_allocation_image_aliasing */
-    /*  399 */ 0x23bcacd889bea60cULL, /* VK_NV_descriptor_pool_overallocation */
-    /*  400 */ 0xf03dfd81ad17796fULL, /* VK_NV_device_diagnostic_checkpoints */
-    /*  401 */ 0xc8050fbd31afc5b5ULL, /* VK_NV_device_diagnostics_config */
-    /*  402 */ 0xee7bfcd5523cff09ULL, /* VK_NV_device_generated_commands */
-    /*  403 */ 0x2ff0ded4f3f040e9ULL, /* VK_NV_device_generated_commands_compute */
-    /*  404 */ 0xc07b5e2a89ddc607ULL, /* VK_NV_displacement_micromap */
-    /*  405 */ 0x5138c2f68bcb3608ULL, /* VK_NV_display_stereo */
-    /*  406 */ 0xb2344e462fd9ef1bULL, /* VK_NV_extended_sparse_address_space */
-    /*  407 */ 0xd15b433c649fb093ULL, /* VK_NV_external_compute_queue */
-    /*  408 */ 0xab0f59a00375b1ecULL, /* VK_NV_external_memory */
-    /*  409 */ 0x518148eb9166b4b9ULL, /* VK_NV_external_memory_capabilities */
-    /*  410 */ 0x3c96386b301a3cdcULL, /* VK_NV_external_memory_rdma */
-    /*  411 */ 0xcf69c3e7cbd068e4ULL, /* VK_NV_external_memory_win32 */
-    /*  412 */ 0xdf9a65a432a12606ULL, /* VK_NV_fill_rectangle */
-    /*  413 */ 0x9a6fda1e2f4f9096ULL, /* VK_NV_fragment_coverage_to_color */
-    /*  414 */ 0xc294d55a56858fb6ULL, /* VK_NV_fragment_shader_barycentric */
-    /*  415 */ 0x2ece12f465807058ULL, /* VK_NV_fragment_shading_rate_enums */
-    /*  416 */ 0x4caba51b111c61b9ULL, /* VK_NV_framebuffer_mixed_samples */
-    /*  417 */ 0xe0c4918343f3874cULL, /* VK_NV_geometry_shader_passthrough */
-    /*  418 */ 0xd659873b3f6bc024ULL, /* VK_NV_glsl_shader */
-    /*  419 */ 0xe39346d87fc9aa45ULL, /* VK_NV_inherited_viewport_scissor */
-    /*  420 */ 0x6ad8771b4920f57dULL, /* VK_NV_internal_handle */
-    /*  421 */ 0x52fcc4c2d713dad4ULL, /* VK_NV_linear_color_attachment */
-    /*  422 */ 0xb58daf9c015becf7ULL, /* VK_NV_low_latency */
-    /*  423 */ 0xa9eb852dfd7a1eceULL, /* VK_NV_low_latency2 */
-    /*  424 */ 0x6c878fdbf1e4a7fbULL, /* VK_NV_memory_decompression */
-    /*  425 */ 0x7401a89f84bc926bULL, /* VK_NV_mesh_shader */
-    /*  426 */ 0x929112526891454eULL, /* VK_NV_optical_flow */
-    /*  427 */ 0x6e9d1f60324c4761ULL, /* VK_NV_partitioned_acceleration_structure */
-    /*  428 */ 0x5e0416a20f89c9f4ULL, /* VK_NV_per_stage_descriptor_set */
-    /*  429 */ 0x48102b2d563a8028ULL, /* VK_NV_present_barrier */
-    /*  430 */ 0xe16f6927a8473cabULL, /* VK_NV_present_metering */
-    /*  431 */ 0xbcc230d50e458d67ULL, /* VK_NV_private_data_base_handle */
-    /*  432 */ 0x8a4300fc934ecbe8ULL, /* VK_NV_push_constant_bank */
-    /*  433 */ 0xc20950e0cbc5bdc0ULL, /* VK_NV_raw_access_chains */
-    /*  434 */ 0x3d4e9e0bb54735feULL, /* VK_NV_ray_tracing */
-    /*  435 */ 0xe12f14699c6db9dbULL, /* VK_NV_ray_tracing_invocation_reorder */
-    /*  436 */ 0x4157611d54ac1bc1ULL, /* VK_NV_ray_tracing_linear_swept_spheres */
-    /*  437 */ 0xba4184e5104338cbULL, /* VK_NV_ray_tracing_motion_blur */
-    /*  438 */ 0x451532c42bd881b2ULL, /* VK_NV_ray_tracing_validation */
-    /*  439 */ 0x92ccabdfa0a3d6e4ULL, /* VK_NV_representative_fragment_test */
-    /*  440 */ 0xc4d99252b7b7843fULL, /* VK_NV_sample_mask_override_coverage */
-    /*  441 */ 0xd4d2cda699fc74aeULL, /* VK_NV_scissor_exclusive */
-    /*  442 */ 0xb8974b1af4c34b58ULL, /* VK_NV_shader_atomic_float16_vector */
-    /*  443 */ 0x52f9f98f09f18085ULL, /* VK_NV_shader_image_footprint */
-    /*  444 */ 0xc394473a75e21d7cULL, /* VK_NV_shader_sm_builtins */
-    /*  445 */ 0x5b6c5e76d8a8364eULL, /* VK_NV_shader_subgroup_partitioned */
-    /*  446 */ 0xcac204d487e563d3ULL, /* VK_NV_shading_rate_image */
-    /*  447 */ 0xfc6e35d06ddf634eULL, /* VK_NV_viewport_array2 */
-    /*  448 */ 0x7748ea26eecd7e90ULL, /* VK_NV_viewport_swizzle */
-    /*  449 */ 0x7e4ac6b10102b887ULL, /* VK_NV_win32_keyed_mutex */
-    /*  450 */ 0xcdee7d8e4ae7bbddULL, /* VK_NV_ycbcr_image_mipmaps */
-    /*  451 */ 0xc6aa2bfbecbd52c7ULL, /* VK_OHOS_external_memory */
-    /*  452 */ 0xfb89dacebce47785ULL, /* VK_OHOS_surface */
-    /*  453 */ 0x6e25495f0f9c0331ULL, /* VK_QCOM_cooperative_matrix_conversion */
-    /*  454 */ 0x401c0cb6fb4e6f91ULL, /* VK_QCOM_data_graph_model */
-    /*  455 */ 0x9168a220590469fdULL, /* VK_QCOM_elapsed_timer_query */
-    /*  456 */ 0x5c76ad884426c86cULL, /* VK_QCOM_filter_cubic_clamp */
-    /*  457 */ 0xc7386bbfd1b9b423ULL, /* VK_QCOM_filter_cubic_weights */
-    /*  458 */ 0xff445069da66b635ULL, /* VK_QCOM_fragment_density_map_offset */
-    /*  459 */ 0xa6cab4106375cdfaULL, /* VK_QCOM_image_processing */
-    /*  460 */ 0xa4a1ae34c2527a4aULL, /* VK_QCOM_image_processing2 */
-    /*  461 */ 0x07c8dac4f7edd907ULL, /* VK_QCOM_image_processing3 */
-    /*  462 */ 0xbff750af2234e2ceULL, /* VK_QCOM_multiview_per_view_render_areas */
-    /*  463 */ 0x876a51c6df08420aULL, /* VK_QCOM_multiview_per_view_viewports */
-    /*  464 */ 0x3091c81eb1bef9bdULL, /* VK_QCOM_queue_perf_hint */
-    /*  465 */ 0xa3b4fc40f185c799ULL, /* VK_QCOM_render_pass_shader_resolve */
-    /*  466 */ 0x9b5c2a0bc41e00cdULL, /* VK_QCOM_render_pass_store_ops */
-    /*  467 */ 0x8d33cd618c723019ULL, /* VK_QCOM_render_pass_transform */
-    /*  468 */ 0xd5a3f971e2e8b5c9ULL, /* VK_QCOM_rotated_copy_commands */
-    /*  469 */ 0xf1e6039c26b058b9ULL, /* VK_QCOM_shader_multiple_wait_queues */
-    /*  470 */ 0x73244ac23f3ec04aULL, /* VK_QCOM_tile_memory_heap */
-    /*  471 */ 0xc37b456dbdf5565fULL, /* VK_QCOM_tile_properties */
-    /*  472 */ 0x80b039482dfe4631ULL, /* VK_QCOM_tile_shading */
-    /*  473 */ 0x49bfbd9f92e0b029ULL, /* VK_QCOM_ycbcr_degamma */
-    /*  474 */ 0xc2e6f6dcc7614aceULL, /* VK_QNX_external_memory_screen_buffer */
-    /*  475 */ 0x236bd86b3b17cf06ULL, /* VK_QNX_screen_surface */
-    /*  476 */ 0xe6fed416ddebf8d0ULL, /* VK_SEC_amigo_profiling */
-    /*  477 */ 0x8501d958b34af871ULL, /* VK_SEC_pipeline_cache_incremental_mode */
-    /*  478 */ 0xd4a79bb9ef473eebULL, /* VK_SEC_throttle_hint */
-    /*  479 */ 0xf2db0e65fc3b0eafULL, /* VK_SEC_ubm_surface */
-    /*  480 */ 0x93b3ceab4d9d7e46ULL, /* VK_VALVE_buffer_device_address_allocation_alignment */
-    /*  481 */ 0x45542cac22bd41a7ULL, /* VK_VALVE_descriptor_set_host_mapping */
-    /*  482 */ 0x7aab48db428bd31bULL, /* VK_VALVE_fragment_density_map_layered */
-    /*  483 */ 0x38c73d4ab66a4942ULL, /* VK_VALVE_mutable_descriptor_type */
-    /*  484 */ 0x9d00e44ab9b69551ULL, /* VK_VALVE_shader_mixed_float_dot_product */
-    /*  485 */ 0x5674ed8bc838fecbULL  /* VK_VALVE_video_encode_rgb_conversion */
+    /*  384 */ 0x13589f171e2aa292ULL, /* VK_NV_application_driver_state */
+    /*  385 */ 0x9217a69de789d3feULL, /* VK_NV_clip_space_w_scaling */
+    /*  386 */ 0x5d2cfdaf5ecc308bULL, /* VK_NV_cluster_acceleration_structure */
+    /*  387 */ 0xad1ba91484f69ca3ULL, /* VK_NV_command_buffer_inheritance */
+    /*  388 */ 0x9e21a0bcf274063aULL, /* VK_NV_compute_occupancy_priority */
+    /*  389 */ 0x21d19e30b520bdd6ULL, /* VK_NV_compute_shader_derivatives */
+    /*  390 */ 0x069e842b3b51cefbULL, /* VK_NV_cooperative_matrix */
+    /*  391 */ 0xfecfd80519026209ULL, /* VK_NV_cooperative_matrix2 */
+    /*  392 */ 0x446337509f542c99ULL, /* VK_NV_cooperative_matrix_decode_vector */
+    /*  393 */ 0x9b6d5b7725490586ULL, /* VK_NV_cooperative_vector */
+    /*  394 */ 0xce889f8d6b40e84fULL, /* VK_NV_copy_memory_indirect */
+    /*  395 */ 0xed85b1ac0329a8cdULL, /* VK_NV_corner_sampled_image */
+    /*  396 */ 0x81b617790445f852ULL, /* VK_NV_coverage_reduction_mode */
+    /*  397 */ 0x3644690c3bd14289ULL, /* VK_NV_cuda_kernel_launch */
+    /*  398 */ 0xbb81f8243fcc7db5ULL, /* VK_NV_dedicated_allocation */
+    /*  399 */ 0x00ce18bba106c2adULL, /* VK_NV_dedicated_allocation_image_aliasing */
+    /*  400 */ 0x23bcacd889bea60cULL, /* VK_NV_descriptor_pool_overallocation */
+    /*  401 */ 0xf03dfd81ad17796fULL, /* VK_NV_device_diagnostic_checkpoints */
+    /*  402 */ 0xc8050fbd31afc5b5ULL, /* VK_NV_device_diagnostics_config */
+    /*  403 */ 0xee7bfcd5523cff09ULL, /* VK_NV_device_generated_commands */
+    /*  404 */ 0x2ff0ded4f3f040e9ULL, /* VK_NV_device_generated_commands_compute */
+    /*  405 */ 0xc07b5e2a89ddc607ULL, /* VK_NV_displacement_micromap */
+    /*  406 */ 0x5138c2f68bcb3608ULL, /* VK_NV_display_stereo */
+    /*  407 */ 0xb2344e462fd9ef1bULL, /* VK_NV_extended_sparse_address_space */
+    /*  408 */ 0xd15b433c649fb093ULL, /* VK_NV_external_compute_queue */
+    /*  409 */ 0xab0f59a00375b1ecULL, /* VK_NV_external_memory */
+    /*  410 */ 0x518148eb9166b4b9ULL, /* VK_NV_external_memory_capabilities */
+    /*  411 */ 0x3c96386b301a3cdcULL, /* VK_NV_external_memory_rdma */
+    /*  412 */ 0xcf69c3e7cbd068e4ULL, /* VK_NV_external_memory_win32 */
+    /*  413 */ 0xdf9a65a432a12606ULL, /* VK_NV_fill_rectangle */
+    /*  414 */ 0x9a6fda1e2f4f9096ULL, /* VK_NV_fragment_coverage_to_color */
+    /*  415 */ 0xc294d55a56858fb6ULL, /* VK_NV_fragment_shader_barycentric */
+    /*  416 */ 0x2ece12f465807058ULL, /* VK_NV_fragment_shading_rate_enums */
+    /*  417 */ 0x4caba51b111c61b9ULL, /* VK_NV_framebuffer_mixed_samples */
+    /*  418 */ 0xe0c4918343f3874cULL, /* VK_NV_geometry_shader_passthrough */
+    /*  419 */ 0xd659873b3f6bc024ULL, /* VK_NV_glsl_shader */
+    /*  420 */ 0xe39346d87fc9aa45ULL, /* VK_NV_inherited_viewport_scissor */
+    /*  421 */ 0x6ad8771b4920f57dULL, /* VK_NV_internal_handle */
+    /*  422 */ 0x52fcc4c2d713dad4ULL, /* VK_NV_linear_color_attachment */
+    /*  423 */ 0xb58daf9c015becf7ULL, /* VK_NV_low_latency */
+    /*  424 */ 0xa9eb852dfd7a1eceULL, /* VK_NV_low_latency2 */
+    /*  425 */ 0x6c878fdbf1e4a7fbULL, /* VK_NV_memory_decompression */
+    /*  426 */ 0x7401a89f84bc926bULL, /* VK_NV_mesh_shader */
+    /*  427 */ 0x929112526891454eULL, /* VK_NV_optical_flow */
+    /*  428 */ 0x6e9d1f60324c4761ULL, /* VK_NV_partitioned_acceleration_structure */
+    /*  429 */ 0x5e0416a20f89c9f4ULL, /* VK_NV_per_stage_descriptor_set */
+    /*  430 */ 0x48102b2d563a8028ULL, /* VK_NV_present_barrier */
+    /*  431 */ 0xe16f6927a8473cabULL, /* VK_NV_present_metering */
+    /*  432 */ 0xbcc230d50e458d67ULL, /* VK_NV_private_data_base_handle */
+    /*  433 */ 0x8a4300fc934ecbe8ULL, /* VK_NV_push_constant_bank */
+    /*  434 */ 0xc20950e0cbc5bdc0ULL, /* VK_NV_raw_access_chains */
+    /*  435 */ 0x3d4e9e0bb54735feULL, /* VK_NV_ray_tracing */
+    /*  436 */ 0xe12f14699c6db9dbULL, /* VK_NV_ray_tracing_invocation_reorder */
+    /*  437 */ 0x4157611d54ac1bc1ULL, /* VK_NV_ray_tracing_linear_swept_spheres */
+    /*  438 */ 0xba4184e5104338cbULL, /* VK_NV_ray_tracing_motion_blur */
+    /*  439 */ 0x451532c42bd881b2ULL, /* VK_NV_ray_tracing_validation */
+    /*  440 */ 0x92ccabdfa0a3d6e4ULL, /* VK_NV_representative_fragment_test */
+    /*  441 */ 0xc4d99252b7b7843fULL, /* VK_NV_sample_mask_override_coverage */
+    /*  442 */ 0xd4d2cda699fc74aeULL, /* VK_NV_scissor_exclusive */
+    /*  443 */ 0xb8974b1af4c34b58ULL, /* VK_NV_shader_atomic_float16_vector */
+    /*  444 */ 0x52f9f98f09f18085ULL, /* VK_NV_shader_image_footprint */
+    /*  445 */ 0xc394473a75e21d7cULL, /* VK_NV_shader_sm_builtins */
+    /*  446 */ 0x5b6c5e76d8a8364eULL, /* VK_NV_shader_subgroup_partitioned */
+    /*  447 */ 0xcac204d487e563d3ULL, /* VK_NV_shading_rate_image */
+    /*  448 */ 0xa67db37b73dc40f1ULL, /* VK_NV_video_encode_downsampled_pictures */
+    /*  449 */ 0xd2ef004b81ff55a3ULL, /* VK_NV_video_encode_rate_limited_quantization_map */
+    /*  450 */ 0xfc6e35d06ddf634eULL, /* VK_NV_viewport_array2 */
+    /*  451 */ 0x7748ea26eecd7e90ULL, /* VK_NV_viewport_swizzle */
+    /*  452 */ 0x7e4ac6b10102b887ULL, /* VK_NV_win32_keyed_mutex */
+    /*  453 */ 0xcdee7d8e4ae7bbddULL, /* VK_NV_ycbcr_image_mipmaps */
+    /*  454 */ 0xc6aa2bfbecbd52c7ULL, /* VK_OHOS_external_memory */
+    /*  455 */ 0xfb89dacebce47785ULL, /* VK_OHOS_surface */
+    /*  456 */ 0x6e25495f0f9c0331ULL, /* VK_QCOM_cooperative_matrix_conversion */
+    /*  457 */ 0x401c0cb6fb4e6f91ULL, /* VK_QCOM_data_graph_model */
+    /*  458 */ 0x9168a220590469fdULL, /* VK_QCOM_elapsed_timer_query */
+    /*  459 */ 0x5c76ad884426c86cULL, /* VK_QCOM_filter_cubic_clamp */
+    /*  460 */ 0xc7386bbfd1b9b423ULL, /* VK_QCOM_filter_cubic_weights */
+    /*  461 */ 0xff445069da66b635ULL, /* VK_QCOM_fragment_density_map_offset */
+    /*  462 */ 0xa6cab4106375cdfaULL, /* VK_QCOM_image_processing */
+    /*  463 */ 0xa4a1ae34c2527a4aULL, /* VK_QCOM_image_processing2 */
+    /*  464 */ 0x07c8dac4f7edd907ULL, /* VK_QCOM_image_processing3 */
+    /*  465 */ 0xbff750af2234e2ceULL, /* VK_QCOM_multiview_per_view_render_areas */
+    /*  466 */ 0x876a51c6df08420aULL, /* VK_QCOM_multiview_per_view_viewports */
+    /*  467 */ 0x3091c81eb1bef9bdULL, /* VK_QCOM_queue_perf_hint */
+    /*  468 */ 0xa3b4fc40f185c799ULL, /* VK_QCOM_render_pass_shader_resolve */
+    /*  469 */ 0x9b5c2a0bc41e00cdULL, /* VK_QCOM_render_pass_store_ops */
+    /*  470 */ 0x8d33cd618c723019ULL, /* VK_QCOM_render_pass_transform */
+    /*  471 */ 0xd5a3f971e2e8b5c9ULL, /* VK_QCOM_rotated_copy_commands */
+    /*  472 */ 0xf1e6039c26b058b9ULL, /* VK_QCOM_shader_multiple_wait_queues */
+    /*  473 */ 0x73244ac23f3ec04aULL, /* VK_QCOM_tile_memory_heap */
+    /*  474 */ 0xc37b456dbdf5565fULL, /* VK_QCOM_tile_properties */
+    /*  475 */ 0x80b039482dfe4631ULL, /* VK_QCOM_tile_shading */
+    /*  476 */ 0x49bfbd9f92e0b029ULL, /* VK_QCOM_ycbcr_degamma */
+    /*  477 */ 0xc2e6f6dcc7614aceULL, /* VK_QNX_external_memory_screen_buffer */
+    /*  478 */ 0x236bd86b3b17cf06ULL, /* VK_QNX_screen_surface */
+    /*  479 */ 0xe6fed416ddebf8d0ULL, /* VK_SEC_amigo_profiling */
+    /*  480 */ 0x8501d958b34af871ULL, /* VK_SEC_pipeline_cache_incremental_mode */
+    /*  481 */ 0xd4a79bb9ef473eebULL, /* VK_SEC_throttle_hint */
+    /*  482 */ 0xf2db0e65fc3b0eafULL, /* VK_SEC_ubm_surface */
+    /*  483 */ 0x93b3ceab4d9d7e46ULL, /* VK_VALVE_buffer_device_address_allocation_alignment */
+    /*  484 */ 0x45542cac22bd41a7ULL, /* VK_VALVE_descriptor_set_host_mapping */
+    /*  485 */ 0x7aab48db428bd31bULL, /* VK_VALVE_fragment_density_map_layered */
+    /*  486 */ 0x38c73d4ab66a4942ULL, /* VK_VALVE_mutable_descriptor_type */
+    /*  487 */ 0x9d00e44ab9b69551ULL, /* VK_VALVE_shader_mixed_float_dot_product */
+    /*  488 */ 0x5674ed8bc838fecbULL  /* VK_VALVE_video_encode_rgb_conversion */
 };
 
 /* ---- Feature PFN range table ---------------------------------------------
@@ -3485,35 +3494,35 @@ static const GloamAliasPair_t kAliases_Vulkan[] = {
     {  212,  563 }, /* vkGetPrivateData and vkGetPrivateDataEXT */
     {  213,  591 }, /* vkQueueSubmit2 and vkQueueSubmit2KHR */
     {  214,  564 }, /* vkSetPrivateData and vkSetPrivateDataEXT */
-    {  215,  793 }, /* vkCmdBindDescriptorSets2 and vkCmdBindDescriptorSets2KHR */
-    {  216,  747 }, /* vkCmdBindIndexBuffer2 and vkCmdBindIndexBuffer2KHR */
-    {  217,  794 }, /* vkCmdPushConstants2 and vkCmdPushConstants2KHR */
+    {  215,  795 }, /* vkCmdBindDescriptorSets2 and vkCmdBindDescriptorSets2KHR */
+    {  216,  749 }, /* vkCmdBindIndexBuffer2 and vkCmdBindIndexBuffer2KHR */
+    {  217,  796 }, /* vkCmdPushConstants2 and vkCmdPushConstants2KHR */
     {  218,  332 }, /* vkCmdPushDescriptorSet and vkCmdPushDescriptorSetKHR */
-    {  219,  795 }, /* vkCmdPushDescriptorSet2 and vkCmdPushDescriptorSet2KHR */
+    {  219,  797 }, /* vkCmdPushDescriptorSet2 and vkCmdPushDescriptorSet2KHR */
     {  220,  333 }, /* vkCmdPushDescriptorSetWithTemplate and vkCmdPushDescriptorSetWithTemplateKHR */
-    {  221,  796 }, /* vkCmdPushDescriptorSetWithTemplate2 and vkCmdPushDescriptorSetWithTemplate2KHR */
+    {  221,  798 }, /* vkCmdPushDescriptorSetWithTemplate2 and vkCmdPushDescriptorSetWithTemplate2KHR */
     {  222,  522 }, /* vkCmdSetLineStipple and vkCmdSetLineStippleEXT */
-    {  222,  789 }, /* vkCmdSetLineStipple and vkCmdSetLineStippleKHR */
+    {  222,  791 }, /* vkCmdSetLineStipple and vkCmdSetLineStippleKHR */
     {  223,  507 }, /* vkCmdSetRenderingAttachmentLocations and vkCmdSetRenderingAttachmentLocationsKHR */
     {  224,  508 }, /* vkCmdSetRenderingInputAttachmentIndices and vkCmdSetRenderingInputAttachmentIndicesKHR */
     {  225,  544 }, /* vkCopyImageToImage and vkCopyImageToImageEXT */
     {  226,  545 }, /* vkCopyImageToMemory and vkCopyImageToMemoryEXT */
     {  227,  546 }, /* vkCopyMemoryToImage and vkCopyMemoryToImageEXT */
-    {  228,  748 }, /* vkGetDeviceImageSubresourceLayout and vkGetDeviceImageSubresourceLayoutKHR */
+    {  228,  750 }, /* vkGetDeviceImageSubresourceLayout and vkGetDeviceImageSubresourceLayoutKHR */
     {  229,  548 }, /* vkGetImageSubresourceLayout2 and vkGetImageSubresourceLayout2EXT */
-    {  229,  749 }, /* vkGetImageSubresourceLayout2 and vkGetImageSubresourceLayout2KHR */
-    {  230,  750 }, /* vkGetRenderingAreaGranularity and vkGetRenderingAreaGranularityKHR */
+    {  229,  751 }, /* vkGetImageSubresourceLayout2 and vkGetImageSubresourceLayout2KHR */
+    {  230,  752 }, /* vkGetRenderingAreaGranularity and vkGetRenderingAreaGranularityKHR */
     {  231,  549 }, /* vkMapMemory2 and vkMapMemory2KHR */
     {  232,  547 }, /* vkTransitionImageLayout and vkTransitionImageLayoutEXT */
     {  233,  550 }, /* vkUnmapMemory2 and vkUnmapMemory2KHR */
     {  469,  444 }, /* vkGetRayTracingShaderGroupHandlesNV and vkGetRayTracingShaderGroupHandlesKHR */
-    {  476,  790 }, /* vkGetCalibratedTimestampsEXT and vkGetCalibratedTimestampsKHR */
-    {  477,  791 }, /* vkGetPhysicalDeviceCalibrateableTimeDomainsEXT and vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
-    {  551,  765 }, /* vkReleaseSwapchainImagesEXT and vkReleaseSwapchainImagesKHR */
-    {  766,  846 }, /* vkCmdConvertCooperativeVectorMatrixNV and vkCmdConvertCooperativeVectorMatrixEXT */
-    {  767,  847 }, /* vkConvertCooperativeVectorMatrixNV and vkConvertCooperativeVectorMatrixEXT */
-    {  768,  848 }, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV and vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
-    {  833,  835 }, /* vkCmdEndRendering2EXT and vkCmdEndRendering2KHR */
+    {  476,  792 }, /* vkGetCalibratedTimestampsEXT and vkGetCalibratedTimestampsKHR */
+    {  477,  793 }, /* vkGetPhysicalDeviceCalibrateableTimeDomainsEXT and vkGetPhysicalDeviceCalibrateableTimeDomainsKHR */
+    {  551,  767 }, /* vkReleaseSwapchainImagesEXT and vkReleaseSwapchainImagesKHR */
+    {  768,  848 }, /* vkCmdConvertCooperativeVectorMatrixNV and vkCmdConvertCooperativeVectorMatrixEXT */
+    {  769,  849 }, /* vkConvertCooperativeVectorMatrixNV and vkConvertCooperativeVectorMatrixEXT */
+    {  770,  850 }, /* vkGetPhysicalDeviceCooperativeVectorPropertiesNV and vkGetPhysicalDeviceCooperativeVectorPropertiesEXT */
+    {  835,  837 }, /* vkCmdEndRendering2EXT and vkCmdEndRendering2KHR */
 };
 
 GLOAM_NO_INLINE static void gloam_resolve_aliases_vk(GloamVulkanContext *context)
@@ -4067,108 +4076,111 @@ static const uint16_t kExtIdx_vk[] = {
      381, /* VK_NVX_image_view_handle */
      382, /* VK_NVX_multiview_per_view_attributes */
      383, /* VK_NV_acquire_winrt_display */
-     384, /* VK_NV_clip_space_w_scaling */
-     385, /* VK_NV_cluster_acceleration_structure */
-     386, /* VK_NV_command_buffer_inheritance */
-     387, /* VK_NV_compute_occupancy_priority */
-     388, /* VK_NV_compute_shader_derivatives */
-     389, /* VK_NV_cooperative_matrix */
-     390, /* VK_NV_cooperative_matrix2 */
-     391, /* VK_NV_cooperative_matrix_decode_vector */
-     392, /* VK_NV_cooperative_vector */
-     393, /* VK_NV_copy_memory_indirect */
-     394, /* VK_NV_corner_sampled_image */
-     395, /* VK_NV_coverage_reduction_mode */
-     396, /* VK_NV_cuda_kernel_launch */
-     397, /* VK_NV_dedicated_allocation */
-     398, /* VK_NV_dedicated_allocation_image_aliasing */
-     399, /* VK_NV_descriptor_pool_overallocation */
-     400, /* VK_NV_device_diagnostic_checkpoints */
-     401, /* VK_NV_device_diagnostics_config */
-     402, /* VK_NV_device_generated_commands */
-     403, /* VK_NV_device_generated_commands_compute */
-     404, /* VK_NV_displacement_micromap */
-     405, /* VK_NV_display_stereo */
-     406, /* VK_NV_extended_sparse_address_space */
-     407, /* VK_NV_external_compute_queue */
-     408, /* VK_NV_external_memory */
-     409, /* VK_NV_external_memory_capabilities */
-     410, /* VK_NV_external_memory_rdma */
-     411, /* VK_NV_external_memory_win32 */
-     412, /* VK_NV_fill_rectangle */
-     413, /* VK_NV_fragment_coverage_to_color */
-     414, /* VK_NV_fragment_shader_barycentric */
-     415, /* VK_NV_fragment_shading_rate_enums */
-     416, /* VK_NV_framebuffer_mixed_samples */
-     417, /* VK_NV_geometry_shader_passthrough */
-     418, /* VK_NV_glsl_shader */
-     419, /* VK_NV_inherited_viewport_scissor */
-     420, /* VK_NV_internal_handle */
-     421, /* VK_NV_linear_color_attachment */
-     422, /* VK_NV_low_latency */
-     423, /* VK_NV_low_latency2 */
-     424, /* VK_NV_memory_decompression */
-     425, /* VK_NV_mesh_shader */
-     426, /* VK_NV_optical_flow */
-     427, /* VK_NV_partitioned_acceleration_structure */
-     428, /* VK_NV_per_stage_descriptor_set */
-     429, /* VK_NV_present_barrier */
-     430, /* VK_NV_present_metering */
-     431, /* VK_NV_private_data_base_handle */
-     432, /* VK_NV_push_constant_bank */
-     433, /* VK_NV_raw_access_chains */
-     434, /* VK_NV_ray_tracing */
-     435, /* VK_NV_ray_tracing_invocation_reorder */
-     436, /* VK_NV_ray_tracing_linear_swept_spheres */
-     437, /* VK_NV_ray_tracing_motion_blur */
-     438, /* VK_NV_ray_tracing_validation */
-     439, /* VK_NV_representative_fragment_test */
-     440, /* VK_NV_sample_mask_override_coverage */
-     441, /* VK_NV_scissor_exclusive */
-     442, /* VK_NV_shader_atomic_float16_vector */
-     443, /* VK_NV_shader_image_footprint */
-     444, /* VK_NV_shader_sm_builtins */
-     445, /* VK_NV_shader_subgroup_partitioned */
-     446, /* VK_NV_shading_rate_image */
-     447, /* VK_NV_viewport_array2 */
-     448, /* VK_NV_viewport_swizzle */
-     449, /* VK_NV_win32_keyed_mutex */
-     450, /* VK_NV_ycbcr_image_mipmaps */
-     451, /* VK_OHOS_external_memory */
-     452, /* VK_OHOS_surface */
-     453, /* VK_QCOM_cooperative_matrix_conversion */
-     454, /* VK_QCOM_data_graph_model */
-     455, /* VK_QCOM_elapsed_timer_query */
-     456, /* VK_QCOM_filter_cubic_clamp */
-     457, /* VK_QCOM_filter_cubic_weights */
-     458, /* VK_QCOM_fragment_density_map_offset */
-     459, /* VK_QCOM_image_processing */
-     460, /* VK_QCOM_image_processing2 */
-     461, /* VK_QCOM_image_processing3 */
-     462, /* VK_QCOM_multiview_per_view_render_areas */
-     463, /* VK_QCOM_multiview_per_view_viewports */
-     464, /* VK_QCOM_queue_perf_hint */
-     465, /* VK_QCOM_render_pass_shader_resolve */
-     466, /* VK_QCOM_render_pass_store_ops */
-     467, /* VK_QCOM_render_pass_transform */
-     468, /* VK_QCOM_rotated_copy_commands */
-     469, /* VK_QCOM_shader_multiple_wait_queues */
-     470, /* VK_QCOM_tile_memory_heap */
-     471, /* VK_QCOM_tile_properties */
-     472, /* VK_QCOM_tile_shading */
-     473, /* VK_QCOM_ycbcr_degamma */
-     474, /* VK_QNX_external_memory_screen_buffer */
-     475, /* VK_QNX_screen_surface */
-     476, /* VK_SEC_amigo_profiling */
-     477, /* VK_SEC_pipeline_cache_incremental_mode */
-     478, /* VK_SEC_throttle_hint */
-     479, /* VK_SEC_ubm_surface */
-     480, /* VK_VALVE_buffer_device_address_allocation_alignment */
-     481, /* VK_VALVE_descriptor_set_host_mapping */
-     482, /* VK_VALVE_fragment_density_map_layered */
-     483, /* VK_VALVE_mutable_descriptor_type */
-     484, /* VK_VALVE_shader_mixed_float_dot_product */
-     485, /* VK_VALVE_video_encode_rgb_conversion */
+     384, /* VK_NV_application_driver_state */
+     385, /* VK_NV_clip_space_w_scaling */
+     386, /* VK_NV_cluster_acceleration_structure */
+     387, /* VK_NV_command_buffer_inheritance */
+     388, /* VK_NV_compute_occupancy_priority */
+     389, /* VK_NV_compute_shader_derivatives */
+     390, /* VK_NV_cooperative_matrix */
+     391, /* VK_NV_cooperative_matrix2 */
+     392, /* VK_NV_cooperative_matrix_decode_vector */
+     393, /* VK_NV_cooperative_vector */
+     394, /* VK_NV_copy_memory_indirect */
+     395, /* VK_NV_corner_sampled_image */
+     396, /* VK_NV_coverage_reduction_mode */
+     397, /* VK_NV_cuda_kernel_launch */
+     398, /* VK_NV_dedicated_allocation */
+     399, /* VK_NV_dedicated_allocation_image_aliasing */
+     400, /* VK_NV_descriptor_pool_overallocation */
+     401, /* VK_NV_device_diagnostic_checkpoints */
+     402, /* VK_NV_device_diagnostics_config */
+     403, /* VK_NV_device_generated_commands */
+     404, /* VK_NV_device_generated_commands_compute */
+     405, /* VK_NV_displacement_micromap */
+     406, /* VK_NV_display_stereo */
+     407, /* VK_NV_extended_sparse_address_space */
+     408, /* VK_NV_external_compute_queue */
+     409, /* VK_NV_external_memory */
+     410, /* VK_NV_external_memory_capabilities */
+     411, /* VK_NV_external_memory_rdma */
+     412, /* VK_NV_external_memory_win32 */
+     413, /* VK_NV_fill_rectangle */
+     414, /* VK_NV_fragment_coverage_to_color */
+     415, /* VK_NV_fragment_shader_barycentric */
+     416, /* VK_NV_fragment_shading_rate_enums */
+     417, /* VK_NV_framebuffer_mixed_samples */
+     418, /* VK_NV_geometry_shader_passthrough */
+     419, /* VK_NV_glsl_shader */
+     420, /* VK_NV_inherited_viewport_scissor */
+     421, /* VK_NV_internal_handle */
+     422, /* VK_NV_linear_color_attachment */
+     423, /* VK_NV_low_latency */
+     424, /* VK_NV_low_latency2 */
+     425, /* VK_NV_memory_decompression */
+     426, /* VK_NV_mesh_shader */
+     427, /* VK_NV_optical_flow */
+     428, /* VK_NV_partitioned_acceleration_structure */
+     429, /* VK_NV_per_stage_descriptor_set */
+     430, /* VK_NV_present_barrier */
+     431, /* VK_NV_present_metering */
+     432, /* VK_NV_private_data_base_handle */
+     433, /* VK_NV_push_constant_bank */
+     434, /* VK_NV_raw_access_chains */
+     435, /* VK_NV_ray_tracing */
+     436, /* VK_NV_ray_tracing_invocation_reorder */
+     437, /* VK_NV_ray_tracing_linear_swept_spheres */
+     438, /* VK_NV_ray_tracing_motion_blur */
+     439, /* VK_NV_ray_tracing_validation */
+     440, /* VK_NV_representative_fragment_test */
+     441, /* VK_NV_sample_mask_override_coverage */
+     442, /* VK_NV_scissor_exclusive */
+     443, /* VK_NV_shader_atomic_float16_vector */
+     444, /* VK_NV_shader_image_footprint */
+     445, /* VK_NV_shader_sm_builtins */
+     446, /* VK_NV_shader_subgroup_partitioned */
+     447, /* VK_NV_shading_rate_image */
+     448, /* VK_NV_video_encode_downsampled_pictures */
+     449, /* VK_NV_video_encode_rate_limited_quantization_map */
+     450, /* VK_NV_viewport_array2 */
+     451, /* VK_NV_viewport_swizzle */
+     452, /* VK_NV_win32_keyed_mutex */
+     453, /* VK_NV_ycbcr_image_mipmaps */
+     454, /* VK_OHOS_external_memory */
+     455, /* VK_OHOS_surface */
+     456, /* VK_QCOM_cooperative_matrix_conversion */
+     457, /* VK_QCOM_data_graph_model */
+     458, /* VK_QCOM_elapsed_timer_query */
+     459, /* VK_QCOM_filter_cubic_clamp */
+     460, /* VK_QCOM_filter_cubic_weights */
+     461, /* VK_QCOM_fragment_density_map_offset */
+     462, /* VK_QCOM_image_processing */
+     463, /* VK_QCOM_image_processing2 */
+     464, /* VK_QCOM_image_processing3 */
+     465, /* VK_QCOM_multiview_per_view_render_areas */
+     466, /* VK_QCOM_multiview_per_view_viewports */
+     467, /* VK_QCOM_queue_perf_hint */
+     468, /* VK_QCOM_render_pass_shader_resolve */
+     469, /* VK_QCOM_render_pass_store_ops */
+     470, /* VK_QCOM_render_pass_transform */
+     471, /* VK_QCOM_rotated_copy_commands */
+     472, /* VK_QCOM_shader_multiple_wait_queues */
+     473, /* VK_QCOM_tile_memory_heap */
+     474, /* VK_QCOM_tile_properties */
+     475, /* VK_QCOM_tile_shading */
+     476, /* VK_QCOM_ycbcr_degamma */
+     477, /* VK_QNX_external_memory_screen_buffer */
+     478, /* VK_QNX_screen_surface */
+     479, /* VK_SEC_amigo_profiling */
+     480, /* VK_SEC_pipeline_cache_incremental_mode */
+     481, /* VK_SEC_throttle_hint */
+     482, /* VK_SEC_ubm_surface */
+     483, /* VK_VALVE_buffer_device_address_allocation_alignment */
+     484, /* VK_VALVE_descriptor_set_host_mapping */
+     485, /* VK_VALVE_fragment_density_map_layered */
+     486, /* VK_VALVE_mutable_descriptor_type */
+     487, /* VK_VALVE_shader_mixed_float_dot_product */
+     488, /* VK_VALVE_video_encode_rgb_conversion */
 };
 
 /* Scope-partitioned views of the extension set. Instance-scope extensions
@@ -4216,11 +4228,12 @@ static const uint16_t kExtIdxInstance_vk[] = {
      377, /* VK_MVK_ios_surface */
      378, /* VK_MVK_macos_surface */
      379, /* VK_NN_vi_surface */
-     405, /* VK_NV_display_stereo */
-     409, /* VK_NV_external_memory_capabilities */
-     452, /* VK_OHOS_surface */
-     475, /* VK_QNX_screen_surface */
-     479, /* VK_SEC_ubm_surface */
+     384, /* VK_NV_application_driver_state */
+     406, /* VK_NV_display_stereo */
+     410, /* VK_NV_external_memory_capabilities */
+     455, /* VK_OHOS_surface */
+     478, /* VK_QNX_screen_surface */
+     482, /* VK_SEC_ubm_surface */
 };
 static const uint16_t kExtIdxDevice_vk[] = {
        0, /* VK_AMDX_dense_geometry_format */
@@ -4569,103 +4582,105 @@ static const uint16_t kExtIdxDevice_vk[] = {
      381, /* VK_NVX_image_view_handle */
      382, /* VK_NVX_multiview_per_view_attributes */
      383, /* VK_NV_acquire_winrt_display */
-     384, /* VK_NV_clip_space_w_scaling */
-     385, /* VK_NV_cluster_acceleration_structure */
-     386, /* VK_NV_command_buffer_inheritance */
-     387, /* VK_NV_compute_occupancy_priority */
-     388, /* VK_NV_compute_shader_derivatives */
-     389, /* VK_NV_cooperative_matrix */
-     390, /* VK_NV_cooperative_matrix2 */
-     391, /* VK_NV_cooperative_matrix_decode_vector */
-     392, /* VK_NV_cooperative_vector */
-     393, /* VK_NV_copy_memory_indirect */
-     394, /* VK_NV_corner_sampled_image */
-     395, /* VK_NV_coverage_reduction_mode */
-     396, /* VK_NV_cuda_kernel_launch */
-     397, /* VK_NV_dedicated_allocation */
-     398, /* VK_NV_dedicated_allocation_image_aliasing */
-     399, /* VK_NV_descriptor_pool_overallocation */
-     400, /* VK_NV_device_diagnostic_checkpoints */
-     401, /* VK_NV_device_diagnostics_config */
-     402, /* VK_NV_device_generated_commands */
-     403, /* VK_NV_device_generated_commands_compute */
-     404, /* VK_NV_displacement_micromap */
-     406, /* VK_NV_extended_sparse_address_space */
-     407, /* VK_NV_external_compute_queue */
-     408, /* VK_NV_external_memory */
-     410, /* VK_NV_external_memory_rdma */
-     411, /* VK_NV_external_memory_win32 */
-     412, /* VK_NV_fill_rectangle */
-     413, /* VK_NV_fragment_coverage_to_color */
-     414, /* VK_NV_fragment_shader_barycentric */
-     415, /* VK_NV_fragment_shading_rate_enums */
-     416, /* VK_NV_framebuffer_mixed_samples */
-     417, /* VK_NV_geometry_shader_passthrough */
-     418, /* VK_NV_glsl_shader */
-     419, /* VK_NV_inherited_viewport_scissor */
-     420, /* VK_NV_internal_handle */
-     421, /* VK_NV_linear_color_attachment */
-     422, /* VK_NV_low_latency */
-     423, /* VK_NV_low_latency2 */
-     424, /* VK_NV_memory_decompression */
-     425, /* VK_NV_mesh_shader */
-     426, /* VK_NV_optical_flow */
-     427, /* VK_NV_partitioned_acceleration_structure */
-     428, /* VK_NV_per_stage_descriptor_set */
-     429, /* VK_NV_present_barrier */
-     430, /* VK_NV_present_metering */
-     431, /* VK_NV_private_data_base_handle */
-     432, /* VK_NV_push_constant_bank */
-     433, /* VK_NV_raw_access_chains */
-     434, /* VK_NV_ray_tracing */
-     435, /* VK_NV_ray_tracing_invocation_reorder */
-     436, /* VK_NV_ray_tracing_linear_swept_spheres */
-     437, /* VK_NV_ray_tracing_motion_blur */
-     438, /* VK_NV_ray_tracing_validation */
-     439, /* VK_NV_representative_fragment_test */
-     440, /* VK_NV_sample_mask_override_coverage */
-     441, /* VK_NV_scissor_exclusive */
-     442, /* VK_NV_shader_atomic_float16_vector */
-     443, /* VK_NV_shader_image_footprint */
-     444, /* VK_NV_shader_sm_builtins */
-     445, /* VK_NV_shader_subgroup_partitioned */
-     446, /* VK_NV_shading_rate_image */
-     447, /* VK_NV_viewport_array2 */
-     448, /* VK_NV_viewport_swizzle */
-     449, /* VK_NV_win32_keyed_mutex */
-     450, /* VK_NV_ycbcr_image_mipmaps */
-     451, /* VK_OHOS_external_memory */
-     453, /* VK_QCOM_cooperative_matrix_conversion */
-     454, /* VK_QCOM_data_graph_model */
-     455, /* VK_QCOM_elapsed_timer_query */
-     456, /* VK_QCOM_filter_cubic_clamp */
-     457, /* VK_QCOM_filter_cubic_weights */
-     458, /* VK_QCOM_fragment_density_map_offset */
-     459, /* VK_QCOM_image_processing */
-     460, /* VK_QCOM_image_processing2 */
-     461, /* VK_QCOM_image_processing3 */
-     462, /* VK_QCOM_multiview_per_view_render_areas */
-     463, /* VK_QCOM_multiview_per_view_viewports */
-     464, /* VK_QCOM_queue_perf_hint */
-     465, /* VK_QCOM_render_pass_shader_resolve */
-     466, /* VK_QCOM_render_pass_store_ops */
-     467, /* VK_QCOM_render_pass_transform */
-     468, /* VK_QCOM_rotated_copy_commands */
-     469, /* VK_QCOM_shader_multiple_wait_queues */
-     470, /* VK_QCOM_tile_memory_heap */
-     471, /* VK_QCOM_tile_properties */
-     472, /* VK_QCOM_tile_shading */
-     473, /* VK_QCOM_ycbcr_degamma */
-     474, /* VK_QNX_external_memory_screen_buffer */
-     476, /* VK_SEC_amigo_profiling */
-     477, /* VK_SEC_pipeline_cache_incremental_mode */
-     478, /* VK_SEC_throttle_hint */
-     480, /* VK_VALVE_buffer_device_address_allocation_alignment */
-     481, /* VK_VALVE_descriptor_set_host_mapping */
-     482, /* VK_VALVE_fragment_density_map_layered */
-     483, /* VK_VALVE_mutable_descriptor_type */
-     484, /* VK_VALVE_shader_mixed_float_dot_product */
-     485, /* VK_VALVE_video_encode_rgb_conversion */
+     385, /* VK_NV_clip_space_w_scaling */
+     386, /* VK_NV_cluster_acceleration_structure */
+     387, /* VK_NV_command_buffer_inheritance */
+     388, /* VK_NV_compute_occupancy_priority */
+     389, /* VK_NV_compute_shader_derivatives */
+     390, /* VK_NV_cooperative_matrix */
+     391, /* VK_NV_cooperative_matrix2 */
+     392, /* VK_NV_cooperative_matrix_decode_vector */
+     393, /* VK_NV_cooperative_vector */
+     394, /* VK_NV_copy_memory_indirect */
+     395, /* VK_NV_corner_sampled_image */
+     396, /* VK_NV_coverage_reduction_mode */
+     397, /* VK_NV_cuda_kernel_launch */
+     398, /* VK_NV_dedicated_allocation */
+     399, /* VK_NV_dedicated_allocation_image_aliasing */
+     400, /* VK_NV_descriptor_pool_overallocation */
+     401, /* VK_NV_device_diagnostic_checkpoints */
+     402, /* VK_NV_device_diagnostics_config */
+     403, /* VK_NV_device_generated_commands */
+     404, /* VK_NV_device_generated_commands_compute */
+     405, /* VK_NV_displacement_micromap */
+     407, /* VK_NV_extended_sparse_address_space */
+     408, /* VK_NV_external_compute_queue */
+     409, /* VK_NV_external_memory */
+     411, /* VK_NV_external_memory_rdma */
+     412, /* VK_NV_external_memory_win32 */
+     413, /* VK_NV_fill_rectangle */
+     414, /* VK_NV_fragment_coverage_to_color */
+     415, /* VK_NV_fragment_shader_barycentric */
+     416, /* VK_NV_fragment_shading_rate_enums */
+     417, /* VK_NV_framebuffer_mixed_samples */
+     418, /* VK_NV_geometry_shader_passthrough */
+     419, /* VK_NV_glsl_shader */
+     420, /* VK_NV_inherited_viewport_scissor */
+     421, /* VK_NV_internal_handle */
+     422, /* VK_NV_linear_color_attachment */
+     423, /* VK_NV_low_latency */
+     424, /* VK_NV_low_latency2 */
+     425, /* VK_NV_memory_decompression */
+     426, /* VK_NV_mesh_shader */
+     427, /* VK_NV_optical_flow */
+     428, /* VK_NV_partitioned_acceleration_structure */
+     429, /* VK_NV_per_stage_descriptor_set */
+     430, /* VK_NV_present_barrier */
+     431, /* VK_NV_present_metering */
+     432, /* VK_NV_private_data_base_handle */
+     433, /* VK_NV_push_constant_bank */
+     434, /* VK_NV_raw_access_chains */
+     435, /* VK_NV_ray_tracing */
+     436, /* VK_NV_ray_tracing_invocation_reorder */
+     437, /* VK_NV_ray_tracing_linear_swept_spheres */
+     438, /* VK_NV_ray_tracing_motion_blur */
+     439, /* VK_NV_ray_tracing_validation */
+     440, /* VK_NV_representative_fragment_test */
+     441, /* VK_NV_sample_mask_override_coverage */
+     442, /* VK_NV_scissor_exclusive */
+     443, /* VK_NV_shader_atomic_float16_vector */
+     444, /* VK_NV_shader_image_footprint */
+     445, /* VK_NV_shader_sm_builtins */
+     446, /* VK_NV_shader_subgroup_partitioned */
+     447, /* VK_NV_shading_rate_image */
+     448, /* VK_NV_video_encode_downsampled_pictures */
+     449, /* VK_NV_video_encode_rate_limited_quantization_map */
+     450, /* VK_NV_viewport_array2 */
+     451, /* VK_NV_viewport_swizzle */
+     452, /* VK_NV_win32_keyed_mutex */
+     453, /* VK_NV_ycbcr_image_mipmaps */
+     454, /* VK_OHOS_external_memory */
+     456, /* VK_QCOM_cooperative_matrix_conversion */
+     457, /* VK_QCOM_data_graph_model */
+     458, /* VK_QCOM_elapsed_timer_query */
+     459, /* VK_QCOM_filter_cubic_clamp */
+     460, /* VK_QCOM_filter_cubic_weights */
+     461, /* VK_QCOM_fragment_density_map_offset */
+     462, /* VK_QCOM_image_processing */
+     463, /* VK_QCOM_image_processing2 */
+     464, /* VK_QCOM_image_processing3 */
+     465, /* VK_QCOM_multiview_per_view_render_areas */
+     466, /* VK_QCOM_multiview_per_view_viewports */
+     467, /* VK_QCOM_queue_perf_hint */
+     468, /* VK_QCOM_render_pass_shader_resolve */
+     469, /* VK_QCOM_render_pass_store_ops */
+     470, /* VK_QCOM_render_pass_transform */
+     471, /* VK_QCOM_rotated_copy_commands */
+     472, /* VK_QCOM_shader_multiple_wait_queues */
+     473, /* VK_QCOM_tile_memory_heap */
+     474, /* VK_QCOM_tile_properties */
+     475, /* VK_QCOM_tile_shading */
+     476, /* VK_QCOM_ycbcr_degamma */
+     477, /* VK_QNX_external_memory_screen_buffer */
+     479, /* VK_SEC_amigo_profiling */
+     480, /* VK_SEC_pipeline_cache_incremental_mode */
+     481, /* VK_SEC_throttle_hint */
+     483, /* VK_VALVE_buffer_device_address_allocation_alignment */
+     484, /* VK_VALVE_descriptor_set_host_mapping */
+     485, /* VK_VALVE_fragment_density_map_layered */
+     486, /* VK_VALVE_mutable_descriptor_type */
+     487, /* VK_VALVE_shader_mixed_float_dot_product */
+     488, /* VK_VALVE_video_encode_rgb_conversion */
 };
 
 /* Extension PFN range table for vk. */
@@ -4690,8 +4705,8 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {   24,  303,    1 }, /* VK_AMD_shader_info */
     {  249,  304,    2 }, /* VK_KHR_dynamic_rendering */
     {  206,  306,    1 }, /* VK_GGP_stream_descriptor_surface */
-    {  409,  307,    1 }, /* VK_NV_external_memory_capabilities */
-    {  411,  308,    1 }, /* VK_NV_external_memory_win32 */
+    {  410,  307,    1 }, /* VK_NV_external_memory_capabilities */
+    {  412,  308,    1 }, /* VK_NV_external_memory_win32 */
     {  269,  309,    7 }, /* VK_KHR_get_physical_device_properties2 */
     {  243,  244,    4 }, /* VK_KHR_device_group */
     {  243,  316,    3 }, /* VK_KHR_device_group */
@@ -4708,7 +4723,7 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {   56,  334,    2 }, /* VK_EXT_conditional_rendering */
     {  240,  333,    1 }, /* VK_KHR_descriptor_update_template */
     {  240,  336,    3 }, /* VK_KHR_descriptor_update_template */
-    {  384,  339,    1 }, /* VK_NV_clip_space_w_scaling */
+    {  385,  339,    1 }, /* VK_NV_clip_space_w_scaling */
     {   78,  340,    1 }, /* VK_EXT_direct_mode_display */
     {   47,  341,    2 }, /* VK_EXT_acquire_xlib_display */
     {   82,  343,    1 }, /* VK_EXT_display_surface_counter */
@@ -4739,16 +4754,16 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {  228,  448,    2 }, /* VK_KHR_bind_memory2 */
     {  109,  450,    1 }, /* VK_EXT_image_drm_format_modifier */
     {  191,  451,    4 }, /* VK_EXT_validation_cache */
-    {  446,  455,    3 }, /* VK_NV_shading_rate_image */
-    {  434,  458,   12 }, /* VK_NV_ray_tracing */
+    {  447,  455,    3 }, /* VK_NV_shading_rate_image */
+    {  435,  458,   12 }, /* VK_NV_ray_tracing */
     {  284,  470,    1 }, /* VK_KHR_maintenance3 */
     {  247,  471,    2 }, /* VK_KHR_draw_indirect_count */
     {   89,  473,    1 }, /* VK_EXT_external_memory_host */
     {    4,  474,    2 }, /* VK_AMD_buffer_marker */
     {   54,  476,    2 }, /* VK_EXT_calibrated_timestamps */
-    {  425,  478,    3 }, /* VK_NV_mesh_shader */
-    {  441,  481,    2 }, /* VK_NV_scissor_exclusive */
-    {  400,  483,    3 }, /* VK_NV_device_diagnostic_checkpoints */
+    {  426,  478,    3 }, /* VK_NV_mesh_shader */
+    {  442,  481,    2 }, /* VK_NV_scissor_exclusive */
+    {  401,  483,    3 }, /* VK_NV_device_diagnostic_checkpoints */
     {  346,  486,    3 }, /* VK_KHR_timeline_semaphore */
     {  146,  489,    4 }, /* VK_EXT_present_timing */
     {  222,  493,    9 }, /* VK_INTEL_performance_query */
@@ -4760,8 +4775,8 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {   53,  509,    1 }, /* VK_EXT_buffer_device_address */
     {  189,  510,    1 }, /* VK_EXT_tooling_info */
     {  303,  511,    1 }, /* VK_KHR_present_wait */
-    {  389,  512,    1 }, /* VK_NV_cooperative_matrix */
-    {  395,  513,    1 }, /* VK_NV_coverage_reduction_mode */
+    {  390,  512,    1 }, /* VK_NV_cooperative_matrix */
+    {  396,  513,    1 }, /* VK_NV_coverage_reduction_mode */
     {   98,  514,    4 }, /* VK_EXT_full_screen_exclusive */
     {  103,  518,    1 }, /* VK_EXT_headless_surface */
     {  229,  519,    3 }, /* VK_KHR_buffer_device_address */
@@ -4773,20 +4788,20 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {  104,  544,    5 }, /* VK_EXT_host_image_copy */
     {  291,  549,    2 }, /* VK_KHR_map_memory2 */
     {  185,  551,    1 }, /* VK_EXT_swapchain_maintenance1 */
-    {  402,  552,    6 }, /* VK_NV_device_generated_commands */
+    {  403,  552,    6 }, /* VK_NV_device_generated_commands */
     {   65,  558,    1 }, /* VK_EXT_depth_bias_control */
     {   46,  559,    2 }, /* VK_EXT_acquire_drm_display */
     {  150,  561,    4 }, /* VK_EXT_private_data */
     {  362,  565,    3 }, /* VK_KHR_video_encode_queue */
-    {  464,  568,    1 }, /* VK_QCOM_queue_perf_hint */
-    {  396,  569,    6 }, /* VK_NV_cuda_kernel_launch */
-    {  472,  575,    3 }, /* VK_QCOM_tile_shading */
-    {  422,  578,    7 }, /* VK_NV_low_latency */
+    {  467,  568,    1 }, /* VK_QCOM_queue_perf_hint */
+    {  397,  569,    6 }, /* VK_NV_cuda_kernel_launch */
+    {  475,  575,    3 }, /* VK_QCOM_tile_shading */
+    {  423,  578,    7 }, /* VK_NV_low_latency */
     {  126,  585,    1 }, /* VK_EXT_metal_objects */
     {  345,  586,    6 }, /* VK_KHR_synchronization2 */
     {   71,  592,   11 }, /* VK_EXT_descriptor_buffer */
     {  241,  603,   22 }, /* VK_KHR_device_address_commands */
-    {  415,  625,    1 }, /* VK_NV_fragment_shading_rate_enums */
+    {  416,  625,    1 }, /* VK_NV_fragment_shading_rate_enums */
     {  125,  626,    3 }, /* VK_EXT_mesh_shader */
     {  233,  629,    6 }, /* VK_KHR_copy_commands2 */
     {  107,  548,    1 }, /* VK_EXT_image_compression_control */
@@ -4799,10 +4814,10 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {  201,  645,    5 }, /* VK_FUCHSIA_buffer_collection */
     {  216,  650,    2 }, /* VK_HUAWEI_subpass_shading */
     {  215,  652,    1 }, /* VK_HUAWEI_invocation_mask */
-    {  410,  653,    1 }, /* VK_NV_external_memory_rdma */
+    {  411,  653,    1 }, /* VK_NV_external_memory_rdma */
     {  141,  654,    1 }, /* VK_EXT_pipeline_properties */
     {   85,  655,    5 }, /* VK_EXT_extended_dynamic_state2 */
-    {  475,  660,    2 }, /* VK_QNX_screen_surface */
+    {  478,  660,    2 }, /* VK_QNX_screen_surface */
     {   55,  662,    1 }, /* VK_EXT_color_write_enable */
     {  307,  663,    1 }, /* VK_KHR_ray_tracing_maintenance1 */
     {  128,  664,    2 }, /* VK_EXT_multi_draw */
@@ -4811,61 +4826,62 @@ static const GloamPfnRange_t kExtPfnRanges_vk[] = {
     {  135,  682,    1 }, /* VK_EXT_pageable_device_local_memory */
     {  285,  683,    3 }, /* VK_KHR_maintenance4 */
     {   39,  686,    1 }, /* VK_ARM_scheduling_controls */
-    {  481,  687,    2 }, /* VK_VALVE_descriptor_set_host_mapping */
-    {  393,  689,    2 }, /* VK_NV_copy_memory_indirect */
-    {  424,  691,    2 }, /* VK_NV_memory_decompression */
-    {  403,  693,    3 }, /* VK_NV_device_generated_commands_compute */
-    {  451,  696,    2 }, /* VK_OHOS_external_memory */
-    {   86,  698,   31 }, /* VK_EXT_extended_dynamic_state3 */
-    {   44,  729,   11 }, /* VK_ARM_tensors */
-    {  169,  740,    2 }, /* VK_EXT_shader_module_identifier */
-    {  426,  742,    5 }, /* VK_NV_optical_flow */
-    {  286,  747,    4 }, /* VK_KHR_maintenance5 */
-    {    3,  751,    1 }, /* VK_AMD_anti_lag */
-    {  304,  752,    1 }, /* VK_KHR_present_wait2 */
+    {  484,  687,    2 }, /* VK_VALVE_descriptor_set_host_mapping */
+    {  394,  689,    2 }, /* VK_NV_copy_memory_indirect */
+    {  425,  691,    2 }, /* VK_NV_memory_decompression */
+    {  404,  693,    3 }, /* VK_NV_device_generated_commands_compute */
+    {  384,  696,    2 }, /* VK_NV_application_driver_state */
+    {  454,  698,    2 }, /* VK_OHOS_external_memory */
+    {   86,  700,   31 }, /* VK_EXT_extended_dynamic_state3 */
+    {   44,  731,   11 }, /* VK_ARM_tensors */
+    {  169,  742,    2 }, /* VK_EXT_shader_module_identifier */
+    {  427,  744,    5 }, /* VK_NV_optical_flow */
+    {  286,  749,    4 }, /* VK_KHR_maintenance5 */
+    {    3,  753,    1 }, /* VK_AMD_anti_lag */
+    {  304,  754,    1 }, /* VK_KHR_present_wait2 */
     {  170,  524,   12 }, /* VK_EXT_shader_object */
     {  170,  640,    1 }, /* VK_EXT_shader_object */
     {  170,  655,    5 }, /* VK_EXT_shader_object */
-    {  170,  698,   31 }, /* VK_EXT_shader_object */
-    {  170,  753,    5 }, /* VK_EXT_shader_object */
-    {  295,  758,    5 }, /* VK_KHR_pipeline_binary */
-    {  471,  763,    2 }, /* VK_QCOM_tile_properties */
-    {  343,  765,    1 }, /* VK_KHR_swapchain_maintenance1 */
-    {  392,  766,    3 }, /* VK_NV_cooperative_vector */
-    {  423,  769,    5 }, /* VK_NV_low_latency2 */
-    {  232,  774,    1 }, /* VK_KHR_cooperative_matrix */
-    {   30,  775,   11 }, /* VK_ARM_data_graph */
-    {   31,  786,    1 }, /* VK_ARM_data_graph_instruction_set_tosa */
-    {   49,  787,    1 }, /* VK_EXT_attachment_feedback_loop_dynamic_state */
-    {  474,  788,    1 }, /* VK_QNX_external_memory_screen_buffer */
-    {  277,  789,    1 }, /* VK_KHR_line_rasterization */
-    {  230,  790,    2 }, /* VK_KHR_calibrated_timestamps */
-    {  287,  792,    6 }, /* VK_KHR_maintenance6 */
-    {  470,  798,    1 }, /* VK_QCOM_tile_memory_heap */
-    {  234,  799,    2 }, /* VK_KHR_copy_memory_indirect */
-    {  123,  801,    2 }, /* VK_EXT_memory_decompression */
-    {  407,  803,    3 }, /* VK_NV_external_compute_queue */
-    {  385,  806,    2 }, /* VK_NV_cluster_acceleration_structure */
-    {  427,  808,    2 }, /* VK_NV_partitioned_acceleration_structure */
-    {   76,  810,    9 }, /* VK_EXT_device_generated_commands */
-    {  242,  819,    2 }, /* VK_KHR_device_fault */
-    {   66,  757,    1 }, /* VK_EXT_depth_clamp_control */
-    {  452,  821,    1 }, /* VK_OHOS_surface */
-    {  390,  822,    1 }, /* VK_NV_cooperative_matrix2 */
-    {   90,  823,    2 }, /* VK_EXT_external_memory_metal */
-    {   35,  825,    1 }, /* VK_ARM_performance_counters_by_region */
-    {   42,  826,    7 }, /* VK_ARM_shader_instrumentation */
-    {   95,  833,    1 }, /* VK_EXT_fragment_density_map_offset */
-    {   61,  834,    1 }, /* VK_EXT_custom_resolve */
-    {  280,  835,    1 }, /* VK_KHR_maintenance10 */
-    {   33,  786,    1 }, /* VK_ARM_data_graph_optical_flow */
-    {   33,  836,    1 }, /* VK_ARM_data_graph_optical_flow */
-    {  387,  837,    1 }, /* VK_NV_compute_occupancy_priority */
-    {   58,  838,    1 }, /* VK_EXT_cooperative_matrix_maintenance1 */
-    {  479,  839,    2 }, /* VK_SEC_ubm_surface */
-    {  420,  841,    4 }, /* VK_NV_internal_handle */
-    {  147,  845,    1 }, /* VK_EXT_primitive_restart_index */
-    {   59,  846,    3 }, /* VK_EXT_cooperative_vector */
+    {  170,  700,   31 }, /* VK_EXT_shader_object */
+    {  170,  755,    5 }, /* VK_EXT_shader_object */
+    {  295,  760,    5 }, /* VK_KHR_pipeline_binary */
+    {  474,  765,    2 }, /* VK_QCOM_tile_properties */
+    {  343,  767,    1 }, /* VK_KHR_swapchain_maintenance1 */
+    {  393,  768,    3 }, /* VK_NV_cooperative_vector */
+    {  424,  771,    5 }, /* VK_NV_low_latency2 */
+    {  232,  776,    1 }, /* VK_KHR_cooperative_matrix */
+    {   30,  777,   11 }, /* VK_ARM_data_graph */
+    {   31,  788,    1 }, /* VK_ARM_data_graph_instruction_set_tosa */
+    {   49,  789,    1 }, /* VK_EXT_attachment_feedback_loop_dynamic_state */
+    {  477,  790,    1 }, /* VK_QNX_external_memory_screen_buffer */
+    {  277,  791,    1 }, /* VK_KHR_line_rasterization */
+    {  230,  792,    2 }, /* VK_KHR_calibrated_timestamps */
+    {  287,  794,    6 }, /* VK_KHR_maintenance6 */
+    {  473,  800,    1 }, /* VK_QCOM_tile_memory_heap */
+    {  234,  801,    2 }, /* VK_KHR_copy_memory_indirect */
+    {  123,  803,    2 }, /* VK_EXT_memory_decompression */
+    {  408,  805,    3 }, /* VK_NV_external_compute_queue */
+    {  386,  808,    2 }, /* VK_NV_cluster_acceleration_structure */
+    {  428,  810,    2 }, /* VK_NV_partitioned_acceleration_structure */
+    {   76,  812,    9 }, /* VK_EXT_device_generated_commands */
+    {  242,  821,    2 }, /* VK_KHR_device_fault */
+    {   66,  759,    1 }, /* VK_EXT_depth_clamp_control */
+    {  455,  823,    1 }, /* VK_OHOS_surface */
+    {  391,  824,    1 }, /* VK_NV_cooperative_matrix2 */
+    {   90,  825,    2 }, /* VK_EXT_external_memory_metal */
+    {   35,  827,    1 }, /* VK_ARM_performance_counters_by_region */
+    {   42,  828,    7 }, /* VK_ARM_shader_instrumentation */
+    {   95,  835,    1 }, /* VK_EXT_fragment_density_map_offset */
+    {   61,  836,    1 }, /* VK_EXT_custom_resolve */
+    {  280,  837,    1 }, /* VK_KHR_maintenance10 */
+    {   33,  788,    1 }, /* VK_ARM_data_graph_optical_flow */
+    {   33,  838,    1 }, /* VK_ARM_data_graph_optical_flow */
+    {  388,  839,    1 }, /* VK_NV_compute_occupancy_priority */
+    {   58,  840,    1 }, /* VK_EXT_cooperative_matrix_maintenance1 */
+    {  482,  841,    2 }, /* VK_SEC_ubm_surface */
+    {  421,  843,    4 }, /* VK_NV_internal_handle */
+    {  147,  847,    1 }, /* VK_EXT_primitive_restart_index */
+    {   59,  848,    3 }, /* VK_EXT_cooperative_vector */
 };
 
 /* Search pre-baked kExtHashes_Vulkan against each scope's sorted driver hash
