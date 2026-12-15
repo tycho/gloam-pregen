@@ -3,7 +3,7 @@
  *
  *   gloam --api gl:core,gles2,egl --merge --fetch --out-path gl-egl --quiet c --alias --loader
  *
- * Extensions: all (223 included)
+ * Extensions: all (224 included)
  *
  * Copyright (c) 2026 Steven Noonan
  * SPDX-License-Identifier: MIT
@@ -22,8 +22,8 @@
  *
  * Generated from the following upstream sources:
  *
- *   angle/angle (6d3ed8b)
- *     scripts/egl_angle_ext.xml (blob 8e05529)
+ *   angle/angle (213d6c2)
+ *     scripts/egl_angle_ext.xml (blob ae2c737)
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
  *   KhronosGroup/EGL-Registry (00de6df)
@@ -219,7 +219,7 @@ GloamEGLContext gloam_egl_context = { 0 };
  * plus one relocation entry (~24 bytes in PIC builds) per command compared to
  * the traditional const char * const [] approach.
  */
-static const uint32_t kFnCount_EGL = 182;
+static const uint32_t kFnCount_EGL = 183;
 
 static const char kFnNameData_EGL[] =
     /*     0 */ "eglChooseConfig\0"
@@ -394,16 +394,17 @@ static const char kFnNameData_EGL[] =
     /*  3929 */ "eglProgramCacheQueryANGLE\0"
     /*  3955 */ "eglProgramCacheResizeANGLE\0"
     /*  3982 */ "eglWaitUntilWorkScheduledANGLE\0"
-    /*  4013 */ "eglPrepareSwapBuffersANGLE\0"
-    /*  4040 */ "eglForceGPUSwitchANGLE\0"
-    /*  4063 */ "eglHandleGPUSwitchANGLE\0"
-    /*  4087 */ "eglReacquireHighPowerGPUANGLE\0"
-    /*  4117 */ "eglReleaseHighPowerGPUANGLE\0"
-    /*  4145 */ "eglExportVkImageANGLE\0"
-    /*  4167 */ "eglLockVulkanQueueANGLE\0"
-    /*  4191 */ "eglUnlockVulkanQueueANGLE\0"
-    /*  4217 */ "eglCopyMetalSharedEventANGLE\0"
-    /*  4246 */ "eglSetValidationEnabledANGLE\0"
+    /*  4013 */ "eglLoseDeviceANGLE\0"
+    /*  4032 */ "eglPrepareSwapBuffersANGLE\0"
+    /*  4059 */ "eglForceGPUSwitchANGLE\0"
+    /*  4082 */ "eglHandleGPUSwitchANGLE\0"
+    /*  4106 */ "eglReacquireHighPowerGPUANGLE\0"
+    /*  4136 */ "eglReleaseHighPowerGPUANGLE\0"
+    /*  4164 */ "eglExportVkImageANGLE\0"
+    /*  4186 */ "eglLockVulkanQueueANGLE\0"
+    /*  4210 */ "eglUnlockVulkanQueueANGLE\0"
+    /*  4236 */ "eglCopyMetalSharedEventANGLE\0"
+    /*  4265 */ "eglSetValidationEnabledANGLE\0"
 ;
 static const uint16_t kFnNameOffsets_EGL[] = {
     /*    0 */     0, /* eglChooseConfig */
@@ -578,16 +579,17 @@ static const uint16_t kFnNameOffsets_EGL[] = {
     /*  169 */  3929, /* eglProgramCacheQueryANGLE */
     /*  170 */  3955, /* eglProgramCacheResizeANGLE */
     /*  171 */  3982, /* eglWaitUntilWorkScheduledANGLE */
-    /*  172 */  4013, /* eglPrepareSwapBuffersANGLE */
-    /*  173 */  4040, /* eglForceGPUSwitchANGLE */
-    /*  174 */  4063, /* eglHandleGPUSwitchANGLE */
-    /*  175 */  4087, /* eglReacquireHighPowerGPUANGLE */
-    /*  176 */  4117, /* eglReleaseHighPowerGPUANGLE */
-    /*  177 */  4145, /* eglExportVkImageANGLE */
-    /*  178 */  4167, /* eglLockVulkanQueueANGLE */
-    /*  179 */  4191, /* eglUnlockVulkanQueueANGLE */
-    /*  180 */  4217, /* eglCopyMetalSharedEventANGLE */
-    /*  181 */  4246 /* eglSetValidationEnabledANGLE */
+    /*  172 */  4013, /* eglLoseDeviceANGLE */
+    /*  173 */  4032, /* eglPrepareSwapBuffersANGLE */
+    /*  174 */  4059, /* eglForceGPUSwitchANGLE */
+    /*  175 */  4082, /* eglHandleGPUSwitchANGLE */
+    /*  176 */  4106, /* eglReacquireHighPowerGPUANGLE */
+    /*  177 */  4136, /* eglReleaseHighPowerGPUANGLE */
+    /*  178 */  4164, /* eglExportVkImageANGLE */
+    /*  179 */  4186, /* eglLockVulkanQueueANGLE */
+    /*  180 */  4210, /* eglUnlockVulkanQueueANGLE */
+    /*  181 */  4236, /* eglCopyMetalSharedEventANGLE */
+    /*  182 */  4265 /* eglSetValidationEnabledANGLE */
 };
 /* ---- Extension hash table ------------------------------------------------
    One XXH3-64 hash per extension, in extArray index order.
@@ -631,191 +633,192 @@ static const uint64_t kExtHashes_EGL[] = {
     /*   35 */ 0x18d0970ca7b4c268ULL, /* EGL_ANGLE_global_fence_sync */
     /*   36 */ 0x8247503770574a19ULL, /* EGL_ANGLE_iosurface_client_buffer */
     /*   37 */ 0x2050b7157f814d10ULL, /* EGL_ANGLE_keyed_mutex */
-    /*   38 */ 0x3385337af72503e9ULL, /* EGL_ANGLE_memory_usage_report */
-    /*   39 */ 0x1c79535a56a7c3daULL, /* EGL_ANGLE_metal_commands_scheduled_sync */
-    /*   40 */ 0x5027858c4c30d226ULL, /* EGL_ANGLE_metal_create_context_ownership_identity */
-    /*   41 */ 0x6e333abff6cec928ULL, /* EGL_ANGLE_metal_shared_event_sync */
-    /*   42 */ 0xea85ee216b66aed6ULL, /* EGL_ANGLE_metal_texture_client_buffer */
-    /*   43 */ 0x69ec6f07eb567773ULL, /* EGL_ANGLE_no_error */
-    /*   44 */ 0x0e642f860b2670f4ULL, /* EGL_ANGLE_platform_angle */
-    /*   45 */ 0xb3c6378facb30b47ULL, /* EGL_ANGLE_platform_angle_d3d */
-    /*   46 */ 0x67363c4648bf01a6ULL, /* EGL_ANGLE_platform_angle_d3d11on12 */
-    /*   47 */ 0x7404e65415e0cf49ULL, /* EGL_ANGLE_platform_angle_d3d_luid */
-    /*   48 */ 0x1d4a1428061a339aULL, /* EGL_ANGLE_platform_angle_device_id */
-    /*   49 */ 0xbe47353c1f13390bULL, /* EGL_ANGLE_platform_angle_device_type_egl */
-    /*   50 */ 0xe9d3e98ad0d51659ULL, /* EGL_ANGLE_platform_angle_device_type_swiftshader */
-    /*   51 */ 0x98c1482cf6675807ULL, /* EGL_ANGLE_platform_angle_metal */
-    /*   52 */ 0x6ab80514da15b6f9ULL, /* EGL_ANGLE_platform_angle_null */
-    /*   53 */ 0xb419931c39c7f38aULL, /* EGL_ANGLE_platform_angle_opengl */
-    /*   54 */ 0xb2ad9cccda275eb4ULL, /* EGL_ANGLE_platform_angle_vulkan */
-    /*   55 */ 0x76ecae883c1293e2ULL, /* EGL_ANGLE_platform_angle_vulkan_device_uuid */
-    /*   56 */ 0x2d155ccb3d2e416dULL, /* EGL_ANGLE_platform_angle_webgpu */
-    /*   57 */ 0xaf2ad94baa465742ULL, /* EGL_ANGLE_power_preference */
-    /*   58 */ 0x41534601630f79ceULL, /* EGL_ANGLE_prepare_swap_buffers */
-    /*   59 */ 0x15c4d55f4f359f01ULL, /* EGL_ANGLE_program_cache_control */
-    /*   60 */ 0xe0559e32c3609228ULL, /* EGL_ANGLE_query_renderer_strings */
-    /*   61 */ 0x655dcac0071412b7ULL, /* EGL_ANGLE_query_surface_pointer */
-    /*   62 */ 0xbec48c7959021479ULL, /* EGL_ANGLE_robust_resource_initialization */
-    /*   63 */ 0x9e02c97224491c29ULL, /* EGL_ANGLE_stream_producer_d3d_texture */
-    /*   64 */ 0x460ce0075e78a2bdULL, /* EGL_ANGLE_surface_d3d_texture_2d_share_handle */
-    /*   65 */ 0xa388335593ecba25ULL, /* EGL_ANGLE_surface_orientation */
-    /*   66 */ 0xcbc83f2fb8143390ULL, /* EGL_ANGLE_sync_control_rate */
-    /*   67 */ 0x9b7afb42d23ff24aULL, /* EGL_ANGLE_vulkan_display */
-    /*   68 */ 0x3b9d20f1e7cea30cULL, /* EGL_ANGLE_vulkan_image */
-    /*   69 */ 0x32f27a4c7977f1ccULL, /* EGL_ANGLE_wait_until_work_scheduled */
-    /*   70 */ 0x584d724a2585416bULL, /* EGL_ANGLE_window_fixed_size */
-    /*   71 */ 0x7fd85a1fe267fe03ULL, /* EGL_ANGLE_x11_visual */
-    /*   72 */ 0x79e92599e5906543ULL, /* EGL_ARM_image_format */
-    /*   73 */ 0xe6b4aba5bdfeb761ULL, /* EGL_ARM_implicit_external_sync */
-    /*   74 */ 0xae00b1c9df43676fULL, /* EGL_ARM_pixmap_multisample_discard */
-    /*   75 */ 0xff8aede3988df0ecULL, /* EGL_CHROMIUM_sync_control */
-    /*   76 */ 0x9c662d7d2c258a50ULL, /* EGL_EXT_bind_to_front */
-    /*   77 */ 0x2aa08328d074a816ULL, /* EGL_EXT_buffer_age */
-    /*   78 */ 0xa31e0274c2bcafb4ULL, /* EGL_EXT_client_extensions */
-    /*   79 */ 0x0391123aa67cc9fdULL, /* EGL_EXT_client_sync */
-    /*   80 */ 0x7ad217dadabe87ccULL, /* EGL_EXT_compositor */
-    /*   81 */ 0x7a089e984094346aULL, /* EGL_EXT_config_select_group */
-    /*   82 */ 0x7150da6f49b30f3eULL, /* EGL_EXT_create_context_robustness */
-    /*   83 */ 0x2f6c882c1eab9296ULL, /* EGL_EXT_device_base */
-    /*   84 */ 0x25ef29d5ba78dacbULL, /* EGL_EXT_device_drm */
-    /*   85 */ 0x85d84ed980a0f6c3ULL, /* EGL_EXT_device_drm_render_node */
-    /*   86 */ 0xbf886c3682e570aaULL, /* EGL_EXT_device_enumeration */
-    /*   87 */ 0xbb95b050ecd18b71ULL, /* EGL_EXT_device_openwf */
-    /*   88 */ 0x25e4685edc9371c5ULL, /* EGL_EXT_device_persistent_id */
-    /*   89 */ 0x4c3836479bf75ba3ULL, /* EGL_EXT_device_query */
-    /*   90 */ 0x0ec61ed2c29b6b7eULL, /* EGL_EXT_device_query_name */
-    /*   91 */ 0xf8f8a54f12fe9ca2ULL, /* EGL_EXT_device_type */
-    /*   92 */ 0xdbf00a0a59a03004ULL, /* EGL_EXT_display_alloc */
-    /*   93 */ 0x1a98bf220bf010e1ULL, /* EGL_EXT_explicit_device */
-    /*   94 */ 0x375b95889c713c9aULL, /* EGL_EXT_gl_colorspace_bt2020_hlg */
-    /*   95 */ 0x5091e9def2327eeaULL, /* EGL_EXT_gl_colorspace_bt2020_linear */
-    /*   96 */ 0xfc5bf7ce45097f02ULL, /* EGL_EXT_gl_colorspace_bt2020_pq */
-    /*   97 */ 0xd63b77d8efe7c73eULL, /* EGL_EXT_gl_colorspace_display_p3 */
-    /*   98 */ 0x24c124c0512e760aULL, /* EGL_EXT_gl_colorspace_display_p3_linear */
-    /*   99 */ 0x46817a7a0934b21aULL, /* EGL_EXT_gl_colorspace_display_p3_passthrough */
-    /*  100 */ 0x01e6ab8e204224c3ULL, /* EGL_EXT_gl_colorspace_scrgb */
-    /*  101 */ 0x9d59eeae4c92e9f7ULL, /* EGL_EXT_gl_colorspace_scrgb_linear */
-    /*  102 */ 0x0c3a9519d769be90ULL, /* EGL_EXT_image_dma_buf_import */
-    /*  103 */ 0xa09fd39f9f1158a7ULL, /* EGL_EXT_image_dma_buf_import_modifiers */
-    /*  104 */ 0x476226fa1413890aULL, /* EGL_EXT_image_gl_colorspace */
-    /*  105 */ 0xa5c94b3fdd6261daULL, /* EGL_EXT_image_implicit_sync_control */
-    /*  106 */ 0x9f0bdd4dde93e968ULL, /* EGL_EXT_multiview_window */
-    /*  107 */ 0xd324b54bf6a35048ULL, /* EGL_EXT_output_base */
-    /*  108 */ 0x0659adf490093fcbULL, /* EGL_EXT_output_drm */
-    /*  109 */ 0x53a0e0b8eb5f3f00ULL, /* EGL_EXT_output_openwf */
-    /*  110 */ 0xefb059a6e6841776ULL, /* EGL_EXT_pixel_format_float */
-    /*  111 */ 0xa841b196d3768c24ULL, /* EGL_EXT_platform_base */
-    /*  112 */ 0x8df4a934a55860dbULL, /* EGL_EXT_platform_device */
-    /*  113 */ 0x27716290eb920120ULL, /* EGL_EXT_platform_wayland */
-    /*  114 */ 0xe548f3fc71409c63ULL, /* EGL_EXT_platform_x11 */
-    /*  115 */ 0x6b5d9de25dfe7ebaULL, /* EGL_EXT_platform_xcb */
-    /*  116 */ 0x5e7a56764d6c44b1ULL, /* EGL_EXT_present_opaque */
-    /*  117 */ 0x91cb4ebfba10a35fULL, /* EGL_EXT_protected_content */
-    /*  118 */ 0x83f096c0f29ebb18ULL, /* EGL_EXT_protected_surface */
-    /*  119 */ 0xfd8d9ef9e9360c00ULL, /* EGL_EXT_query_reset_notification_strategy */
-    /*  120 */ 0xfbac73bd87a06d67ULL, /* EGL_EXT_stream_consumer_egloutput */
-    /*  121 */ 0x5654a8bc12eeebabULL, /* EGL_EXT_surface_CTA861_3_metadata */
-    /*  122 */ 0x283ef3c9e93fa780ULL, /* EGL_EXT_surface_SMPTE2086_metadata */
-    /*  123 */ 0x46e2ba77cc14c6daULL, /* EGL_EXT_surface_compression */
-    /*  124 */ 0xff56e7e2acee3106ULL, /* EGL_EXT_swap_buffers_with_damage */
-    /*  125 */ 0xe9a8fd25dbf20885ULL, /* EGL_EXT_swap_tearing_hint */
-    /*  126 */ 0x42a3ca98a3fcecb6ULL, /* EGL_EXT_sync_reuse */
-    /*  127 */ 0x451b691d8d24df6cULL, /* EGL_EXT_yuv_surface */
-    /*  128 */ 0xdaf189f7653009bfULL, /* EGL_HI_clientpixmap */
-    /*  129 */ 0x066d89176cab3c2cULL, /* EGL_HI_colorformats */
-    /*  130 */ 0x0a76d8252afa230aULL, /* EGL_IMG_context_priority */
-    /*  131 */ 0x7084567bc80e8320ULL, /* EGL_IMG_image_plane_attribs */
-    /*  132 */ 0x0b5d7506753789deULL, /* EGL_KHR_cl_event */
-    /*  133 */ 0x70fce70cba139c12ULL, /* EGL_KHR_cl_event2 */
-    /*  134 */ 0xef7264f8eef3335bULL, /* EGL_KHR_client_get_all_proc_addresses */
-    /*  135 */ 0x270d8abedb2d3a6dULL, /* EGL_KHR_config_attribs */
-    /*  136 */ 0xda20b827ff8ca001ULL, /* EGL_KHR_context_flush_control */
-    /*  137 */ 0x4e16c8c1f6a8131cULL, /* EGL_KHR_create_context */
-    /*  138 */ 0x7b8ef4b379c8f0fdULL, /* EGL_KHR_create_context_no_error */
-    /*  139 */ 0x5b61d2012f7861b3ULL, /* EGL_KHR_debug */
-    /*  140 */ 0xfb4d4422d07bc81cULL, /* EGL_KHR_display_reference */
-    /*  141 */ 0x3fc685858cb02200ULL, /* EGL_KHR_fence_sync */
-    /*  142 */ 0xcc74201669ca5b5dULL, /* EGL_KHR_get_all_proc_addresses */
-    /*  143 */ 0x0089c927779cc6efULL, /* EGL_KHR_gl_colorspace */
-    /*  144 */ 0xf2fdf97c1361d5d7ULL, /* EGL_KHR_gl_renderbuffer_image */
-    /*  145 */ 0x16756bf4b09c5e40ULL, /* EGL_KHR_gl_texture_2D_image */
-    /*  146 */ 0x38fe09b43c8ef819ULL, /* EGL_KHR_gl_texture_3D_image */
-    /*  147 */ 0x8da10d2afff88da2ULL, /* EGL_KHR_gl_texture_cubemap_image */
-    /*  148 */ 0x871bd75821391394ULL, /* EGL_KHR_image */
-    /*  149 */ 0xa2aecd33728540cbULL, /* EGL_KHR_image_base */
-    /*  150 */ 0x6d3e7071805da5a8ULL, /* EGL_KHR_image_pixmap */
-    /*  151 */ 0xd1965fc59df1967cULL, /* EGL_KHR_lock_surface */
-    /*  152 */ 0x607598bc0d7426f5ULL, /* EGL_KHR_lock_surface2 */
-    /*  153 */ 0xc5c0850bfdef920fULL, /* EGL_KHR_lock_surface3 */
-    /*  154 */ 0xf2c65c6b58412a19ULL, /* EGL_KHR_mutable_render_buffer */
-    /*  155 */ 0xb04bf399be660bcaULL, /* EGL_KHR_no_config_context */
-    /*  156 */ 0xbf10c896f39ac381ULL, /* EGL_KHR_partial_update */
-    /*  157 */ 0x1b60d04af505e88cULL, /* EGL_KHR_platform_android */
-    /*  158 */ 0x92732717613804d7ULL, /* EGL_KHR_platform_gbm */
-    /*  159 */ 0xa9c339bb0bd9f8ffULL, /* EGL_KHR_platform_wayland */
-    /*  160 */ 0xb95b474e87d914c0ULL, /* EGL_KHR_platform_x11 */
-    /*  161 */ 0x3e707e46a988246fULL, /* EGL_KHR_reusable_sync */
-    /*  162 */ 0x16184f4f924509efULL, /* EGL_KHR_stream */
-    /*  163 */ 0x9d0b59cf206f7842ULL, /* EGL_KHR_stream_attrib */
-    /*  164 */ 0xd9b572ac9eb89474ULL, /* EGL_KHR_stream_consumer_gltexture */
-    /*  165 */ 0x6e523fb6f05a3d29ULL, /* EGL_KHR_stream_cross_process_fd */
-    /*  166 */ 0x3114241b811aadf2ULL, /* EGL_KHR_stream_fifo */
-    /*  167 */ 0x4e02a91ae238a029ULL, /* EGL_KHR_stream_producer_aldatalocator */
-    /*  168 */ 0x75e923758d9b47fbULL, /* EGL_KHR_stream_producer_eglsurface */
-    /*  169 */ 0x98778891a458759fULL, /* EGL_KHR_surfaceless_context */
-    /*  170 */ 0x836da10ce92250efULL, /* EGL_KHR_swap_buffers_with_damage */
-    /*  171 */ 0xc795b75646aecc5bULL, /* EGL_KHR_vg_parent_image */
-    /*  172 */ 0x76eb9817e8dc6c57ULL, /* EGL_KHR_wait_sync */
-    /*  173 */ 0x8a02851eceb4e60bULL, /* EGL_MESA_drm_image */
-    /*  174 */ 0xff40140d7e6b5b22ULL, /* EGL_MESA_image_dma_buf_export */
-    /*  175 */ 0xcbf9865290d1d737ULL, /* EGL_MESA_platform_gbm */
-    /*  176 */ 0xa718f1a00dfc77b2ULL, /* EGL_MESA_platform_surfaceless */
-    /*  177 */ 0x205a0c44642ecfe4ULL, /* EGL_MESA_query_driver */
-    /*  178 */ 0xc6c6646757ff2eb0ULL, /* EGL_NOK_swap_region */
-    /*  179 */ 0xcacecd1071a7c53dULL, /* EGL_NOK_swap_region2 */
-    /*  180 */ 0x140a1d4d56e89998ULL, /* EGL_NOK_texture_from_pixmap */
-    /*  181 */ 0x53d1f2866df11721ULL, /* EGL_NV_3dvision_surface */
-    /*  182 */ 0x87d534f485d23e03ULL, /* EGL_NV_context_priority_realtime */
-    /*  183 */ 0x29d02d6b41d01c44ULL, /* EGL_NV_coverage_sample */
-    /*  184 */ 0xbf4228511c15c43eULL, /* EGL_NV_coverage_sample_resolve */
-    /*  185 */ 0xba24ab7c282aa98cULL, /* EGL_NV_cuda_event */
-    /*  186 */ 0x4f20169819f31a19ULL, /* EGL_NV_depth_nonlinear */
-    /*  187 */ 0xb32a3dd6b03226f2ULL, /* EGL_NV_device_cuda */
-    /*  188 */ 0x797c903a522c4c75ULL, /* EGL_NV_native_query */
-    /*  189 */ 0xb151fe3f08ba15f6ULL, /* EGL_NV_post_convert_rounding */
-    /*  190 */ 0xaad3806034d0954dULL, /* EGL_NV_post_sub_buffer */
-    /*  191 */ 0x37a228d0850f64a1ULL, /* EGL_NV_quadruple_buffer */
-    /*  192 */ 0x74855b1caf0bb727ULL, /* EGL_NV_robustness_video_memory_purge */
-    /*  193 */ 0x2db9bc2b87115201ULL, /* EGL_NV_stream_consumer_eglimage */
-    /*  194 */ 0xd01bc63b758f4cb9ULL, /* EGL_NV_stream_consumer_eglimage_use_scanout_attrib */
-    /*  195 */ 0x2baced719176deedULL, /* EGL_NV_stream_consumer_gltexture_yuv */
-    /*  196 */ 0xfc105cd6c3f68dbeULL, /* EGL_NV_stream_cross_display */
-    /*  197 */ 0x363e000d3383a473ULL, /* EGL_NV_stream_cross_object */
-    /*  198 */ 0xac63132cd757c637ULL, /* EGL_NV_stream_cross_partition */
-    /*  199 */ 0x2821ab7eeb491706ULL, /* EGL_NV_stream_cross_process */
-    /*  200 */ 0x97b15fd0e09adf80ULL, /* EGL_NV_stream_cross_system */
-    /*  201 */ 0x7ae84605ae3ae44aULL, /* EGL_NV_stream_dma */
-    /*  202 */ 0x450721831a3bcf73ULL, /* EGL_NV_stream_fifo_next */
-    /*  203 */ 0x5dd63931ba6563fbULL, /* EGL_NV_stream_fifo_synchronous */
-    /*  204 */ 0x33597e019cc7811dULL, /* EGL_NV_stream_flush */
-    /*  205 */ 0x0c5d5d4b9e76b0d3ULL, /* EGL_NV_stream_frame_limits */
-    /*  206 */ 0xd899fb78ae205e27ULL, /* EGL_NV_stream_metadata */
-    /*  207 */ 0xcb6e884a7e412a07ULL, /* EGL_NV_stream_origin */
-    /*  208 */ 0x817f41736f96de51ULL, /* EGL_NV_stream_remote */
-    /*  209 */ 0x6ad8d08948340894ULL, /* EGL_NV_stream_reset */
-    /*  210 */ 0xb46eaf4ddee294f4ULL, /* EGL_NV_stream_socket */
-    /*  211 */ 0x7d669bb43a324d63ULL, /* EGL_NV_stream_socket_inet */
-    /*  212 */ 0x55bf7befb5997e09ULL, /* EGL_NV_stream_socket_unix */
-    /*  213 */ 0xdfb98789892372ebULL, /* EGL_NV_stream_sync */
-    /*  214 */ 0x5557f40f2ef2066cULL, /* EGL_NV_sync */
-    /*  215 */ 0xe1a6732356a0f69fULL, /* EGL_NV_system_time */
-    /*  216 */ 0xf2ec54e65029ed17ULL, /* EGL_NV_triple_buffer */
-    /*  217 */ 0xaf15d314b7e55c0fULL, /* EGL_QNX_image_native_buffer */
-    /*  218 */ 0x8efc13d2448ab5b1ULL, /* EGL_QNX_platform_screen */
-    /*  219 */ 0x71dbd1513b2ad7e5ULL, /* EGL_TIZEN_image_native_buffer */
-    /*  220 */ 0x6d7cb4f9ba09cb5dULL, /* EGL_TIZEN_image_native_surface */
-    /*  221 */ 0xc81b6f913740e456ULL, /* EGL_WL_bind_wayland_display */
-    /*  222 */ 0xa3002402543e70a5ULL  /* EGL_WL_create_wayland_buffer_from_image */
+    /*   38 */ 0x2a73bd2198fc4bbbULL, /* EGL_ANGLE_lose_device */
+    /*   39 */ 0x3385337af72503e9ULL, /* EGL_ANGLE_memory_usage_report */
+    /*   40 */ 0x1c79535a56a7c3daULL, /* EGL_ANGLE_metal_commands_scheduled_sync */
+    /*   41 */ 0x5027858c4c30d226ULL, /* EGL_ANGLE_metal_create_context_ownership_identity */
+    /*   42 */ 0x6e333abff6cec928ULL, /* EGL_ANGLE_metal_shared_event_sync */
+    /*   43 */ 0xea85ee216b66aed6ULL, /* EGL_ANGLE_metal_texture_client_buffer */
+    /*   44 */ 0x69ec6f07eb567773ULL, /* EGL_ANGLE_no_error */
+    /*   45 */ 0x0e642f860b2670f4ULL, /* EGL_ANGLE_platform_angle */
+    /*   46 */ 0xb3c6378facb30b47ULL, /* EGL_ANGLE_platform_angle_d3d */
+    /*   47 */ 0x67363c4648bf01a6ULL, /* EGL_ANGLE_platform_angle_d3d11on12 */
+    /*   48 */ 0x7404e65415e0cf49ULL, /* EGL_ANGLE_platform_angle_d3d_luid */
+    /*   49 */ 0x1d4a1428061a339aULL, /* EGL_ANGLE_platform_angle_device_id */
+    /*   50 */ 0xbe47353c1f13390bULL, /* EGL_ANGLE_platform_angle_device_type_egl */
+    /*   51 */ 0xe9d3e98ad0d51659ULL, /* EGL_ANGLE_platform_angle_device_type_swiftshader */
+    /*   52 */ 0x98c1482cf6675807ULL, /* EGL_ANGLE_platform_angle_metal */
+    /*   53 */ 0x6ab80514da15b6f9ULL, /* EGL_ANGLE_platform_angle_null */
+    /*   54 */ 0xb419931c39c7f38aULL, /* EGL_ANGLE_platform_angle_opengl */
+    /*   55 */ 0xb2ad9cccda275eb4ULL, /* EGL_ANGLE_platform_angle_vulkan */
+    /*   56 */ 0x76ecae883c1293e2ULL, /* EGL_ANGLE_platform_angle_vulkan_device_uuid */
+    /*   57 */ 0x2d155ccb3d2e416dULL, /* EGL_ANGLE_platform_angle_webgpu */
+    /*   58 */ 0xaf2ad94baa465742ULL, /* EGL_ANGLE_power_preference */
+    /*   59 */ 0x41534601630f79ceULL, /* EGL_ANGLE_prepare_swap_buffers */
+    /*   60 */ 0x15c4d55f4f359f01ULL, /* EGL_ANGLE_program_cache_control */
+    /*   61 */ 0xe0559e32c3609228ULL, /* EGL_ANGLE_query_renderer_strings */
+    /*   62 */ 0x655dcac0071412b7ULL, /* EGL_ANGLE_query_surface_pointer */
+    /*   63 */ 0xbec48c7959021479ULL, /* EGL_ANGLE_robust_resource_initialization */
+    /*   64 */ 0x9e02c97224491c29ULL, /* EGL_ANGLE_stream_producer_d3d_texture */
+    /*   65 */ 0x460ce0075e78a2bdULL, /* EGL_ANGLE_surface_d3d_texture_2d_share_handle */
+    /*   66 */ 0xa388335593ecba25ULL, /* EGL_ANGLE_surface_orientation */
+    /*   67 */ 0xcbc83f2fb8143390ULL, /* EGL_ANGLE_sync_control_rate */
+    /*   68 */ 0x9b7afb42d23ff24aULL, /* EGL_ANGLE_vulkan_display */
+    /*   69 */ 0x3b9d20f1e7cea30cULL, /* EGL_ANGLE_vulkan_image */
+    /*   70 */ 0x32f27a4c7977f1ccULL, /* EGL_ANGLE_wait_until_work_scheduled */
+    /*   71 */ 0x584d724a2585416bULL, /* EGL_ANGLE_window_fixed_size */
+    /*   72 */ 0x7fd85a1fe267fe03ULL, /* EGL_ANGLE_x11_visual */
+    /*   73 */ 0x79e92599e5906543ULL, /* EGL_ARM_image_format */
+    /*   74 */ 0xe6b4aba5bdfeb761ULL, /* EGL_ARM_implicit_external_sync */
+    /*   75 */ 0xae00b1c9df43676fULL, /* EGL_ARM_pixmap_multisample_discard */
+    /*   76 */ 0xff8aede3988df0ecULL, /* EGL_CHROMIUM_sync_control */
+    /*   77 */ 0x9c662d7d2c258a50ULL, /* EGL_EXT_bind_to_front */
+    /*   78 */ 0x2aa08328d074a816ULL, /* EGL_EXT_buffer_age */
+    /*   79 */ 0xa31e0274c2bcafb4ULL, /* EGL_EXT_client_extensions */
+    /*   80 */ 0x0391123aa67cc9fdULL, /* EGL_EXT_client_sync */
+    /*   81 */ 0x7ad217dadabe87ccULL, /* EGL_EXT_compositor */
+    /*   82 */ 0x7a089e984094346aULL, /* EGL_EXT_config_select_group */
+    /*   83 */ 0x7150da6f49b30f3eULL, /* EGL_EXT_create_context_robustness */
+    /*   84 */ 0x2f6c882c1eab9296ULL, /* EGL_EXT_device_base */
+    /*   85 */ 0x25ef29d5ba78dacbULL, /* EGL_EXT_device_drm */
+    /*   86 */ 0x85d84ed980a0f6c3ULL, /* EGL_EXT_device_drm_render_node */
+    /*   87 */ 0xbf886c3682e570aaULL, /* EGL_EXT_device_enumeration */
+    /*   88 */ 0xbb95b050ecd18b71ULL, /* EGL_EXT_device_openwf */
+    /*   89 */ 0x25e4685edc9371c5ULL, /* EGL_EXT_device_persistent_id */
+    /*   90 */ 0x4c3836479bf75ba3ULL, /* EGL_EXT_device_query */
+    /*   91 */ 0x0ec61ed2c29b6b7eULL, /* EGL_EXT_device_query_name */
+    /*   92 */ 0xf8f8a54f12fe9ca2ULL, /* EGL_EXT_device_type */
+    /*   93 */ 0xdbf00a0a59a03004ULL, /* EGL_EXT_display_alloc */
+    /*   94 */ 0x1a98bf220bf010e1ULL, /* EGL_EXT_explicit_device */
+    /*   95 */ 0x375b95889c713c9aULL, /* EGL_EXT_gl_colorspace_bt2020_hlg */
+    /*   96 */ 0x5091e9def2327eeaULL, /* EGL_EXT_gl_colorspace_bt2020_linear */
+    /*   97 */ 0xfc5bf7ce45097f02ULL, /* EGL_EXT_gl_colorspace_bt2020_pq */
+    /*   98 */ 0xd63b77d8efe7c73eULL, /* EGL_EXT_gl_colorspace_display_p3 */
+    /*   99 */ 0x24c124c0512e760aULL, /* EGL_EXT_gl_colorspace_display_p3_linear */
+    /*  100 */ 0x46817a7a0934b21aULL, /* EGL_EXT_gl_colorspace_display_p3_passthrough */
+    /*  101 */ 0x01e6ab8e204224c3ULL, /* EGL_EXT_gl_colorspace_scrgb */
+    /*  102 */ 0x9d59eeae4c92e9f7ULL, /* EGL_EXT_gl_colorspace_scrgb_linear */
+    /*  103 */ 0x0c3a9519d769be90ULL, /* EGL_EXT_image_dma_buf_import */
+    /*  104 */ 0xa09fd39f9f1158a7ULL, /* EGL_EXT_image_dma_buf_import_modifiers */
+    /*  105 */ 0x476226fa1413890aULL, /* EGL_EXT_image_gl_colorspace */
+    /*  106 */ 0xa5c94b3fdd6261daULL, /* EGL_EXT_image_implicit_sync_control */
+    /*  107 */ 0x9f0bdd4dde93e968ULL, /* EGL_EXT_multiview_window */
+    /*  108 */ 0xd324b54bf6a35048ULL, /* EGL_EXT_output_base */
+    /*  109 */ 0x0659adf490093fcbULL, /* EGL_EXT_output_drm */
+    /*  110 */ 0x53a0e0b8eb5f3f00ULL, /* EGL_EXT_output_openwf */
+    /*  111 */ 0xefb059a6e6841776ULL, /* EGL_EXT_pixel_format_float */
+    /*  112 */ 0xa841b196d3768c24ULL, /* EGL_EXT_platform_base */
+    /*  113 */ 0x8df4a934a55860dbULL, /* EGL_EXT_platform_device */
+    /*  114 */ 0x27716290eb920120ULL, /* EGL_EXT_platform_wayland */
+    /*  115 */ 0xe548f3fc71409c63ULL, /* EGL_EXT_platform_x11 */
+    /*  116 */ 0x6b5d9de25dfe7ebaULL, /* EGL_EXT_platform_xcb */
+    /*  117 */ 0x5e7a56764d6c44b1ULL, /* EGL_EXT_present_opaque */
+    /*  118 */ 0x91cb4ebfba10a35fULL, /* EGL_EXT_protected_content */
+    /*  119 */ 0x83f096c0f29ebb18ULL, /* EGL_EXT_protected_surface */
+    /*  120 */ 0xfd8d9ef9e9360c00ULL, /* EGL_EXT_query_reset_notification_strategy */
+    /*  121 */ 0xfbac73bd87a06d67ULL, /* EGL_EXT_stream_consumer_egloutput */
+    /*  122 */ 0x5654a8bc12eeebabULL, /* EGL_EXT_surface_CTA861_3_metadata */
+    /*  123 */ 0x283ef3c9e93fa780ULL, /* EGL_EXT_surface_SMPTE2086_metadata */
+    /*  124 */ 0x46e2ba77cc14c6daULL, /* EGL_EXT_surface_compression */
+    /*  125 */ 0xff56e7e2acee3106ULL, /* EGL_EXT_swap_buffers_with_damage */
+    /*  126 */ 0xe9a8fd25dbf20885ULL, /* EGL_EXT_swap_tearing_hint */
+    /*  127 */ 0x42a3ca98a3fcecb6ULL, /* EGL_EXT_sync_reuse */
+    /*  128 */ 0x451b691d8d24df6cULL, /* EGL_EXT_yuv_surface */
+    /*  129 */ 0xdaf189f7653009bfULL, /* EGL_HI_clientpixmap */
+    /*  130 */ 0x066d89176cab3c2cULL, /* EGL_HI_colorformats */
+    /*  131 */ 0x0a76d8252afa230aULL, /* EGL_IMG_context_priority */
+    /*  132 */ 0x7084567bc80e8320ULL, /* EGL_IMG_image_plane_attribs */
+    /*  133 */ 0x0b5d7506753789deULL, /* EGL_KHR_cl_event */
+    /*  134 */ 0x70fce70cba139c12ULL, /* EGL_KHR_cl_event2 */
+    /*  135 */ 0xef7264f8eef3335bULL, /* EGL_KHR_client_get_all_proc_addresses */
+    /*  136 */ 0x270d8abedb2d3a6dULL, /* EGL_KHR_config_attribs */
+    /*  137 */ 0xda20b827ff8ca001ULL, /* EGL_KHR_context_flush_control */
+    /*  138 */ 0x4e16c8c1f6a8131cULL, /* EGL_KHR_create_context */
+    /*  139 */ 0x7b8ef4b379c8f0fdULL, /* EGL_KHR_create_context_no_error */
+    /*  140 */ 0x5b61d2012f7861b3ULL, /* EGL_KHR_debug */
+    /*  141 */ 0xfb4d4422d07bc81cULL, /* EGL_KHR_display_reference */
+    /*  142 */ 0x3fc685858cb02200ULL, /* EGL_KHR_fence_sync */
+    /*  143 */ 0xcc74201669ca5b5dULL, /* EGL_KHR_get_all_proc_addresses */
+    /*  144 */ 0x0089c927779cc6efULL, /* EGL_KHR_gl_colorspace */
+    /*  145 */ 0xf2fdf97c1361d5d7ULL, /* EGL_KHR_gl_renderbuffer_image */
+    /*  146 */ 0x16756bf4b09c5e40ULL, /* EGL_KHR_gl_texture_2D_image */
+    /*  147 */ 0x38fe09b43c8ef819ULL, /* EGL_KHR_gl_texture_3D_image */
+    /*  148 */ 0x8da10d2afff88da2ULL, /* EGL_KHR_gl_texture_cubemap_image */
+    /*  149 */ 0x871bd75821391394ULL, /* EGL_KHR_image */
+    /*  150 */ 0xa2aecd33728540cbULL, /* EGL_KHR_image_base */
+    /*  151 */ 0x6d3e7071805da5a8ULL, /* EGL_KHR_image_pixmap */
+    /*  152 */ 0xd1965fc59df1967cULL, /* EGL_KHR_lock_surface */
+    /*  153 */ 0x607598bc0d7426f5ULL, /* EGL_KHR_lock_surface2 */
+    /*  154 */ 0xc5c0850bfdef920fULL, /* EGL_KHR_lock_surface3 */
+    /*  155 */ 0xf2c65c6b58412a19ULL, /* EGL_KHR_mutable_render_buffer */
+    /*  156 */ 0xb04bf399be660bcaULL, /* EGL_KHR_no_config_context */
+    /*  157 */ 0xbf10c896f39ac381ULL, /* EGL_KHR_partial_update */
+    /*  158 */ 0x1b60d04af505e88cULL, /* EGL_KHR_platform_android */
+    /*  159 */ 0x92732717613804d7ULL, /* EGL_KHR_platform_gbm */
+    /*  160 */ 0xa9c339bb0bd9f8ffULL, /* EGL_KHR_platform_wayland */
+    /*  161 */ 0xb95b474e87d914c0ULL, /* EGL_KHR_platform_x11 */
+    /*  162 */ 0x3e707e46a988246fULL, /* EGL_KHR_reusable_sync */
+    /*  163 */ 0x16184f4f924509efULL, /* EGL_KHR_stream */
+    /*  164 */ 0x9d0b59cf206f7842ULL, /* EGL_KHR_stream_attrib */
+    /*  165 */ 0xd9b572ac9eb89474ULL, /* EGL_KHR_stream_consumer_gltexture */
+    /*  166 */ 0x6e523fb6f05a3d29ULL, /* EGL_KHR_stream_cross_process_fd */
+    /*  167 */ 0x3114241b811aadf2ULL, /* EGL_KHR_stream_fifo */
+    /*  168 */ 0x4e02a91ae238a029ULL, /* EGL_KHR_stream_producer_aldatalocator */
+    /*  169 */ 0x75e923758d9b47fbULL, /* EGL_KHR_stream_producer_eglsurface */
+    /*  170 */ 0x98778891a458759fULL, /* EGL_KHR_surfaceless_context */
+    /*  171 */ 0x836da10ce92250efULL, /* EGL_KHR_swap_buffers_with_damage */
+    /*  172 */ 0xc795b75646aecc5bULL, /* EGL_KHR_vg_parent_image */
+    /*  173 */ 0x76eb9817e8dc6c57ULL, /* EGL_KHR_wait_sync */
+    /*  174 */ 0x8a02851eceb4e60bULL, /* EGL_MESA_drm_image */
+    /*  175 */ 0xff40140d7e6b5b22ULL, /* EGL_MESA_image_dma_buf_export */
+    /*  176 */ 0xcbf9865290d1d737ULL, /* EGL_MESA_platform_gbm */
+    /*  177 */ 0xa718f1a00dfc77b2ULL, /* EGL_MESA_platform_surfaceless */
+    /*  178 */ 0x205a0c44642ecfe4ULL, /* EGL_MESA_query_driver */
+    /*  179 */ 0xc6c6646757ff2eb0ULL, /* EGL_NOK_swap_region */
+    /*  180 */ 0xcacecd1071a7c53dULL, /* EGL_NOK_swap_region2 */
+    /*  181 */ 0x140a1d4d56e89998ULL, /* EGL_NOK_texture_from_pixmap */
+    /*  182 */ 0x53d1f2866df11721ULL, /* EGL_NV_3dvision_surface */
+    /*  183 */ 0x87d534f485d23e03ULL, /* EGL_NV_context_priority_realtime */
+    /*  184 */ 0x29d02d6b41d01c44ULL, /* EGL_NV_coverage_sample */
+    /*  185 */ 0xbf4228511c15c43eULL, /* EGL_NV_coverage_sample_resolve */
+    /*  186 */ 0xba24ab7c282aa98cULL, /* EGL_NV_cuda_event */
+    /*  187 */ 0x4f20169819f31a19ULL, /* EGL_NV_depth_nonlinear */
+    /*  188 */ 0xb32a3dd6b03226f2ULL, /* EGL_NV_device_cuda */
+    /*  189 */ 0x797c903a522c4c75ULL, /* EGL_NV_native_query */
+    /*  190 */ 0xb151fe3f08ba15f6ULL, /* EGL_NV_post_convert_rounding */
+    /*  191 */ 0xaad3806034d0954dULL, /* EGL_NV_post_sub_buffer */
+    /*  192 */ 0x37a228d0850f64a1ULL, /* EGL_NV_quadruple_buffer */
+    /*  193 */ 0x74855b1caf0bb727ULL, /* EGL_NV_robustness_video_memory_purge */
+    /*  194 */ 0x2db9bc2b87115201ULL, /* EGL_NV_stream_consumer_eglimage */
+    /*  195 */ 0xd01bc63b758f4cb9ULL, /* EGL_NV_stream_consumer_eglimage_use_scanout_attrib */
+    /*  196 */ 0x2baced719176deedULL, /* EGL_NV_stream_consumer_gltexture_yuv */
+    /*  197 */ 0xfc105cd6c3f68dbeULL, /* EGL_NV_stream_cross_display */
+    /*  198 */ 0x363e000d3383a473ULL, /* EGL_NV_stream_cross_object */
+    /*  199 */ 0xac63132cd757c637ULL, /* EGL_NV_stream_cross_partition */
+    /*  200 */ 0x2821ab7eeb491706ULL, /* EGL_NV_stream_cross_process */
+    /*  201 */ 0x97b15fd0e09adf80ULL, /* EGL_NV_stream_cross_system */
+    /*  202 */ 0x7ae84605ae3ae44aULL, /* EGL_NV_stream_dma */
+    /*  203 */ 0x450721831a3bcf73ULL, /* EGL_NV_stream_fifo_next */
+    /*  204 */ 0x5dd63931ba6563fbULL, /* EGL_NV_stream_fifo_synchronous */
+    /*  205 */ 0x33597e019cc7811dULL, /* EGL_NV_stream_flush */
+    /*  206 */ 0x0c5d5d4b9e76b0d3ULL, /* EGL_NV_stream_frame_limits */
+    /*  207 */ 0xd899fb78ae205e27ULL, /* EGL_NV_stream_metadata */
+    /*  208 */ 0xcb6e884a7e412a07ULL, /* EGL_NV_stream_origin */
+    /*  209 */ 0x817f41736f96de51ULL, /* EGL_NV_stream_remote */
+    /*  210 */ 0x6ad8d08948340894ULL, /* EGL_NV_stream_reset */
+    /*  211 */ 0xb46eaf4ddee294f4ULL, /* EGL_NV_stream_socket */
+    /*  212 */ 0x7d669bb43a324d63ULL, /* EGL_NV_stream_socket_inet */
+    /*  213 */ 0x55bf7befb5997e09ULL, /* EGL_NV_stream_socket_unix */
+    /*  214 */ 0xdfb98789892372ebULL, /* EGL_NV_stream_sync */
+    /*  215 */ 0x5557f40f2ef2066cULL, /* EGL_NV_sync */
+    /*  216 */ 0xe1a6732356a0f69fULL, /* EGL_NV_system_time */
+    /*  217 */ 0xf2ec54e65029ed17ULL, /* EGL_NV_triple_buffer */
+    /*  218 */ 0xaf15d314b7e55c0fULL, /* EGL_QNX_image_native_buffer */
+    /*  219 */ 0x8efc13d2448ab5b1ULL, /* EGL_QNX_platform_screen */
+    /*  220 */ 0x71dbd1513b2ad7e5ULL, /* EGL_TIZEN_image_native_buffer */
+    /*  221 */ 0x6d7cb4f9ba09cb5dULL, /* EGL_TIZEN_image_native_surface */
+    /*  222 */ 0xc81b6f913740e456ULL, /* EGL_WL_bind_wayland_display */
+    /*  223 */ 0xa3002402543e70a5ULL  /* EGL_WL_create_wayland_buffer_from_image */
 };
 
 /* ---- Feature PFN range table ---------------------------------------------
@@ -970,191 +973,192 @@ static const uint16_t kExtIdx_egl[] = {
       35, /* EGL_ANGLE_global_fence_sync */
       36, /* EGL_ANGLE_iosurface_client_buffer */
       37, /* EGL_ANGLE_keyed_mutex */
-      38, /* EGL_ANGLE_memory_usage_report */
-      39, /* EGL_ANGLE_metal_commands_scheduled_sync */
-      40, /* EGL_ANGLE_metal_create_context_ownership_identity */
-      41, /* EGL_ANGLE_metal_shared_event_sync */
-      42, /* EGL_ANGLE_metal_texture_client_buffer */
-      43, /* EGL_ANGLE_no_error */
-      44, /* EGL_ANGLE_platform_angle */
-      45, /* EGL_ANGLE_platform_angle_d3d */
-      46, /* EGL_ANGLE_platform_angle_d3d11on12 */
-      47, /* EGL_ANGLE_platform_angle_d3d_luid */
-      48, /* EGL_ANGLE_platform_angle_device_id */
-      49, /* EGL_ANGLE_platform_angle_device_type_egl */
-      50, /* EGL_ANGLE_platform_angle_device_type_swiftshader */
-      51, /* EGL_ANGLE_platform_angle_metal */
-      52, /* EGL_ANGLE_platform_angle_null */
-      53, /* EGL_ANGLE_platform_angle_opengl */
-      54, /* EGL_ANGLE_platform_angle_vulkan */
-      55, /* EGL_ANGLE_platform_angle_vulkan_device_uuid */
-      56, /* EGL_ANGLE_platform_angle_webgpu */
-      57, /* EGL_ANGLE_power_preference */
-      58, /* EGL_ANGLE_prepare_swap_buffers */
-      59, /* EGL_ANGLE_program_cache_control */
-      60, /* EGL_ANGLE_query_renderer_strings */
-      61, /* EGL_ANGLE_query_surface_pointer */
-      62, /* EGL_ANGLE_robust_resource_initialization */
-      63, /* EGL_ANGLE_stream_producer_d3d_texture */
-      64, /* EGL_ANGLE_surface_d3d_texture_2d_share_handle */
-      65, /* EGL_ANGLE_surface_orientation */
-      66, /* EGL_ANGLE_sync_control_rate */
-      67, /* EGL_ANGLE_vulkan_display */
-      68, /* EGL_ANGLE_vulkan_image */
-      69, /* EGL_ANGLE_wait_until_work_scheduled */
-      70, /* EGL_ANGLE_window_fixed_size */
-      71, /* EGL_ANGLE_x11_visual */
-      72, /* EGL_ARM_image_format */
-      73, /* EGL_ARM_implicit_external_sync */
-      74, /* EGL_ARM_pixmap_multisample_discard */
-      75, /* EGL_CHROMIUM_sync_control */
-      76, /* EGL_EXT_bind_to_front */
-      77, /* EGL_EXT_buffer_age */
-      78, /* EGL_EXT_client_extensions */
-      79, /* EGL_EXT_client_sync */
-      80, /* EGL_EXT_compositor */
-      81, /* EGL_EXT_config_select_group */
-      82, /* EGL_EXT_create_context_robustness */
-      83, /* EGL_EXT_device_base */
-      84, /* EGL_EXT_device_drm */
-      85, /* EGL_EXT_device_drm_render_node */
-      86, /* EGL_EXT_device_enumeration */
-      87, /* EGL_EXT_device_openwf */
-      88, /* EGL_EXT_device_persistent_id */
-      89, /* EGL_EXT_device_query */
-      90, /* EGL_EXT_device_query_name */
-      91, /* EGL_EXT_device_type */
-      92, /* EGL_EXT_display_alloc */
-      93, /* EGL_EXT_explicit_device */
-      94, /* EGL_EXT_gl_colorspace_bt2020_hlg */
-      95, /* EGL_EXT_gl_colorspace_bt2020_linear */
-      96, /* EGL_EXT_gl_colorspace_bt2020_pq */
-      97, /* EGL_EXT_gl_colorspace_display_p3 */
-      98, /* EGL_EXT_gl_colorspace_display_p3_linear */
-      99, /* EGL_EXT_gl_colorspace_display_p3_passthrough */
-     100, /* EGL_EXT_gl_colorspace_scrgb */
-     101, /* EGL_EXT_gl_colorspace_scrgb_linear */
-     102, /* EGL_EXT_image_dma_buf_import */
-     103, /* EGL_EXT_image_dma_buf_import_modifiers */
-     104, /* EGL_EXT_image_gl_colorspace */
-     105, /* EGL_EXT_image_implicit_sync_control */
-     106, /* EGL_EXT_multiview_window */
-     107, /* EGL_EXT_output_base */
-     108, /* EGL_EXT_output_drm */
-     109, /* EGL_EXT_output_openwf */
-     110, /* EGL_EXT_pixel_format_float */
-     111, /* EGL_EXT_platform_base */
-     112, /* EGL_EXT_platform_device */
-     113, /* EGL_EXT_platform_wayland */
-     114, /* EGL_EXT_platform_x11 */
-     115, /* EGL_EXT_platform_xcb */
-     116, /* EGL_EXT_present_opaque */
-     117, /* EGL_EXT_protected_content */
-     118, /* EGL_EXT_protected_surface */
-     119, /* EGL_EXT_query_reset_notification_strategy */
-     120, /* EGL_EXT_stream_consumer_egloutput */
-     121, /* EGL_EXT_surface_CTA861_3_metadata */
-     122, /* EGL_EXT_surface_SMPTE2086_metadata */
-     123, /* EGL_EXT_surface_compression */
-     124, /* EGL_EXT_swap_buffers_with_damage */
-     125, /* EGL_EXT_swap_tearing_hint */
-     126, /* EGL_EXT_sync_reuse */
-     127, /* EGL_EXT_yuv_surface */
-     128, /* EGL_HI_clientpixmap */
-     129, /* EGL_HI_colorformats */
-     130, /* EGL_IMG_context_priority */
-     131, /* EGL_IMG_image_plane_attribs */
-     132, /* EGL_KHR_cl_event */
-     133, /* EGL_KHR_cl_event2 */
-     134, /* EGL_KHR_client_get_all_proc_addresses */
-     135, /* EGL_KHR_config_attribs */
-     136, /* EGL_KHR_context_flush_control */
-     137, /* EGL_KHR_create_context */
-     138, /* EGL_KHR_create_context_no_error */
-     139, /* EGL_KHR_debug */
-     140, /* EGL_KHR_display_reference */
-     141, /* EGL_KHR_fence_sync */
-     142, /* EGL_KHR_get_all_proc_addresses */
-     143, /* EGL_KHR_gl_colorspace */
-     144, /* EGL_KHR_gl_renderbuffer_image */
-     145, /* EGL_KHR_gl_texture_2D_image */
-     146, /* EGL_KHR_gl_texture_3D_image */
-     147, /* EGL_KHR_gl_texture_cubemap_image */
-     148, /* EGL_KHR_image */
-     149, /* EGL_KHR_image_base */
-     150, /* EGL_KHR_image_pixmap */
-     151, /* EGL_KHR_lock_surface */
-     152, /* EGL_KHR_lock_surface2 */
-     153, /* EGL_KHR_lock_surface3 */
-     154, /* EGL_KHR_mutable_render_buffer */
-     155, /* EGL_KHR_no_config_context */
-     156, /* EGL_KHR_partial_update */
-     157, /* EGL_KHR_platform_android */
-     158, /* EGL_KHR_platform_gbm */
-     159, /* EGL_KHR_platform_wayland */
-     160, /* EGL_KHR_platform_x11 */
-     161, /* EGL_KHR_reusable_sync */
-     162, /* EGL_KHR_stream */
-     163, /* EGL_KHR_stream_attrib */
-     164, /* EGL_KHR_stream_consumer_gltexture */
-     165, /* EGL_KHR_stream_cross_process_fd */
-     166, /* EGL_KHR_stream_fifo */
-     167, /* EGL_KHR_stream_producer_aldatalocator */
-     168, /* EGL_KHR_stream_producer_eglsurface */
-     169, /* EGL_KHR_surfaceless_context */
-     170, /* EGL_KHR_swap_buffers_with_damage */
-     171, /* EGL_KHR_vg_parent_image */
-     172, /* EGL_KHR_wait_sync */
-     173, /* EGL_MESA_drm_image */
-     174, /* EGL_MESA_image_dma_buf_export */
-     175, /* EGL_MESA_platform_gbm */
-     176, /* EGL_MESA_platform_surfaceless */
-     177, /* EGL_MESA_query_driver */
-     178, /* EGL_NOK_swap_region */
-     179, /* EGL_NOK_swap_region2 */
-     180, /* EGL_NOK_texture_from_pixmap */
-     181, /* EGL_NV_3dvision_surface */
-     182, /* EGL_NV_context_priority_realtime */
-     183, /* EGL_NV_coverage_sample */
-     184, /* EGL_NV_coverage_sample_resolve */
-     185, /* EGL_NV_cuda_event */
-     186, /* EGL_NV_depth_nonlinear */
-     187, /* EGL_NV_device_cuda */
-     188, /* EGL_NV_native_query */
-     189, /* EGL_NV_post_convert_rounding */
-     190, /* EGL_NV_post_sub_buffer */
-     191, /* EGL_NV_quadruple_buffer */
-     192, /* EGL_NV_robustness_video_memory_purge */
-     193, /* EGL_NV_stream_consumer_eglimage */
-     194, /* EGL_NV_stream_consumer_eglimage_use_scanout_attrib */
-     195, /* EGL_NV_stream_consumer_gltexture_yuv */
-     196, /* EGL_NV_stream_cross_display */
-     197, /* EGL_NV_stream_cross_object */
-     198, /* EGL_NV_stream_cross_partition */
-     199, /* EGL_NV_stream_cross_process */
-     200, /* EGL_NV_stream_cross_system */
-     201, /* EGL_NV_stream_dma */
-     202, /* EGL_NV_stream_fifo_next */
-     203, /* EGL_NV_stream_fifo_synchronous */
-     204, /* EGL_NV_stream_flush */
-     205, /* EGL_NV_stream_frame_limits */
-     206, /* EGL_NV_stream_metadata */
-     207, /* EGL_NV_stream_origin */
-     208, /* EGL_NV_stream_remote */
-     209, /* EGL_NV_stream_reset */
-     210, /* EGL_NV_stream_socket */
-     211, /* EGL_NV_stream_socket_inet */
-     212, /* EGL_NV_stream_socket_unix */
-     213, /* EGL_NV_stream_sync */
-     214, /* EGL_NV_sync */
-     215, /* EGL_NV_system_time */
-     216, /* EGL_NV_triple_buffer */
-     217, /* EGL_QNX_image_native_buffer */
-     218, /* EGL_QNX_platform_screen */
-     219, /* EGL_TIZEN_image_native_buffer */
-     220, /* EGL_TIZEN_image_native_surface */
-     221, /* EGL_WL_bind_wayland_display */
-     222, /* EGL_WL_create_wayland_buffer_from_image */
+      38, /* EGL_ANGLE_lose_device */
+      39, /* EGL_ANGLE_memory_usage_report */
+      40, /* EGL_ANGLE_metal_commands_scheduled_sync */
+      41, /* EGL_ANGLE_metal_create_context_ownership_identity */
+      42, /* EGL_ANGLE_metal_shared_event_sync */
+      43, /* EGL_ANGLE_metal_texture_client_buffer */
+      44, /* EGL_ANGLE_no_error */
+      45, /* EGL_ANGLE_platform_angle */
+      46, /* EGL_ANGLE_platform_angle_d3d */
+      47, /* EGL_ANGLE_platform_angle_d3d11on12 */
+      48, /* EGL_ANGLE_platform_angle_d3d_luid */
+      49, /* EGL_ANGLE_platform_angle_device_id */
+      50, /* EGL_ANGLE_platform_angle_device_type_egl */
+      51, /* EGL_ANGLE_platform_angle_device_type_swiftshader */
+      52, /* EGL_ANGLE_platform_angle_metal */
+      53, /* EGL_ANGLE_platform_angle_null */
+      54, /* EGL_ANGLE_platform_angle_opengl */
+      55, /* EGL_ANGLE_platform_angle_vulkan */
+      56, /* EGL_ANGLE_platform_angle_vulkan_device_uuid */
+      57, /* EGL_ANGLE_platform_angle_webgpu */
+      58, /* EGL_ANGLE_power_preference */
+      59, /* EGL_ANGLE_prepare_swap_buffers */
+      60, /* EGL_ANGLE_program_cache_control */
+      61, /* EGL_ANGLE_query_renderer_strings */
+      62, /* EGL_ANGLE_query_surface_pointer */
+      63, /* EGL_ANGLE_robust_resource_initialization */
+      64, /* EGL_ANGLE_stream_producer_d3d_texture */
+      65, /* EGL_ANGLE_surface_d3d_texture_2d_share_handle */
+      66, /* EGL_ANGLE_surface_orientation */
+      67, /* EGL_ANGLE_sync_control_rate */
+      68, /* EGL_ANGLE_vulkan_display */
+      69, /* EGL_ANGLE_vulkan_image */
+      70, /* EGL_ANGLE_wait_until_work_scheduled */
+      71, /* EGL_ANGLE_window_fixed_size */
+      72, /* EGL_ANGLE_x11_visual */
+      73, /* EGL_ARM_image_format */
+      74, /* EGL_ARM_implicit_external_sync */
+      75, /* EGL_ARM_pixmap_multisample_discard */
+      76, /* EGL_CHROMIUM_sync_control */
+      77, /* EGL_EXT_bind_to_front */
+      78, /* EGL_EXT_buffer_age */
+      79, /* EGL_EXT_client_extensions */
+      80, /* EGL_EXT_client_sync */
+      81, /* EGL_EXT_compositor */
+      82, /* EGL_EXT_config_select_group */
+      83, /* EGL_EXT_create_context_robustness */
+      84, /* EGL_EXT_device_base */
+      85, /* EGL_EXT_device_drm */
+      86, /* EGL_EXT_device_drm_render_node */
+      87, /* EGL_EXT_device_enumeration */
+      88, /* EGL_EXT_device_openwf */
+      89, /* EGL_EXT_device_persistent_id */
+      90, /* EGL_EXT_device_query */
+      91, /* EGL_EXT_device_query_name */
+      92, /* EGL_EXT_device_type */
+      93, /* EGL_EXT_display_alloc */
+      94, /* EGL_EXT_explicit_device */
+      95, /* EGL_EXT_gl_colorspace_bt2020_hlg */
+      96, /* EGL_EXT_gl_colorspace_bt2020_linear */
+      97, /* EGL_EXT_gl_colorspace_bt2020_pq */
+      98, /* EGL_EXT_gl_colorspace_display_p3 */
+      99, /* EGL_EXT_gl_colorspace_display_p3_linear */
+     100, /* EGL_EXT_gl_colorspace_display_p3_passthrough */
+     101, /* EGL_EXT_gl_colorspace_scrgb */
+     102, /* EGL_EXT_gl_colorspace_scrgb_linear */
+     103, /* EGL_EXT_image_dma_buf_import */
+     104, /* EGL_EXT_image_dma_buf_import_modifiers */
+     105, /* EGL_EXT_image_gl_colorspace */
+     106, /* EGL_EXT_image_implicit_sync_control */
+     107, /* EGL_EXT_multiview_window */
+     108, /* EGL_EXT_output_base */
+     109, /* EGL_EXT_output_drm */
+     110, /* EGL_EXT_output_openwf */
+     111, /* EGL_EXT_pixel_format_float */
+     112, /* EGL_EXT_platform_base */
+     113, /* EGL_EXT_platform_device */
+     114, /* EGL_EXT_platform_wayland */
+     115, /* EGL_EXT_platform_x11 */
+     116, /* EGL_EXT_platform_xcb */
+     117, /* EGL_EXT_present_opaque */
+     118, /* EGL_EXT_protected_content */
+     119, /* EGL_EXT_protected_surface */
+     120, /* EGL_EXT_query_reset_notification_strategy */
+     121, /* EGL_EXT_stream_consumer_egloutput */
+     122, /* EGL_EXT_surface_CTA861_3_metadata */
+     123, /* EGL_EXT_surface_SMPTE2086_metadata */
+     124, /* EGL_EXT_surface_compression */
+     125, /* EGL_EXT_swap_buffers_with_damage */
+     126, /* EGL_EXT_swap_tearing_hint */
+     127, /* EGL_EXT_sync_reuse */
+     128, /* EGL_EXT_yuv_surface */
+     129, /* EGL_HI_clientpixmap */
+     130, /* EGL_HI_colorformats */
+     131, /* EGL_IMG_context_priority */
+     132, /* EGL_IMG_image_plane_attribs */
+     133, /* EGL_KHR_cl_event */
+     134, /* EGL_KHR_cl_event2 */
+     135, /* EGL_KHR_client_get_all_proc_addresses */
+     136, /* EGL_KHR_config_attribs */
+     137, /* EGL_KHR_context_flush_control */
+     138, /* EGL_KHR_create_context */
+     139, /* EGL_KHR_create_context_no_error */
+     140, /* EGL_KHR_debug */
+     141, /* EGL_KHR_display_reference */
+     142, /* EGL_KHR_fence_sync */
+     143, /* EGL_KHR_get_all_proc_addresses */
+     144, /* EGL_KHR_gl_colorspace */
+     145, /* EGL_KHR_gl_renderbuffer_image */
+     146, /* EGL_KHR_gl_texture_2D_image */
+     147, /* EGL_KHR_gl_texture_3D_image */
+     148, /* EGL_KHR_gl_texture_cubemap_image */
+     149, /* EGL_KHR_image */
+     150, /* EGL_KHR_image_base */
+     151, /* EGL_KHR_image_pixmap */
+     152, /* EGL_KHR_lock_surface */
+     153, /* EGL_KHR_lock_surface2 */
+     154, /* EGL_KHR_lock_surface3 */
+     155, /* EGL_KHR_mutable_render_buffer */
+     156, /* EGL_KHR_no_config_context */
+     157, /* EGL_KHR_partial_update */
+     158, /* EGL_KHR_platform_android */
+     159, /* EGL_KHR_platform_gbm */
+     160, /* EGL_KHR_platform_wayland */
+     161, /* EGL_KHR_platform_x11 */
+     162, /* EGL_KHR_reusable_sync */
+     163, /* EGL_KHR_stream */
+     164, /* EGL_KHR_stream_attrib */
+     165, /* EGL_KHR_stream_consumer_gltexture */
+     166, /* EGL_KHR_stream_cross_process_fd */
+     167, /* EGL_KHR_stream_fifo */
+     168, /* EGL_KHR_stream_producer_aldatalocator */
+     169, /* EGL_KHR_stream_producer_eglsurface */
+     170, /* EGL_KHR_surfaceless_context */
+     171, /* EGL_KHR_swap_buffers_with_damage */
+     172, /* EGL_KHR_vg_parent_image */
+     173, /* EGL_KHR_wait_sync */
+     174, /* EGL_MESA_drm_image */
+     175, /* EGL_MESA_image_dma_buf_export */
+     176, /* EGL_MESA_platform_gbm */
+     177, /* EGL_MESA_platform_surfaceless */
+     178, /* EGL_MESA_query_driver */
+     179, /* EGL_NOK_swap_region */
+     180, /* EGL_NOK_swap_region2 */
+     181, /* EGL_NOK_texture_from_pixmap */
+     182, /* EGL_NV_3dvision_surface */
+     183, /* EGL_NV_context_priority_realtime */
+     184, /* EGL_NV_coverage_sample */
+     185, /* EGL_NV_coverage_sample_resolve */
+     186, /* EGL_NV_cuda_event */
+     187, /* EGL_NV_depth_nonlinear */
+     188, /* EGL_NV_device_cuda */
+     189, /* EGL_NV_native_query */
+     190, /* EGL_NV_post_convert_rounding */
+     191, /* EGL_NV_post_sub_buffer */
+     192, /* EGL_NV_quadruple_buffer */
+     193, /* EGL_NV_robustness_video_memory_purge */
+     194, /* EGL_NV_stream_consumer_eglimage */
+     195, /* EGL_NV_stream_consumer_eglimage_use_scanout_attrib */
+     196, /* EGL_NV_stream_consumer_gltexture_yuv */
+     197, /* EGL_NV_stream_cross_display */
+     198, /* EGL_NV_stream_cross_object */
+     199, /* EGL_NV_stream_cross_partition */
+     200, /* EGL_NV_stream_cross_process */
+     201, /* EGL_NV_stream_cross_system */
+     202, /* EGL_NV_stream_dma */
+     203, /* EGL_NV_stream_fifo_next */
+     204, /* EGL_NV_stream_fifo_synchronous */
+     205, /* EGL_NV_stream_flush */
+     206, /* EGL_NV_stream_frame_limits */
+     207, /* EGL_NV_stream_metadata */
+     208, /* EGL_NV_stream_origin */
+     209, /* EGL_NV_stream_remote */
+     210, /* EGL_NV_stream_reset */
+     211, /* EGL_NV_stream_socket */
+     212, /* EGL_NV_stream_socket_inet */
+     213, /* EGL_NV_stream_socket_unix */
+     214, /* EGL_NV_stream_sync */
+     215, /* EGL_NV_sync */
+     216, /* EGL_NV_system_time */
+     217, /* EGL_NV_triple_buffer */
+     218, /* EGL_QNX_image_native_buffer */
+     219, /* EGL_QNX_platform_screen */
+     220, /* EGL_TIZEN_image_native_buffer */
+     221, /* EGL_TIZEN_image_native_surface */
+     222, /* EGL_WL_bind_wayland_display */
+     223, /* EGL_WL_create_wayland_buffer_from_image */
 };
 
 /* Extension PFN range table for egl. */
@@ -1165,72 +1169,73 @@ static const GloamPfnRange_t kExtPfnRanges_egl[] = {
     {    8,   47,    1 }, /* EGL_ANDROID_native_fence_sync */
     {    9,   48,    1 }, /* EGL_ANDROID_presentation_time */
     {    5,   49,    5 }, /* EGL_ANDROID_get_frame_timestamps */
-    {   61,   54,    1 }, /* EGL_ANGLE_query_surface_pointer */
-    {   66,   55,    1 }, /* EGL_ANGLE_sync_control_rate */
-    {   79,   56,    1 }, /* EGL_EXT_client_sync */
-    {   83,   57,    4 }, /* EGL_EXT_device_base */
-    {   86,   57,    1 }, /* EGL_EXT_device_enumeration */
-    {   89,   58,    3 }, /* EGL_EXT_device_query */
-    {  103,   61,    2 }, /* EGL_EXT_image_dma_buf_import_modifiers */
-    {  107,   63,    8 }, /* EGL_EXT_output_base */
-    {  111,   71,    3 }, /* EGL_EXT_platform_base */
-    {  120,   74,    1 }, /* EGL_EXT_stream_consumer_egloutput */
-    {  124,   75,    1 }, /* EGL_EXT_swap_buffers_with_damage */
-    {  126,   76,    1 }, /* EGL_EXT_sync_reuse */
-    {  128,   77,    1 }, /* EGL_HI_clientpixmap */
-    {  133,   78,    1 }, /* EGL_KHR_cl_event2 */
-    {  139,   79,    3 }, /* EGL_KHR_debug */
-    {  140,   82,    1 }, /* EGL_KHR_display_reference */
-    {  141,   83,    4 }, /* EGL_KHR_fence_sync */
-    {  148,   87,    2 }, /* EGL_KHR_image */
-    {  149,   87,    2 }, /* EGL_KHR_image_base */
-    {  151,   89,    2 }, /* EGL_KHR_lock_surface */
-    {  153,   89,    3 }, /* EGL_KHR_lock_surface3 */
-    {  156,   92,    1 }, /* EGL_KHR_partial_update */
-    {  161,   83,    4 }, /* EGL_KHR_reusable_sync */
-    {  161,   93,    1 }, /* EGL_KHR_reusable_sync */
-    {  162,   94,    5 }, /* EGL_KHR_stream */
-    {  163,   99,    5 }, /* EGL_KHR_stream_attrib */
-    {  164,  104,    3 }, /* EGL_KHR_stream_consumer_gltexture */
-    {  165,  107,    2 }, /* EGL_KHR_stream_cross_process_fd */
-    {  166,  109,    1 }, /* EGL_KHR_stream_fifo */
-    {  168,  110,    1 }, /* EGL_KHR_stream_producer_eglsurface */
-    {  170,  111,    1 }, /* EGL_KHR_swap_buffers_with_damage */
-    {  172,  112,    1 }, /* EGL_KHR_wait_sync */
-    {  173,  113,    2 }, /* EGL_MESA_drm_image */
-    {  174,  115,    2 }, /* EGL_MESA_image_dma_buf_export */
-    {  177,  117,    2 }, /* EGL_MESA_query_driver */
-    {  178,  119,    1 }, /* EGL_NOK_swap_region */
-    {  179,  120,    1 }, /* EGL_NOK_swap_region2 */
-    {  188,  121,    3 }, /* EGL_NV_native_query */
-    {  190,  124,    1 }, /* EGL_NV_post_sub_buffer */
-    {  195,  125,    1 }, /* EGL_NV_stream_consumer_gltexture_yuv */
-    {  193,  126,    4 }, /* EGL_NV_stream_consumer_eglimage */
-    {  204,  130,    1 }, /* EGL_NV_stream_flush */
-    {  206,  131,    3 }, /* EGL_NV_stream_metadata */
-    {  209,  134,    1 }, /* EGL_NV_stream_reset */
-    {  213,  135,    1 }, /* EGL_NV_stream_sync */
-    {  214,  136,    6 }, /* EGL_NV_sync */
-    {  215,  142,    2 }, /* EGL_NV_system_time */
-    {   80,  144,    7 }, /* EGL_EXT_compositor */
-    {  123,  151,    1 }, /* EGL_EXT_surface_compression */
-    {  221,  152,    3 }, /* EGL_WL_bind_wayland_display */
-    {  222,  155,    1 }, /* EGL_WL_create_wayland_buffer_from_image */
-    {   88,  156,    1 }, /* EGL_EXT_device_persistent_id */
-    {   92,  157,    1 }, /* EGL_EXT_display_alloc */
+    {   62,   54,    1 }, /* EGL_ANGLE_query_surface_pointer */
+    {   67,   55,    1 }, /* EGL_ANGLE_sync_control_rate */
+    {   80,   56,    1 }, /* EGL_EXT_client_sync */
+    {   84,   57,    4 }, /* EGL_EXT_device_base */
+    {   87,   57,    1 }, /* EGL_EXT_device_enumeration */
+    {   90,   58,    3 }, /* EGL_EXT_device_query */
+    {  104,   61,    2 }, /* EGL_EXT_image_dma_buf_import_modifiers */
+    {  108,   63,    8 }, /* EGL_EXT_output_base */
+    {  112,   71,    3 }, /* EGL_EXT_platform_base */
+    {  121,   74,    1 }, /* EGL_EXT_stream_consumer_egloutput */
+    {  125,   75,    1 }, /* EGL_EXT_swap_buffers_with_damage */
+    {  127,   76,    1 }, /* EGL_EXT_sync_reuse */
+    {  129,   77,    1 }, /* EGL_HI_clientpixmap */
+    {  134,   78,    1 }, /* EGL_KHR_cl_event2 */
+    {  140,   79,    3 }, /* EGL_KHR_debug */
+    {  141,   82,    1 }, /* EGL_KHR_display_reference */
+    {  142,   83,    4 }, /* EGL_KHR_fence_sync */
+    {  149,   87,    2 }, /* EGL_KHR_image */
+    {  150,   87,    2 }, /* EGL_KHR_image_base */
+    {  152,   89,    2 }, /* EGL_KHR_lock_surface */
+    {  154,   89,    3 }, /* EGL_KHR_lock_surface3 */
+    {  157,   92,    1 }, /* EGL_KHR_partial_update */
+    {  162,   83,    4 }, /* EGL_KHR_reusable_sync */
+    {  162,   93,    1 }, /* EGL_KHR_reusable_sync */
+    {  163,   94,    5 }, /* EGL_KHR_stream */
+    {  164,   99,    5 }, /* EGL_KHR_stream_attrib */
+    {  165,  104,    3 }, /* EGL_KHR_stream_consumer_gltexture */
+    {  166,  107,    2 }, /* EGL_KHR_stream_cross_process_fd */
+    {  167,  109,    1 }, /* EGL_KHR_stream_fifo */
+    {  169,  110,    1 }, /* EGL_KHR_stream_producer_eglsurface */
+    {  171,  111,    1 }, /* EGL_KHR_swap_buffers_with_damage */
+    {  173,  112,    1 }, /* EGL_KHR_wait_sync */
+    {  174,  113,    2 }, /* EGL_MESA_drm_image */
+    {  175,  115,    2 }, /* EGL_MESA_image_dma_buf_export */
+    {  178,  117,    2 }, /* EGL_MESA_query_driver */
+    {  179,  119,    1 }, /* EGL_NOK_swap_region */
+    {  180,  120,    1 }, /* EGL_NOK_swap_region2 */
+    {  189,  121,    3 }, /* EGL_NV_native_query */
+    {  191,  124,    1 }, /* EGL_NV_post_sub_buffer */
+    {  196,  125,    1 }, /* EGL_NV_stream_consumer_gltexture_yuv */
+    {  194,  126,    4 }, /* EGL_NV_stream_consumer_eglimage */
+    {  205,  130,    1 }, /* EGL_NV_stream_flush */
+    {  207,  131,    3 }, /* EGL_NV_stream_metadata */
+    {  210,  134,    1 }, /* EGL_NV_stream_reset */
+    {  214,  135,    1 }, /* EGL_NV_stream_sync */
+    {  215,  136,    6 }, /* EGL_NV_sync */
+    {  216,  142,    2 }, /* EGL_NV_system_time */
+    {   81,  144,    7 }, /* EGL_EXT_compositor */
+    {  124,  151,    1 }, /* EGL_EXT_surface_compression */
+    {  222,  152,    3 }, /* EGL_WL_bind_wayland_display */
+    {  223,  155,    1 }, /* EGL_WL_create_wayland_buffer_from_image */
+    {   89,  156,    1 }, /* EGL_EXT_device_persistent_id */
+    {   93,  157,    1 }, /* EGL_EXT_display_alloc */
     {   22,  158,    2 }, /* EGL_ANGLE_device_creation */
     {   34,  160,    2 }, /* EGL_ANGLE_feature_control */
     {   33,  162,    2 }, /* EGL_ANGLE_external_context_and_surface */
-    {   63,  164,    2 }, /* EGL_ANGLE_stream_producer_d3d_texture */
-    {   75,  166,    1 }, /* EGL_CHROMIUM_sync_control */
-    {   59,  167,    4 }, /* EGL_ANGLE_program_cache_control */
-    {   69,  171,    1 }, /* EGL_ANGLE_wait_until_work_scheduled */
-    {   58,  172,    1 }, /* EGL_ANGLE_prepare_swap_buffers */
-    {   57,  173,    4 }, /* EGL_ANGLE_power_preference */
-    {   68,  177,    1 }, /* EGL_ANGLE_vulkan_image */
-    {   27,  178,    2 }, /* EGL_ANGLE_device_vulkan */
-    {   41,  180,    1 }, /* EGL_ANGLE_metal_shared_event_sync */
-    {   43,  181,    1 }, /* EGL_ANGLE_no_error */
+    {   64,  164,    2 }, /* EGL_ANGLE_stream_producer_d3d_texture */
+    {   76,  166,    1 }, /* EGL_CHROMIUM_sync_control */
+    {   60,  167,    4 }, /* EGL_ANGLE_program_cache_control */
+    {   70,  171,    1 }, /* EGL_ANGLE_wait_until_work_scheduled */
+    {   38,  172,    1 }, /* EGL_ANGLE_lose_device */
+    {   59,  173,    1 }, /* EGL_ANGLE_prepare_swap_buffers */
+    {   58,  174,    4 }, /* EGL_ANGLE_power_preference */
+    {   69,  178,    1 }, /* EGL_ANGLE_vulkan_image */
+    {   27,  179,    2 }, /* EGL_ANGLE_device_vulkan */
+    {   42,  181,    1 }, /* EGL_ANGLE_metal_shared_event_sync */
+    {   44,  182,    1 }, /* EGL_ANGLE_no_error */
 };
 
 /* Search pre-baked kExtHashes_EGL against the sorted driver hash list and set

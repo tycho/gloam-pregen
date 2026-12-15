@@ -3,7 +3,7 @@
  *
  *   gloam --api gl:core,gles2,egl --merge --fetch --out-path gl-egl --quiet c --alias --loader
  *
- * Extensions: all (223 included)
+ * Extensions: all (224 included)
  *
  * Copyright (c) 2026 Steven Noonan
  * SPDX-License-Identifier: MIT
@@ -22,8 +22,8 @@
  *
  * Generated from the following upstream sources:
  *
- *   angle/angle (6d3ed8b)
- *     scripts/egl_angle_ext.xml (blob 8e05529)
+ *   angle/angle (213d6c2)
+ *     scripts/egl_angle_ext.xml (blob ae2c737)
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
  *   KhronosGroup/EGL-Registry (00de6df)
@@ -161,6 +161,7 @@ extern "C" {
 #define EGL_ANGLE_global_fence_sync 1
 #define EGL_ANGLE_iosurface_client_buffer 1
 #define EGL_ANGLE_keyed_mutex 1
+#define EGL_ANGLE_lose_device 1
 #define EGL_ANGLE_memory_usage_report 1
 #define EGL_ANGLE_metal_commands_scheduled_sync 1
 #define EGL_ANGLE_metal_create_context_ownership_identity 1
@@ -1378,6 +1379,7 @@ typedef void (APIENTRYP PFNEGLPROGRAMCACHEPOPULATEANGLEPROC)(EGLDisplay dpy, con
 typedef void (APIENTRYP PFNEGLPROGRAMCACHEQUERYANGLEPROC)(EGLDisplay dpy, EGLint index, void * key, EGLint * keysize, void * binary, EGLint * binarysize);
 typedef EGLint (APIENTRYP PFNEGLPROGRAMCACHERESIZEANGLEPROC)(EGLDisplay dpy, EGLint limit, EGLint mode);
 typedef void (APIENTRYP PFNEGLWAITUNTILWORKSCHEDULEDANGLEPROC)(EGLDisplay dpy);
+typedef EGLBoolean (APIENTRYP PFNEGLLOSEDEVICEANGLEPROC)(EGLDisplay dpy);
 typedef EGLBoolean (APIENTRYP PFNEGLPREPARESWAPBUFFERSANGLEPROC)(EGLDisplay dpy, EGLSurface surface);
 typedef void (APIENTRYP PFNEGLFORCEGPUSWITCHANGLEPROC)(EGLDisplay dpy, EGLint gpuIDHigh, EGLint gpuIDLow);
 typedef void (APIENTRYP PFNEGLHANDLEGPUSWITCHANGLEPROC)(EGLDisplay dpy);
@@ -1414,7 +1416,7 @@ typedef struct GloamEGLContext {
     };
 
     union {
-        unsigned char extArray[223];
+        unsigned char extArray[224];
         struct {
         /*    0 */ unsigned char ANDROID_GLES_layers;
         /*    1 */ unsigned char ANDROID_blob_cache;
@@ -1454,196 +1456,197 @@ typedef struct GloamEGLContext {
         /*   35 */ unsigned char ANGLE_global_fence_sync;
         /*   36 */ unsigned char ANGLE_iosurface_client_buffer;
         /*   37 */ unsigned char ANGLE_keyed_mutex;
-        /*   38 */ unsigned char ANGLE_memory_usage_report;
-        /*   39 */ unsigned char ANGLE_metal_commands_scheduled_sync;
-        /*   40 */ unsigned char ANGLE_metal_create_context_ownership_identity;
-        /*   41 */ unsigned char ANGLE_metal_shared_event_sync;
-        /*   42 */ unsigned char ANGLE_metal_texture_client_buffer;
-        /*   43 */ unsigned char ANGLE_no_error;
-        /*   44 */ unsigned char ANGLE_platform_angle;
-        /*   45 */ unsigned char ANGLE_platform_angle_d3d;
-        /*   46 */ unsigned char ANGLE_platform_angle_d3d11on12;
-        /*   47 */ unsigned char ANGLE_platform_angle_d3d_luid;
-        /*   48 */ unsigned char ANGLE_platform_angle_device_id;
-        /*   49 */ unsigned char ANGLE_platform_angle_device_type_egl;
-        /*   50 */ unsigned char ANGLE_platform_angle_device_type_swiftshader;
-        /*   51 */ unsigned char ANGLE_platform_angle_metal;
-        /*   52 */ unsigned char ANGLE_platform_angle_null;
-        /*   53 */ unsigned char ANGLE_platform_angle_opengl;
-        /*   54 */ unsigned char ANGLE_platform_angle_vulkan;
-        /*   55 */ unsigned char ANGLE_platform_angle_vulkan_device_uuid;
-        /*   56 */ unsigned char ANGLE_platform_angle_webgpu;
-        /*   57 */ unsigned char ANGLE_power_preference;
-        /*   58 */ unsigned char ANGLE_prepare_swap_buffers;
-        /*   59 */ unsigned char ANGLE_program_cache_control;
-        /*   60 */ unsigned char ANGLE_query_renderer_strings;
-        /*   61 */ unsigned char ANGLE_query_surface_pointer;
-        /*   62 */ unsigned char ANGLE_robust_resource_initialization;
-        /*   63 */ unsigned char ANGLE_stream_producer_d3d_texture;
-        /*   64 */ unsigned char ANGLE_surface_d3d_texture_2d_share_handle;
-        /*   65 */ unsigned char ANGLE_surface_orientation;
-        /*   66 */ unsigned char ANGLE_sync_control_rate;
-        /*   67 */ unsigned char ANGLE_vulkan_display;
-        /*   68 */ unsigned char ANGLE_vulkan_image;
-        /*   69 */ unsigned char ANGLE_wait_until_work_scheduled;
-        /*   70 */ unsigned char ANGLE_window_fixed_size;
-        /*   71 */ unsigned char ANGLE_x11_visual;
-        /*   72 */ unsigned char ARM_image_format;
-        /*   73 */ unsigned char ARM_implicit_external_sync;
-        /*   74 */ unsigned char ARM_pixmap_multisample_discard;
-        /*   75 */ unsigned char CHROMIUM_sync_control;
-        /*   76 */ unsigned char EXT_bind_to_front;
-        /*   77 */ unsigned char EXT_buffer_age;
-        /*   78 */ unsigned char EXT_client_extensions;
-        /*   79 */ unsigned char EXT_client_sync;
-        /*   80 */ unsigned char EXT_compositor;
-        /*   81 */ unsigned char EXT_config_select_group;
-        /*   82 */ unsigned char EXT_create_context_robustness;
-        /*   83 */ unsigned char EXT_device_base;
-        /*   84 */ unsigned char EXT_device_drm;
-        /*   85 */ unsigned char EXT_device_drm_render_node;
-        /*   86 */ unsigned char EXT_device_enumeration;
-        /*   87 */ unsigned char EXT_device_openwf;
-        /*   88 */ unsigned char EXT_device_persistent_id;
-        /*   89 */ unsigned char EXT_device_query;
-        /*   90 */ unsigned char EXT_device_query_name;
-        /*   91 */ unsigned char EXT_device_type;
-        /*   92 */ unsigned char EXT_display_alloc;
-        /*   93 */ unsigned char EXT_explicit_device;
-        /*   94 */ unsigned char EXT_gl_colorspace_bt2020_hlg;
-        /*   95 */ unsigned char EXT_gl_colorspace_bt2020_linear;
-        /*   96 */ unsigned char EXT_gl_colorspace_bt2020_pq;
-        /*   97 */ unsigned char EXT_gl_colorspace_display_p3;
-        /*   98 */ unsigned char EXT_gl_colorspace_display_p3_linear;
-        /*   99 */ unsigned char EXT_gl_colorspace_display_p3_passthrough;
-        /*  100 */ unsigned char EXT_gl_colorspace_scrgb;
-        /*  101 */ unsigned char EXT_gl_colorspace_scrgb_linear;
-        /*  102 */ unsigned char EXT_image_dma_buf_import;
-        /*  103 */ unsigned char EXT_image_dma_buf_import_modifiers;
-        /*  104 */ unsigned char EXT_image_gl_colorspace;
-        /*  105 */ unsigned char EXT_image_implicit_sync_control;
-        /*  106 */ unsigned char EXT_multiview_window;
-        /*  107 */ unsigned char EXT_output_base;
-        /*  108 */ unsigned char EXT_output_drm;
-        /*  109 */ unsigned char EXT_output_openwf;
-        /*  110 */ unsigned char EXT_pixel_format_float;
-        /*  111 */ unsigned char EXT_platform_base;
-        /*  112 */ unsigned char EXT_platform_device;
-        /*  113 */ unsigned char EXT_platform_wayland;
-        /*  114 */ unsigned char EXT_platform_x11;
-        /*  115 */ unsigned char EXT_platform_xcb;
-        /*  116 */ unsigned char EXT_present_opaque;
-        /*  117 */ unsigned char EXT_protected_content;
-        /*  118 */ unsigned char EXT_protected_surface;
-        /*  119 */ unsigned char EXT_query_reset_notification_strategy;
-        /*  120 */ unsigned char EXT_stream_consumer_egloutput;
-        /*  121 */ unsigned char EXT_surface_CTA861_3_metadata;
-        /*  122 */ unsigned char EXT_surface_SMPTE2086_metadata;
-        /*  123 */ unsigned char EXT_surface_compression;
-        /*  124 */ unsigned char EXT_swap_buffers_with_damage;
-        /*  125 */ unsigned char EXT_swap_tearing_hint;
-        /*  126 */ unsigned char EXT_sync_reuse;
-        /*  127 */ unsigned char EXT_yuv_surface;
-        /*  128 */ unsigned char HI_clientpixmap;
-        /*  129 */ unsigned char HI_colorformats;
-        /*  130 */ unsigned char IMG_context_priority;
-        /*  131 */ unsigned char IMG_image_plane_attribs;
-        /*  132 */ unsigned char KHR_cl_event;
-        /*  133 */ unsigned char KHR_cl_event2;
-        /*  134 */ unsigned char KHR_client_get_all_proc_addresses;
-        /*  135 */ unsigned char KHR_config_attribs;
-        /*  136 */ unsigned char KHR_context_flush_control;
-        /*  137 */ unsigned char KHR_create_context;
-        /*  138 */ unsigned char KHR_create_context_no_error;
-        /*  139 */ unsigned char KHR_debug;
-        /*  140 */ unsigned char KHR_display_reference;
-        /*  141 */ unsigned char KHR_fence_sync;
-        /*  142 */ unsigned char KHR_get_all_proc_addresses;
-        /*  143 */ unsigned char KHR_gl_colorspace;
-        /*  144 */ unsigned char KHR_gl_renderbuffer_image;
-        /*  145 */ unsigned char KHR_gl_texture_2D_image;
-        /*  146 */ unsigned char KHR_gl_texture_3D_image;
-        /*  147 */ unsigned char KHR_gl_texture_cubemap_image;
-        /*  148 */ unsigned char KHR_image;
-        /*  149 */ unsigned char KHR_image_base;
-        /*  150 */ unsigned char KHR_image_pixmap;
-        /*  151 */ unsigned char KHR_lock_surface;
-        /*  152 */ unsigned char KHR_lock_surface2;
-        /*  153 */ unsigned char KHR_lock_surface3;
-        /*  154 */ unsigned char KHR_mutable_render_buffer;
-        /*  155 */ unsigned char KHR_no_config_context;
-        /*  156 */ unsigned char KHR_partial_update;
-        /*  157 */ unsigned char KHR_platform_android;
-        /*  158 */ unsigned char KHR_platform_gbm;
-        /*  159 */ unsigned char KHR_platform_wayland;
-        /*  160 */ unsigned char KHR_platform_x11;
-        /*  161 */ unsigned char KHR_reusable_sync;
-        /*  162 */ unsigned char KHR_stream;
-        /*  163 */ unsigned char KHR_stream_attrib;
-        /*  164 */ unsigned char KHR_stream_consumer_gltexture;
-        /*  165 */ unsigned char KHR_stream_cross_process_fd;
-        /*  166 */ unsigned char KHR_stream_fifo;
-        /*  167 */ unsigned char KHR_stream_producer_aldatalocator;
-        /*  168 */ unsigned char KHR_stream_producer_eglsurface;
-        /*  169 */ unsigned char KHR_surfaceless_context;
-        /*  170 */ unsigned char KHR_swap_buffers_with_damage;
-        /*  171 */ unsigned char KHR_vg_parent_image;
-        /*  172 */ unsigned char KHR_wait_sync;
-        /*  173 */ unsigned char MESA_drm_image;
-        /*  174 */ unsigned char MESA_image_dma_buf_export;
-        /*  175 */ unsigned char MESA_platform_gbm;
-        /*  176 */ unsigned char MESA_platform_surfaceless;
-        /*  177 */ unsigned char MESA_query_driver;
-        /*  178 */ unsigned char NOK_swap_region;
-        /*  179 */ unsigned char NOK_swap_region2;
-        /*  180 */ unsigned char NOK_texture_from_pixmap;
-        /*  181 */ unsigned char NV_3dvision_surface;
-        /*  182 */ unsigned char NV_context_priority_realtime;
-        /*  183 */ unsigned char NV_coverage_sample;
-        /*  184 */ unsigned char NV_coverage_sample_resolve;
-        /*  185 */ unsigned char NV_cuda_event;
-        /*  186 */ unsigned char NV_depth_nonlinear;
-        /*  187 */ unsigned char NV_device_cuda;
-        /*  188 */ unsigned char NV_native_query;
-        /*  189 */ unsigned char NV_post_convert_rounding;
-        /*  190 */ unsigned char NV_post_sub_buffer;
-        /*  191 */ unsigned char NV_quadruple_buffer;
-        /*  192 */ unsigned char NV_robustness_video_memory_purge;
-        /*  193 */ unsigned char NV_stream_consumer_eglimage;
-        /*  194 */ unsigned char NV_stream_consumer_eglimage_use_scanout_attrib;
-        /*  195 */ unsigned char NV_stream_consumer_gltexture_yuv;
-        /*  196 */ unsigned char NV_stream_cross_display;
-        /*  197 */ unsigned char NV_stream_cross_object;
-        /*  198 */ unsigned char NV_stream_cross_partition;
-        /*  199 */ unsigned char NV_stream_cross_process;
-        /*  200 */ unsigned char NV_stream_cross_system;
-        /*  201 */ unsigned char NV_stream_dma;
-        /*  202 */ unsigned char NV_stream_fifo_next;
-        /*  203 */ unsigned char NV_stream_fifo_synchronous;
-        /*  204 */ unsigned char NV_stream_flush;
-        /*  205 */ unsigned char NV_stream_frame_limits;
-        /*  206 */ unsigned char NV_stream_metadata;
-        /*  207 */ unsigned char NV_stream_origin;
-        /*  208 */ unsigned char NV_stream_remote;
-        /*  209 */ unsigned char NV_stream_reset;
-        /*  210 */ unsigned char NV_stream_socket;
-        /*  211 */ unsigned char NV_stream_socket_inet;
-        /*  212 */ unsigned char NV_stream_socket_unix;
-        /*  213 */ unsigned char NV_stream_sync;
-        /*  214 */ unsigned char NV_sync;
-        /*  215 */ unsigned char NV_system_time;
-        /*  216 */ unsigned char NV_triple_buffer;
-        /*  217 */ unsigned char QNX_image_native_buffer;
-        /*  218 */ unsigned char QNX_platform_screen;
-        /*  219 */ unsigned char TIZEN_image_native_buffer;
-        /*  220 */ unsigned char TIZEN_image_native_surface;
-        /*  221 */ unsigned char WL_bind_wayland_display;
-        /*  222 */ unsigned char WL_create_wayland_buffer_from_image;
+        /*   38 */ unsigned char ANGLE_lose_device;
+        /*   39 */ unsigned char ANGLE_memory_usage_report;
+        /*   40 */ unsigned char ANGLE_metal_commands_scheduled_sync;
+        /*   41 */ unsigned char ANGLE_metal_create_context_ownership_identity;
+        /*   42 */ unsigned char ANGLE_metal_shared_event_sync;
+        /*   43 */ unsigned char ANGLE_metal_texture_client_buffer;
+        /*   44 */ unsigned char ANGLE_no_error;
+        /*   45 */ unsigned char ANGLE_platform_angle;
+        /*   46 */ unsigned char ANGLE_platform_angle_d3d;
+        /*   47 */ unsigned char ANGLE_platform_angle_d3d11on12;
+        /*   48 */ unsigned char ANGLE_platform_angle_d3d_luid;
+        /*   49 */ unsigned char ANGLE_platform_angle_device_id;
+        /*   50 */ unsigned char ANGLE_platform_angle_device_type_egl;
+        /*   51 */ unsigned char ANGLE_platform_angle_device_type_swiftshader;
+        /*   52 */ unsigned char ANGLE_platform_angle_metal;
+        /*   53 */ unsigned char ANGLE_platform_angle_null;
+        /*   54 */ unsigned char ANGLE_platform_angle_opengl;
+        /*   55 */ unsigned char ANGLE_platform_angle_vulkan;
+        /*   56 */ unsigned char ANGLE_platform_angle_vulkan_device_uuid;
+        /*   57 */ unsigned char ANGLE_platform_angle_webgpu;
+        /*   58 */ unsigned char ANGLE_power_preference;
+        /*   59 */ unsigned char ANGLE_prepare_swap_buffers;
+        /*   60 */ unsigned char ANGLE_program_cache_control;
+        /*   61 */ unsigned char ANGLE_query_renderer_strings;
+        /*   62 */ unsigned char ANGLE_query_surface_pointer;
+        /*   63 */ unsigned char ANGLE_robust_resource_initialization;
+        /*   64 */ unsigned char ANGLE_stream_producer_d3d_texture;
+        /*   65 */ unsigned char ANGLE_surface_d3d_texture_2d_share_handle;
+        /*   66 */ unsigned char ANGLE_surface_orientation;
+        /*   67 */ unsigned char ANGLE_sync_control_rate;
+        /*   68 */ unsigned char ANGLE_vulkan_display;
+        /*   69 */ unsigned char ANGLE_vulkan_image;
+        /*   70 */ unsigned char ANGLE_wait_until_work_scheduled;
+        /*   71 */ unsigned char ANGLE_window_fixed_size;
+        /*   72 */ unsigned char ANGLE_x11_visual;
+        /*   73 */ unsigned char ARM_image_format;
+        /*   74 */ unsigned char ARM_implicit_external_sync;
+        /*   75 */ unsigned char ARM_pixmap_multisample_discard;
+        /*   76 */ unsigned char CHROMIUM_sync_control;
+        /*   77 */ unsigned char EXT_bind_to_front;
+        /*   78 */ unsigned char EXT_buffer_age;
+        /*   79 */ unsigned char EXT_client_extensions;
+        /*   80 */ unsigned char EXT_client_sync;
+        /*   81 */ unsigned char EXT_compositor;
+        /*   82 */ unsigned char EXT_config_select_group;
+        /*   83 */ unsigned char EXT_create_context_robustness;
+        /*   84 */ unsigned char EXT_device_base;
+        /*   85 */ unsigned char EXT_device_drm;
+        /*   86 */ unsigned char EXT_device_drm_render_node;
+        /*   87 */ unsigned char EXT_device_enumeration;
+        /*   88 */ unsigned char EXT_device_openwf;
+        /*   89 */ unsigned char EXT_device_persistent_id;
+        /*   90 */ unsigned char EXT_device_query;
+        /*   91 */ unsigned char EXT_device_query_name;
+        /*   92 */ unsigned char EXT_device_type;
+        /*   93 */ unsigned char EXT_display_alloc;
+        /*   94 */ unsigned char EXT_explicit_device;
+        /*   95 */ unsigned char EXT_gl_colorspace_bt2020_hlg;
+        /*   96 */ unsigned char EXT_gl_colorspace_bt2020_linear;
+        /*   97 */ unsigned char EXT_gl_colorspace_bt2020_pq;
+        /*   98 */ unsigned char EXT_gl_colorspace_display_p3;
+        /*   99 */ unsigned char EXT_gl_colorspace_display_p3_linear;
+        /*  100 */ unsigned char EXT_gl_colorspace_display_p3_passthrough;
+        /*  101 */ unsigned char EXT_gl_colorspace_scrgb;
+        /*  102 */ unsigned char EXT_gl_colorspace_scrgb_linear;
+        /*  103 */ unsigned char EXT_image_dma_buf_import;
+        /*  104 */ unsigned char EXT_image_dma_buf_import_modifiers;
+        /*  105 */ unsigned char EXT_image_gl_colorspace;
+        /*  106 */ unsigned char EXT_image_implicit_sync_control;
+        /*  107 */ unsigned char EXT_multiview_window;
+        /*  108 */ unsigned char EXT_output_base;
+        /*  109 */ unsigned char EXT_output_drm;
+        /*  110 */ unsigned char EXT_output_openwf;
+        /*  111 */ unsigned char EXT_pixel_format_float;
+        /*  112 */ unsigned char EXT_platform_base;
+        /*  113 */ unsigned char EXT_platform_device;
+        /*  114 */ unsigned char EXT_platform_wayland;
+        /*  115 */ unsigned char EXT_platform_x11;
+        /*  116 */ unsigned char EXT_platform_xcb;
+        /*  117 */ unsigned char EXT_present_opaque;
+        /*  118 */ unsigned char EXT_protected_content;
+        /*  119 */ unsigned char EXT_protected_surface;
+        /*  120 */ unsigned char EXT_query_reset_notification_strategy;
+        /*  121 */ unsigned char EXT_stream_consumer_egloutput;
+        /*  122 */ unsigned char EXT_surface_CTA861_3_metadata;
+        /*  123 */ unsigned char EXT_surface_SMPTE2086_metadata;
+        /*  124 */ unsigned char EXT_surface_compression;
+        /*  125 */ unsigned char EXT_swap_buffers_with_damage;
+        /*  126 */ unsigned char EXT_swap_tearing_hint;
+        /*  127 */ unsigned char EXT_sync_reuse;
+        /*  128 */ unsigned char EXT_yuv_surface;
+        /*  129 */ unsigned char HI_clientpixmap;
+        /*  130 */ unsigned char HI_colorformats;
+        /*  131 */ unsigned char IMG_context_priority;
+        /*  132 */ unsigned char IMG_image_plane_attribs;
+        /*  133 */ unsigned char KHR_cl_event;
+        /*  134 */ unsigned char KHR_cl_event2;
+        /*  135 */ unsigned char KHR_client_get_all_proc_addresses;
+        /*  136 */ unsigned char KHR_config_attribs;
+        /*  137 */ unsigned char KHR_context_flush_control;
+        /*  138 */ unsigned char KHR_create_context;
+        /*  139 */ unsigned char KHR_create_context_no_error;
+        /*  140 */ unsigned char KHR_debug;
+        /*  141 */ unsigned char KHR_display_reference;
+        /*  142 */ unsigned char KHR_fence_sync;
+        /*  143 */ unsigned char KHR_get_all_proc_addresses;
+        /*  144 */ unsigned char KHR_gl_colorspace;
+        /*  145 */ unsigned char KHR_gl_renderbuffer_image;
+        /*  146 */ unsigned char KHR_gl_texture_2D_image;
+        /*  147 */ unsigned char KHR_gl_texture_3D_image;
+        /*  148 */ unsigned char KHR_gl_texture_cubemap_image;
+        /*  149 */ unsigned char KHR_image;
+        /*  150 */ unsigned char KHR_image_base;
+        /*  151 */ unsigned char KHR_image_pixmap;
+        /*  152 */ unsigned char KHR_lock_surface;
+        /*  153 */ unsigned char KHR_lock_surface2;
+        /*  154 */ unsigned char KHR_lock_surface3;
+        /*  155 */ unsigned char KHR_mutable_render_buffer;
+        /*  156 */ unsigned char KHR_no_config_context;
+        /*  157 */ unsigned char KHR_partial_update;
+        /*  158 */ unsigned char KHR_platform_android;
+        /*  159 */ unsigned char KHR_platform_gbm;
+        /*  160 */ unsigned char KHR_platform_wayland;
+        /*  161 */ unsigned char KHR_platform_x11;
+        /*  162 */ unsigned char KHR_reusable_sync;
+        /*  163 */ unsigned char KHR_stream;
+        /*  164 */ unsigned char KHR_stream_attrib;
+        /*  165 */ unsigned char KHR_stream_consumer_gltexture;
+        /*  166 */ unsigned char KHR_stream_cross_process_fd;
+        /*  167 */ unsigned char KHR_stream_fifo;
+        /*  168 */ unsigned char KHR_stream_producer_aldatalocator;
+        /*  169 */ unsigned char KHR_stream_producer_eglsurface;
+        /*  170 */ unsigned char KHR_surfaceless_context;
+        /*  171 */ unsigned char KHR_swap_buffers_with_damage;
+        /*  172 */ unsigned char KHR_vg_parent_image;
+        /*  173 */ unsigned char KHR_wait_sync;
+        /*  174 */ unsigned char MESA_drm_image;
+        /*  175 */ unsigned char MESA_image_dma_buf_export;
+        /*  176 */ unsigned char MESA_platform_gbm;
+        /*  177 */ unsigned char MESA_platform_surfaceless;
+        /*  178 */ unsigned char MESA_query_driver;
+        /*  179 */ unsigned char NOK_swap_region;
+        /*  180 */ unsigned char NOK_swap_region2;
+        /*  181 */ unsigned char NOK_texture_from_pixmap;
+        /*  182 */ unsigned char NV_3dvision_surface;
+        /*  183 */ unsigned char NV_context_priority_realtime;
+        /*  184 */ unsigned char NV_coverage_sample;
+        /*  185 */ unsigned char NV_coverage_sample_resolve;
+        /*  186 */ unsigned char NV_cuda_event;
+        /*  187 */ unsigned char NV_depth_nonlinear;
+        /*  188 */ unsigned char NV_device_cuda;
+        /*  189 */ unsigned char NV_native_query;
+        /*  190 */ unsigned char NV_post_convert_rounding;
+        /*  191 */ unsigned char NV_post_sub_buffer;
+        /*  192 */ unsigned char NV_quadruple_buffer;
+        /*  193 */ unsigned char NV_robustness_video_memory_purge;
+        /*  194 */ unsigned char NV_stream_consumer_eglimage;
+        /*  195 */ unsigned char NV_stream_consumer_eglimage_use_scanout_attrib;
+        /*  196 */ unsigned char NV_stream_consumer_gltexture_yuv;
+        /*  197 */ unsigned char NV_stream_cross_display;
+        /*  198 */ unsigned char NV_stream_cross_object;
+        /*  199 */ unsigned char NV_stream_cross_partition;
+        /*  200 */ unsigned char NV_stream_cross_process;
+        /*  201 */ unsigned char NV_stream_cross_system;
+        /*  202 */ unsigned char NV_stream_dma;
+        /*  203 */ unsigned char NV_stream_fifo_next;
+        /*  204 */ unsigned char NV_stream_fifo_synchronous;
+        /*  205 */ unsigned char NV_stream_flush;
+        /*  206 */ unsigned char NV_stream_frame_limits;
+        /*  207 */ unsigned char NV_stream_metadata;
+        /*  208 */ unsigned char NV_stream_origin;
+        /*  209 */ unsigned char NV_stream_remote;
+        /*  210 */ unsigned char NV_stream_reset;
+        /*  211 */ unsigned char NV_stream_socket;
+        /*  212 */ unsigned char NV_stream_socket_inet;
+        /*  213 */ unsigned char NV_stream_socket_unix;
+        /*  214 */ unsigned char NV_stream_sync;
+        /*  215 */ unsigned char NV_sync;
+        /*  216 */ unsigned char NV_system_time;
+        /*  217 */ unsigned char NV_triple_buffer;
+        /*  218 */ unsigned char QNX_image_native_buffer;
+        /*  219 */ unsigned char QNX_platform_screen;
+        /*  220 */ unsigned char TIZEN_image_native_buffer;
+        /*  221 */ unsigned char TIZEN_image_native_surface;
+        /*  222 */ unsigned char WL_bind_wayland_display;
+        /*  223 */ unsigned char WL_create_wayland_buffer_from_image;
         };
     };
 
     union {
-        void *pfnArray[182];
+        void *pfnArray[183];
         struct {
         /*    0 */ PFNEGLCHOOSECONFIGPROC ChooseConfig;
         /*    1 */ PFNEGLCOPYBUFFERSPROC CopyBuffers;
@@ -1859,16 +1862,17 @@ typedef struct GloamEGLContext {
         /*  169 */ PFNEGLPROGRAMCACHEQUERYANGLEPROC ProgramCacheQueryANGLE;
         /*  170 */ PFNEGLPROGRAMCACHERESIZEANGLEPROC ProgramCacheResizeANGLE;
         /*  171 */ PFNEGLWAITUNTILWORKSCHEDULEDANGLEPROC WaitUntilWorkScheduledANGLE;
-        /*  172 */ PFNEGLPREPARESWAPBUFFERSANGLEPROC PrepareSwapBuffersANGLE;
-        /*  173 */ PFNEGLFORCEGPUSWITCHANGLEPROC ForceGPUSwitchANGLE;
-        /*  174 */ PFNEGLHANDLEGPUSWITCHANGLEPROC HandleGPUSwitchANGLE;
-        /*  175 */ PFNEGLREACQUIREHIGHPOWERGPUANGLEPROC ReacquireHighPowerGPUANGLE;
-        /*  176 */ PFNEGLRELEASEHIGHPOWERGPUANGLEPROC ReleaseHighPowerGPUANGLE;
-        /*  177 */ PFNEGLEXPORTVKIMAGEANGLEPROC ExportVkImageANGLE;
-        /*  178 */ PFNEGLLOCKVULKANQUEUEANGLEPROC LockVulkanQueueANGLE;
-        /*  179 */ PFNEGLUNLOCKVULKANQUEUEANGLEPROC UnlockVulkanQueueANGLE;
-        /*  180 */ PFNEGLCOPYMETALSHAREDEVENTANGLEPROC CopyMetalSharedEventANGLE;
-        /*  181 */ PFNEGLSETVALIDATIONENABLEDANGLEPROC SetValidationEnabledANGLE;
+        /*  172 */ PFNEGLLOSEDEVICEANGLEPROC LoseDeviceANGLE;
+        /*  173 */ PFNEGLPREPARESWAPBUFFERSANGLEPROC PrepareSwapBuffersANGLE;
+        /*  174 */ PFNEGLFORCEGPUSWITCHANGLEPROC ForceGPUSwitchANGLE;
+        /*  175 */ PFNEGLHANDLEGPUSWITCHANGLEPROC HandleGPUSwitchANGLE;
+        /*  176 */ PFNEGLREACQUIREHIGHPOWERGPUANGLEPROC ReacquireHighPowerGPUANGLE;
+        /*  177 */ PFNEGLRELEASEHIGHPOWERGPUANGLEPROC ReleaseHighPowerGPUANGLE;
+        /*  178 */ PFNEGLEXPORTVKIMAGEANGLEPROC ExportVkImageANGLE;
+        /*  179 */ PFNEGLLOCKVULKANQUEUEANGLEPROC LockVulkanQueueANGLE;
+        /*  180 */ PFNEGLUNLOCKVULKANQUEUEANGLEPROC UnlockVulkanQueueANGLE;
+        /*  181 */ PFNEGLCOPYMETALSHAREDEVENTANGLEPROC CopyMetalSharedEventANGLE;
+        /*  182 */ PFNEGLSETVALIDATIONENABLEDANGLEPROC SetValidationEnabledANGLE;
         };
     };
 
@@ -1940,6 +1944,7 @@ extern GloamEGLContext gloam_egl_context;
 #define GLOAM_EGL_ANGLE_global_fence_sync (gloam_egl_context.ANGLE_global_fence_sync)
 #define GLOAM_EGL_ANGLE_iosurface_client_buffer (gloam_egl_context.ANGLE_iosurface_client_buffer)
 #define GLOAM_EGL_ANGLE_keyed_mutex (gloam_egl_context.ANGLE_keyed_mutex)
+#define GLOAM_EGL_ANGLE_lose_device (gloam_egl_context.ANGLE_lose_device)
 #define GLOAM_EGL_ANGLE_memory_usage_report (gloam_egl_context.ANGLE_memory_usage_report)
 #define GLOAM_EGL_ANGLE_metal_commands_scheduled_sync (gloam_egl_context.ANGLE_metal_commands_scheduled_sync)
 #define GLOAM_EGL_ANGLE_metal_create_context_ownership_identity (gloam_egl_context.ANGLE_metal_create_context_ownership_identity)
@@ -2318,6 +2323,7 @@ void eglProgramCachePopulateANGLE(EGLDisplay dpy, const void * key, EGLint keysi
 void eglProgramCacheQueryANGLE(EGLDisplay dpy, EGLint index, void * key, EGLint * keysize, void * binary, EGLint * binarysize);
 EGLint eglProgramCacheResizeANGLE(EGLDisplay dpy, EGLint limit, EGLint mode);
 void eglWaitUntilWorkScheduledANGLE(EGLDisplay dpy);
+EGLBoolean eglLoseDeviceANGLE(EGLDisplay dpy);
 EGLBoolean eglPrepareSwapBuffersANGLE(EGLDisplay dpy, EGLSurface surface);
 void eglForceGPUSwitchANGLE(EGLDisplay dpy, EGLint gpuIDHigh, EGLint gpuIDLow);
 void eglHandleGPUSwitchANGLE(EGLDisplay dpy);
@@ -2509,6 +2515,7 @@ void eglSetValidationEnabledANGLE(EGLBoolean validationState);
 #define eglProgramCacheQueryANGLE (gloam_egl_context.ProgramCacheQueryANGLE)
 #define eglProgramCacheResizeANGLE (gloam_egl_context.ProgramCacheResizeANGLE)
 #define eglWaitUntilWorkScheduledANGLE (gloam_egl_context.WaitUntilWorkScheduledANGLE)
+#define eglLoseDeviceANGLE (gloam_egl_context.LoseDeviceANGLE)
 #define eglPrepareSwapBuffersANGLE (gloam_egl_context.PrepareSwapBuffersANGLE)
 #define eglForceGPUSwitchANGLE (gloam_egl_context.ForceGPUSwitchANGLE)
 #define eglHandleGPUSwitchANGLE (gloam_egl_context.HandleGPUSwitchANGLE)

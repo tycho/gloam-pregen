@@ -32,8 +32,8 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/egl_angle_ext.xml",
-      "commit": "6d3ed8b68d10901b7c95477a6c8f926792bc47fa",
-      "blob": "8e0552967066755410d122b9f3e3d41ad94e89e4"
+      "commit": "213d6c2adda42707fb6dda1bc3d997c7181b70c9",
+      "blob": "ae2c737aedd54a3ae66026a8405c21fde4982088"
     },
     "gl.xml": {
       "repo": "KhronosGroup/OpenGL-Registry",
@@ -46,7 +46,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/gl_angle_ext.xml",
-      "commit": "6d3ed8b68d10901b7c95477a6c8f926792bc47fa",
+      "commit": "213d6c2adda42707fb6dda1bc3d997c7181b70c9",
       "blob": "92dbe5c39efb7c58d39f7f10f6a717d70a6b24a7"
     },
     "glsl_exts.xml": {

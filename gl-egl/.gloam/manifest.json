@@ -32,8 +32,8 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/egl_angle_ext.xml",
-      "commit": "6d3ed8b68d10901b7c95477a6c8f926792bc47fa",
-      "blob": "8e0552967066755410d122b9f3e3d41ad94e89e4"
+      "commit": "213d6c2adda42707fb6dda1bc3d997c7181b70c9",
+      "blob": "ae2c737aedd54a3ae66026a8405c21fde4982088"
     },
     "gl.xml": {
       "repo": "KhronosGroup/OpenGL-Registry",
@@ -46,7 +46,7 @@
       "repo": "angle/angle",
       "repo_url": "https://chromium.googlesource.com/angle/angle",
       "path_in_repo": "scripts/gl_angle_ext.xml",
-      "commit": "6d3ed8b68d10901b7c95477a6c8f926792bc47fa",
+      "commit": "213d6c2adda42707fb6dda1bc3d997c7181b70c9",
       "blob": "92dbe5c39efb7c58d39f7f10f6a717d70a6b24a7"
     },
     "glsl_exts.xml": {
@@ -83,7 +83,7 @@
     },
     {
       "path": "include/gloam/egl.h",
-      "blob": "890fe5739cda4ad4d1e95a8bd27c3c75285d7856",
+      "blob": "36928759132717ef66ee127b6d3ee92e454d788c",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -94,7 +94,7 @@
     },
     {
       "path": "include/gloam/gl.h",
-      "blob": "4afb31655407539ddc511085f6c0168438767121",
+      "blob": "1b93acf88e7fc50ed569f54805c0ddd2a585c8a9",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/egl.c",
-      "blob": "50d10ec7a93bb1030ca5172685f4b842c403cad8",
+      "blob": "8e514227ac93422d359bb225fd05acb5cd2734cf",
       "derived_from": [
         "EGL/eglplatform.h",
         "KHR/khrplatform.h",
@@ -124,7 +124,7 @@
     },
     {
       "path": "src/gl.c",
-      "blob": "135ef190f9672785be8efceec06a8403f70fd4ed",
+      "blob": "d154157865117a67ef1579204302bee68d94cdf1",
       "derived_from": [
         "KHR/khrplatform.h",
         "gl.xml",
