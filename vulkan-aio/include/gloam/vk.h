@@ -20,8 +20,8 @@
  *
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
- *   KhronosGroup/Vulkan-Docs (5adf3d5)
- *     xml/vk.xml (blob 584cebc)
+ *   KhronosGroup/Vulkan-Docs (45a3280)
+ *     xml/vk.xml (blob 0c2d2f7)
  *   KhronosGroup/Vulkan-Headers (b0c3dd6)
  *     include/vk_video/vulkan_video_codec_av1std.h (blob c25080a)
  *     include/vk_video/vulkan_video_codec_av1std_decode.h (blob 11f9e7b)
@@ -6614,6 +6614,7 @@ typedef enum VkDriverId {
     VK_DRIVER_ID_MOMOTEN = 34 /* momoten Vulkan-on-OpenCL implementation */,
     VK_DRIVER_ID_AURORA_BOREALIS = 35 /* Aurora Silicon */,
     VK_DRIVER_ID_MESA_DORAJI = 36 /* Mesa open source project */,
+    VK_DRIVER_ID_MESA_ETNAVK = 37 /* Mesa open source project */,
     VK_DRIVER_ID_AMD_PROPRIETARY_KHR = VK_DRIVER_ID_AMD_PROPRIETARY,
     VK_DRIVER_ID_AMD_OPEN_SOURCE_KHR = VK_DRIVER_ID_AMD_OPEN_SOURCE,
     VK_DRIVER_ID_MESA_RADV_KHR = VK_DRIVER_ID_MESA_RADV,
