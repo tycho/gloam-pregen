@@ -20,8 +20,8 @@
  *
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
- *   KhronosGroup/Vulkan-Docs (45a3280)
- *     xml/vk.xml (blob 0c2d2f7)
+ *   KhronosGroup/Vulkan-Docs (52a587d)
+ *     xml/vk.xml (blob 6757feb)
  *   KhronosGroup/Vulkan-Headers (b0c3dd6)
  *     include/vk_video/vulkan_video_codec_av1std.h (blob c25080a)
  *     include/vk_video/vulkan_video_codec_av1std_decode.h (blob 11f9e7b)
@@ -9038,7 +9038,7 @@ typedef enum VkImageTilingControlEXT {
  * same platform guard are coalesced into a single #ifdef/#endif block.
  */
 /* Version of this file */
-#define VK_HEADER_VERSION 371
+#define VK_HEADER_VERSION 372
 
 #define VK_DEFINE_HANDLE(object) typedef struct object##_T* object;
 

@@ -22,7 +22,7 @@
  *
  * Generated from the following upstream sources:
  *
- *   angle/angle (213d6c2)
+ *   angle/angle (a62df20)
  *     scripts/gl_angle_ext.xml (blob 92dbe5c)
  *   Cyan4973/xxHash (2ec67ca)
  *     xxhash.h (blob 744b6cb)
